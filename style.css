@@ -365,7 +365,7 @@ a { color: inherit; }
 
 .about__stage { border: 1px solid var(--line); }
 
-.about__stage img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.about__stage img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
 
 .about__stage figcaption { border-top: 1px solid var(--line); padding: 10px 12px; color: var(--muted); }
 
@@ -427,9 +427,12 @@ a { color: inherit; }
   cursor: pointer;
 }
 
-.shot__frame { position: relative; display: block; border-bottom: 1px solid var(--line); }
+/* Frame is a letterbox, not a crop: the poster shows the whole frame the clip
+   will show, so nothing is cut off and clicking never re-frames the media
+   (the player below letterboxes the same way). */
+.shot__frame { position: relative; display: block; background: #000; border-bottom: 1px solid var(--line); }
 
-.shot__frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.shot__frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 
 .shot__glyph {
   position: absolute;
