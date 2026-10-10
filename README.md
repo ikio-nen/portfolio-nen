@@ -10,7 +10,7 @@ No build step, no frameworks, no package manager. Open `index.html`.
 
 | Path | What's on it |
 | --- | --- |
-| `index.html` | Hero, `01 / SELECTED WORK` (4 cards), `02 / ABOUT` (bio + stage still + stat strip), `03 / HARDWARE`, `04 / KAIZO` (5 click-to-play clips), `05 / CONTACT` |
+| `index.html` | Hero, `01 / SELECTED WORK` (4 cards), `02 / ABOUT` (bio + stage still + stat strip), `03 / HARDWARE`, `04 / KAIZO` (6 click-to-play clips), `05 / CONTACT` |
 | `projects/hunchfall.html` | HUNCHFALL — autonomous Polymarket **paper-trading** agent. `01 / 04` |
 | `projects/kavach.html` | KAVACH — SIH 2026 (SIH26188) document-verification assist. `02 / 04` |
 | `projects/solhustle.html` | Solhustle — Solana freelance escrow, live at [solhustle.xyz](https://solhustle.xyz). `03 / 04` |
@@ -22,11 +22,11 @@ four projects.
 
 ## Assets
 
-`assets/` holds the curated web-ready pack — 18 files, ~72 MB:
+`assets/` holds the curated web-ready pack — 20 files, ~81 MB:
 
 - `hero.jpg` — portrait
 - `kaizo-card.png` — Kaizo brand card
-- `showreel-1..4.mp4` + matching `.jpg` posters
+- `showreel-1..5.mp4` + matching `.jpg` posters (05 is the Demon Slayer anime edit)
 - `hardware-tft.mp4`, `hardware-build.mp4` + posters (ESP32 hardware prototype footage)
 - `kaizo-site.mp4` + poster, `stage-pitch.mp4` + poster
 
@@ -56,4 +56,5 @@ way, and because `404.html` sits at the root, Pages serves it for missing paths.
 ## Links
 
 - GitHub: [@ikio-nen](https://github.com/ikio-nen)
+- Email: [saswatahowladar@gmail.com](mailto:saswatahowladar@gmail.com)
 - Solhustle (live): [solhustle.xyz](https://solhustle.xyz)

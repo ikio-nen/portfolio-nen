@@ -32,12 +32,13 @@ Do NOT download anything from Google Drive. Every file below is already in `./as
 - `showreel-2.mp4` (+ `showreel-2.jpg` poster) — "LUX MONARCH": red/black poster-style animation, crowned figure.
 - `showreel-3.mp4` (+ `showreel-3.jpg` poster) — black-and-white minimalist space animation, lone figure on a monolith.
 - `showreel-4.mp4` (+ `showreel-4.jpg` poster) — "DRIFT?" meme edit: kinetic captioned film scene, meme-adjacent cut style.
+- `showreel-5.mp4` (+ `showreel-5.jpg` poster) — anime edit: Demon Slayer (Zenitsu) cut with glowing "SHOOT THE LIGHTS OUT" kinetic typography.
 - `hardware-tft.mp4` (+ `hardware-tft.jpg` poster) — ESP32 touch-TFT demo footage from the SealDeal hackathon terminal: the working touchscreen. Use on the Solhustle detail page as "hardware prototype" media.
 - `hardware-build.mp4` (+ `hardware-build.jpg` poster) — ESP32 + breadboard build shot. Same use as above.
 - `kaizo-site.mp4` (+ `kaizo-site.jpg` poster) — screen walkthrough of the Kaizo studio website. Optional in the Kaizo section.
 - `stage-pitch.mp4` (+ `stage-pitch.jpg` poster) — Ikio pitching on stage with a mic. Use `stage-pitch.jpg` in the About section ("I pitch" strip); the video itself is optional.
 
-Showreel grid: `showreel-1` through `showreel-4`, click-to-play, each with its poster.
+Showreel grid: `showreel-1` through `showreel-5`, click-to-play, each with its poster.
 
 ### Asset rules
 - Posters first: every `<video>` gets its `poster` JPG; videos load on click/interaction, never autoplay.
@@ -63,12 +64,13 @@ Showreel grid: `showreel-1` through `showreel-4`, click-to-play, each with its p
 
 **Contact / footer:**
 - GitHub: https://github.com/ikio-nen
+- Email: `saswatahowladar@gmail.com` (as a `mailto:` link)
 - Line: `Based near Bandel, West Bengal — open to hackathons, collabs, and freelance video work.`
-- A simple contact block (email link placeholder `hello@ikio.dev` — clearly replaceable; do NOT wire a real form backend).
+- A simple contact block (email + GitHub; do NOT wire a real form backend).
 
 ## 5. Site map
 
-- `index.html` — sticky brutalist nav (IKIO logo-text left; links: Work, About, Kaizo, Contact) → hero (portrait + headline + CTAs + mono labels like `// portfolio v1.0`) → `01 / SELECTED WORK` (4 project cards in a sharp grid; each card: index number, title, one-line description, tech tags, → detail page) → `02 / ABOUT` (bio + stage thumbnail + mono stat strip: `4 projects / 1 SIH system / 1 video studio`) → `03 / KAIZO` (brand card image + 4-video showreel grid, click-to-play) → `04 / CONTACT` (big `LET'S BUILD` headline, GitHub link, location line) → footer (© 2026 Ikio · "Built by hand, no templates were harmed").
+- `index.html` — sticky brutalist nav (IKIO logo-text left; links: Work, About, Kaizo, Contact) → hero (portrait + headline + CTAs + mono labels like `// portfolio v1.0`) → `01 / SELECTED WORK` (4 project cards in a sharp grid; each card: index number, title, one-line description, tech tags, → detail page) → `02 / ABOUT` (bio + stage thumbnail + mono stat strip: `4 projects / 1 SIH system / 1 video studio`) → `03 / KAIZO` (brand card image + 4-video showreel grid, click-to-play) → `04 / CONTACT` (big `LET'S BUILD` headline, email link `saswatahowladar@gmail.com`, GitHub link, location line) → footer (© 2026 Ikio · "Built by hand, no templates were harmed").
 - `projects/<slug>.html` — one detail page per project: big title, mono meta row (role / stack / year), overview, challenge, tech stack tags, link buttons, cover media (use Kaizo card / esp32 thumbs / showreel stills where fitting; pure-code projects get a typographic cover, not a fake screenshot), `← prev / next →` project navigation.
 - `404.html` — brutalist custom 404 in the same language.
 
