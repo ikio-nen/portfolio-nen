@@ -48,7 +48,11 @@
     tile.dataset.activated = "true";
 
     var stack = document.createElement("div");
-    stack.className = "shot shot--stack";
+    /* Carry the tile's own classes over (notably .shot--wide) so the player
+       occupies exactly the grid span the tile did. Dropping them collapses a
+       full-width tile into a single column and leaves a void beside it. */
+    stack.className = tile.className;
+    stack.classList.add("shot--stack");
 
     var video = document.createElement("video");
     video.className = "shot__video";
