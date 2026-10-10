@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0b">
+<title>Ikio — build things that survive contact with real users</title>
+<meta name="description" content="Second-year CSE @ HETC. Hackathon builds, SIH systems, and Kaizo — a video studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23e8491d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="nav">
+    <div class="pad nav__inner">
+      <a class="logo" href="index.html">IKIO<span>.</span></a>
+
+      <nav class="nav__links" aria-label="Sections">
+        <a class="nav__link" href="#work">Work</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#hardware">Hardware</a>
+        <a class="nav__link" href="#kaizo">Kaizo</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <button class="nav__toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navPanel">Menu</button>
+    </div>
+
+    <div class="nav__panel" id="navPanel" data-open="false">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#kaizo">Kaizo</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pad">
+        <div class="hero__inner">
+          <div>
+            <span class="mono hero__label">// portfolio v1.0</span>
+            <h1 class="display h1 hero__title">Ikio — I build software, agents, hardware, and cuts that land.</h1>
+            <p class="hero__sub">Second-year CSE @ HETC. I like ideas that are demo-able, honest, and weird enough to win. Software, agents, hardware, and edits — all built by hand.</p>
+            <div class="hero__actions">
+              <a class="btn btn--accent" href="#work">See the work</a>
+              <a class="btn" href="https://github.com/ikio-nen" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <figure class="hero__media">
+            <img src="assets/hero.jpg" width="4096" height="3887" alt="Ikio, portrait." fetchpriority="high" decoding="async">
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero__meta mono">
+        <span>Bandel, West Bengal</span>
+        <span>HETC</span>
+        <span>SIH 2026</span>
+        <span>Kaizo est. 2024</span>
+      </div>
+    </section>
+
+    <!-- 01 / SELECTED WORK -->
+    <section class="sec sec--flush" id="work">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">01 / Selected work</span>
+        <span class="mono sec-head__note">4 projects · 4 detail pages</span>
+      </div>
+
+      <div class="grid grid--work">
+
+        <a class="pcard" href="projects/hunchfall.html">
+          <span class="mono pcard__num">01</span>
+          <span class="pcard__title">HUNCHFALL</span>
+          <span class="pcard__desc">Autonomous Polymarket paper-trading agent. Paper-only — real money never touched.</span>
+          <span class="pcard__foot">
+            <span class="tags">
+              <span class="tag">Polymarket CLOB</span>
+              <span class="tag">AI agent</span>
+              <span class="tag">Paper-only</span>
+            </span>
+            <span class="mono pcard__go">→ detail</span>
+          </span>
+        </a>
+
+        <a class="pcard" href="projects/kavach.html">
+          <span class="mono pcard__num">02</span>
+          <span class="pcard__title">KAVACH</span>
+          <span class="pcard__desc">Fail-closed AI decision-assist for border document verification: “Officers decide; the AI assists.”</span>
+          <span class="pcard__foot">
+            <span class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">RapidOCR</span>
+              <span class="tag">OpenCV</span>
+            </span>
+            <span class="mono pcard__go">→ detail</span>
+          </span>
+        </a>
+
+        <a class="pcard" href="projects/solhustle.html">
+          <span class="mono pcard__num">03</span>
+          <span class="pcard__title">Solhustle</span>
+          <span class="pcard__desc">Solana freelance escrow: post the job, lock the money, ship the work, get paid.</span>
+          <span class="pcard__foot">
+            <span class="tags">
+              <span class="tag">Solana</span>
+              <span class="tag">Escrow</span>
+              <span class="tag">Settled in SOL</span>
+            </span>
+            <span class="mono pcard__go">→ detail</span>
+          </span>
+        </a>
+
+        <a class="pcard" href="projects/kaizo.html">
+          <span class="mono pcard__num">04</span>
+          <span class="pcard__title">Kaizo</span>
+          <span class="pcard__desc">My video editing studio (est. 2024). Showreels, event aftermovies, edits that make demos look expensive.</span>
+          <span class="pcard__foot">
+            <span class="tags">
+              <span class="tag">Showreels</span>
+              <span class="tag">Aftermovies</span>
+              <span class="tag">Edits</span>
+            </span>
+            <span class="mono pcard__go">→ detail</span>
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 02 / ABOUT -->
+    <section class="sec" id="about">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">02 / About</span>
+        <span class="mono sec-head__note">Research · ideas · decks · build</span>
+      </div>
+
+      <div class="pad about">
+        <p class="about__bio">I’m a second-year CSE student at Hooghly Engineering &amp; Technology College who ships: hackathon builds (HUNCHFALL, KAVACH, Solhustle), an SIH 2026 system, and Kaizo — my video editing studio. I do research, ideas, pitch decks, and the build itself. My standard for demos: nothing simulated, presented as real.</p>
+
+        <figure class="about__stage">
+          <img src="assets/stage-pitch.jpg" width="1920" height="1080" alt="Ikio pitching on stage with a mic." loading="lazy" decoding="async">
+          <figcaption class="mono">Stage pitch</figcaption>
+        </figure>
+      </div>
+
+      <ul class="stats">
+        <li>
+          <strong class="display">4</strong>
+          <span class="mono">Projects</span>
+        </li>
+        <li>
+          <strong class="display">1</strong>
+          <span class="mono">SIH system</span>
+        </li>
+        <li>
+          <strong class="display">1</strong>
+          <span class="mono">Video studio</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 / HARDWARE -->
+    <section class="sec" id="hardware">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">03 / Hardware</span>
+        <span class="mono sec-head__note">ESP32 · touch-TFT · breadboard</span>
+      </div>
+
+      <div class="pad kaizo__copy">
+        <p class="lede">Hardware from the SealDeal hackathon terminal: the ESP32 touchscreen running, and the breadboard build shot behind it.</p>
+        <p class="mono muted">Click a frame to play · 720p H.264 · poster first, video on click</p>
+      </div>
+
+      <div class="shots">
+        <button class="shot" type="button" data-video="assets/hardware-tft.mp4" data-poster="assets/hardware-tft.jpg">
+          <span class="shot__frame">
+            <img src="assets/hardware-tft.jpg" width="1080" height="1920" alt="ESP32 touch-TFT demo poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">ESP32 touch-TFT</span>
+            <span class="shot__desc">The working touchscreen, from the SealDeal hackathon terminal.</span>
+          </span>
+        </button>
+
+        <button class="shot" type="button" data-video="assets/hardware-build.mp4" data-poster="assets/hardware-build.jpg">
+          <span class="shot__frame">
+            <img src="assets/hardware-build.jpg" width="540" height="960" alt="ESP32 and breadboard build shot poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Build shot</span>
+            <span class="shot__desc">ESP32 plus breadboard, mid-build.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 04 / KAIZO -->
+    <section class="sec kaizo" id="kaizo">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">04 / Kaizo</span>
+        <span class="mono sec-head__note">Brand: red / charcoal / amber</span>
+      </div>
+
+      <div class="pad kaizo__inner">
+        <img class="kaizo__brand" src="assets/kaizo-card.png" width="1376" height="768" alt="Kaizo brand card — video agency, since 2024." loading="lazy" decoding="async">
+
+        <div class="kaizo__copy">
+          <p class="lede">My video editing studio (est. 2024). Showreels, event aftermovies, edits that make demos look expensive.</p>
+          <p class="mono kaizo__label">Click a frame to play · 720p H.264 · poster first, video on click</p>
+        </div>
+      </div>
+
+      <div class="shots">
+        <button class="shot" type="button" data-video="assets/showreel-1.mp4" data-poster="assets/showreel-1.jpg">
+          <span class="shot__frame">
+            <img src="assets/showreel-1.jpg" width="2560" height="1440" alt="Showreel 01 poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Showreel 01</span>
+            <span class="shot__desc">Jodias presents — bold red motion-graphics intro with film and bullet imagery.</span>
+          </span>
+        </button>
+
+        <button class="shot" type="button" data-video="assets/showreel-2.mp4" data-poster="assets/showreel-2.jpg">
+          <span class="shot__frame">
+            <img src="assets/showreel-2.jpg" width="1080" height="1350" alt="Showreel 02 poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Showreel 02</span>
+            <span class="shot__desc">LUX MONARCH — red and black poster-style animation, crowned figure.</span>
+          </span>
+        </button>
+
+        <button class="shot" type="button" data-video="assets/showreel-3.mp4" data-poster="assets/showreel-3.jpg">
+          <span class="shot__frame">
+            <img src="assets/showreel-3.jpg" width="3840" height="1728" alt="Showreel 03 poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Showreel 03</span>
+            <span class="shot__desc">Black-and-white minimalist space animation, lone figure on a monolith.</span>
+          </span>
+        </button>
+
+        <button class="shot" type="button" data-video="assets/showreel-4.mp4" data-poster="assets/showreel-4.jpg">
+          <span class="shot__frame">
+            <img src="assets/showreel-4.jpg" width="3840" height="2112" alt="Showreel 04 poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Showreel 04</span>
+            <span class="shot__desc">DRIFT? meme edit — kinetic captioned film scene, meme-adjacent cut style.</span>
+          </span>
+        </button>
+
+        <button class="shot shot--wide" type="button" data-video="assets/kaizo-site.mp4" data-poster="assets/kaizo-site.jpg">
+          <span class="shot__frame">
+            <img src="assets/kaizo-site.jpg" width="1920" height="1032" alt="Kaizo studio website walkthrough poster." loading="lazy" decoding="async">
+            <span class="shot__glyph" aria-hidden="true">▶</span>
+          </span>
+          <span class="shot__meta">
+            <span class="mono shot__name">Kaizo studio site</span>
+            <span class="shot__desc">Screen walkthrough of the Kaizo studio website.</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 05 / CONTACT -->
+    <section class="sec" id="contact">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">05 / Contact</span>
+        <span class="mono sec-head__note">Open to hackathons, collabs, freelance video</span>
+      </div>
+
+      <div class="pad">
+        <h2 class="display contact__title">LET’S BUILD</h2>
+
+        <div class="contact__body">
+          <p class="lede">Based near Bandel, West Bengal — open to hackathons, collabs, and freelance video work.</p>
+
+          <div class="contact__list">
+            <a href="https://github.com/ikio-nen" target="_blank" rel="noopener noreferrer">GitHub <span>github.com/ikio-nen</span></a>
+            <!-- Replace the address below with your real one; no form backend is wired up. -->
+            <a href="mailto:hello@ikio.dev">Email <span>hello@ikio.dev</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer pad">
+    <span class="mono">© 2026 Ikio</span>
+    <span class="mono">Saswata Howladar</span>
+    <span class="mono">Built by hand, no templates were harmed</span>
+  </footer>
+
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
