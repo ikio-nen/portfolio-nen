@@ -42,17 +42,28 @@
 
   /* ----------------------------------------------- click-to-play video tiles */
 
-  function activate(tile) {
-    var src = tile.getAttribute("data-video");
-    if (!src || tile.dataset.activated === "true") return;
-    tile.dataset.activated = "true";
+  /* Playing a clip swaps the tile for a player: a <video controls> is
+     interactive content, so it cannot stay inside the tile's <button>. The
+     player is therefore a different element that inherits nothing from the
+     tile on its own, so two things are carried across — the tile's layout
+     classes (see openClip) and, in this map, the tile itself, which is what
+     lets Close put the poster back exactly as it was. */
+  var openClips = new WeakMap(); /* open player -> the tile it replaced */
 
-    var stack = document.createElement("div");
+  function openClip(tile) {
+    var src = tile.getAttribute("data-video");
+    if (!src) return;
+
+    var meta = tile.querySelector(".shot__meta");
+    var name = tile.querySelector(".shot__name");
+    var label = name ? name.textContent : "Showreel";
+
+    var player = document.createElement("div");
     /* Carry the tile's own classes over (notably .shot--wide) so the player
        occupies exactly the grid span the tile did. Dropping them collapses a
        full-width tile into a single column and leaves a void beside it. */
-    stack.className = tile.className;
-    stack.classList.add("shot--stack");
+    player.className = tile.className;
+    player.classList.add("shot--stack");
 
     var video = document.createElement("video");
     video.className = "shot__video";
@@ -62,19 +73,26 @@
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("controlslist", "nodownload");
+    video.setAttribute("aria-label", label + " — video");
 
     var poster = tile.getAttribute("data-poster");
     if (poster) video.poster = poster;
 
-    var name = tile.querySelector(".shot__name");
-    video.setAttribute("aria-label", (name ? name.textContent : "Showreel") + " — video");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "mono shot__close";
+    close.textContent = "\u2715";
+    close.setAttribute("aria-label", "Close " + label);
+    close.addEventListener("click", function () {
+      closeClip(player);
+    });
 
-    stack.appendChild(video);
+    player.appendChild(video);
+    if (meta) player.appendChild(meta);
+    player.appendChild(close);
+    openClips.set(player, tile);
 
-    var meta = tile.querySelector(".shot__meta");
-    if (meta) stack.appendChild(meta);
-
-    tile.replaceWith(stack);
+    tile.replaceWith(player);
 
     var attempt = video.play();
     if (attempt && typeof attempt.catch === "function") {
@@ -82,14 +100,38 @@
         /* controls are right there if the browser wants a second click */
       });
     }
-    if (typeof video.focus === "function") video.focus();
+    if (typeof video.focus === "function") video.focus({ preventScroll: true });
+  }
+
+  /* Back to the poster, so the grid is left as it was found. */
+  function closeClip(player) {
+    var tile = openClips.get(player);
+    if (!tile) return;
+
+    openClips.delete(player);
+
+    var video = player.querySelector("video");
+    if (video) video.pause();
+
+    var meta = player.querySelector(".shot__meta");
+    if (meta) tile.appendChild(meta);
+
+    player.replaceWith(tile);
   }
 
   var tiles = document.querySelectorAll(".shot[data-video]");
   Array.prototype.forEach.call(tiles, function (tile) {
     tile.addEventListener("click", function () {
-      activate(tile);
+      openClip(tile);
     });
+  });
+
+  /* Escape closes the player that has focus, as it does the nav panel. */
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var active = document.activeElement;
+    var player = active && active.closest ? active.closest(".shot--stack") : null;
+    if (player) closeClip(player);
   });
 
   /* Only one clip with sound at a time. */

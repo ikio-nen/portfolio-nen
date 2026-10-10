@@ -455,6 +455,28 @@ a { color: inherit; }
 
 .shot:hover .shot__glyph { background: #ff5a2c; }
 
+/* Close control on a playing clip: the inverse of the poster's ▶ — same accent
+   square, opposite corner. */
+.shot__close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: var(--accent);
+  color: #0a0a0b;
+  font-size: .8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--speed);
+}
+
+.shot__close:hover { background: #ff5a2c; }
+
 .shot--wide { grid-column: 1 / -1; }
 
 .shot--stack { cursor: default; }
