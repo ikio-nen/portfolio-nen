@@ -19,7 +19,7 @@
 
   <header class="nav">
     <div class="pad nav__inner">
-      <a class="logo" href="index.html">IKIO<span>.</span></a>
+      <a class="logo" href="index.html">IKIO<span class="blink" style="color:var(--accent)">_</span></a>
 
       <nav class="nav__links" aria-label="Sections">
         <a class="nav__link" href="#work"><span class="nav__num">01/</span>Work</a>
@@ -65,9 +65,18 @@
             </div>
           </div>
 
+          <div class="hero__side">
           <figure class="hero__media">
             <img src="assets/hero.jpg" width="4096" height="3887" alt="Ikio, portrait." fetchpriority="high" decoding="async">
+            <span class="sticker sticker--a" aria-hidden="true">Hello! I&apos;m Ikio &#8212;</span>
+            <span class="sticker sticker--b" aria-hidden="true">Bandel &#183; West Bengal</span>
           </figure>
+          <div class="devchip" aria-hidden="true">
+            <span class="devchip__pins"></span>
+            <span class="devchip__core">DEV</span>
+            <span class="devchip__pins"></span>
+          </div>
+          </div>
         </div>
       </div>
 
@@ -103,10 +112,19 @@
       </div>
     </div>
 
+    <!-- big-word marquee -->
+    <div class="ticker ticker--big" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__run ticker__run--big"><span>HUNCHFALL</span><span class="sep">&#183;</span><span>KAVACH</span><span class="sep">&#183;</span><span>Solhustle</span><span class="sep">&#183;</span><span>Kaizo</span><span class="sep">&#183;</span><span>ESP32</span><span class="sep">&#183;</span><span>Video edits</span><span class="sep">&#183;</span></div>
+        <div class="ticker__run ticker__run--big"><span>HUNCHFALL</span><span class="sep">&#183;</span><span>KAVACH</span><span class="sep">&#183;</span><span>Solhustle</span><span class="sep">&#183;</span><span>Kaizo</span><span class="sep">&#183;</span><span>ESP32</span><span class="sep">&#183;</span><span>Video edits</span><span class="sep">&#183;</span></div>
+      </div>
+    </div>
+
     <!-- 01 / SELECTED WORK -->
     <section class="sec sec--flush" id="work">
       <div class="pad sec-head">
         <span class="mono sec-head__num">01 / SELECTED_WORK</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">4 projects · 4 detail pages</span>
       </div>
 
@@ -223,6 +241,7 @@
     <section class="sec sec--flush" id="services">
       <div class="pad sec-head">
         <span class="mono sec-head__num">02 / What_I_do</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">Three lanes · all active</span>
       </div>
 
@@ -278,6 +297,7 @@
     <section class="sec" id="about">
       <div class="pad sec-head">
         <span class="mono sec-head__num">03 / ABOUT</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">Research · ideas · decks · build</span>
       </div>
 
@@ -311,6 +331,7 @@
     <section class="sec sec--flush" id="history">
       <div class="pad sec-head">
         <span class="mono sec-head__num">04 / Exec_history</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">The short version</span>
       </div>
 
@@ -349,6 +370,7 @@
     <section class="sec" id="hardware">
       <div class="pad sec-head">
         <span class="mono sec-head__num">05 / HARDWARE</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">ESP32 · touch-TFT · breadboard</span>
       </div>
 
@@ -386,6 +408,7 @@
     <section class="sec kaizo" id="kaizo">
       <div class="pad sec-head">
         <span class="mono sec-head__num">06 / KAIZO</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">Brand: red / charcoal / amber</span>
       </div>
 
@@ -471,6 +494,7 @@
     <section class="sec" id="contact">
       <div class="pad sec-head">
         <span class="mono sec-head__num">07 / CONTACT</span>
+        <span class="sec-head__rule" aria-hidden="true"></span>
         <span class="mono sec-head__note">Open to hackathons, collabs, freelance video</span>
       </div>
 
@@ -485,6 +509,7 @@
 
         <div class="contact__body rv">
           <p class="lede">Based near Bandel, West Bengal — open to hackathons, collabs, and freelance video work.</p>
+          <p class="mono termline">ikio@portfolio:~$ <span class="blink">_</span></p>
         </div>
 
         <div class="contact__rows rv">
@@ -502,6 +527,8 @@
 
   </main>
 
+  <div class="footmark rv" aria-hidden="true">IKIO_</div>
+
   <footer class="footer pad">
     <span class="mono">© 2026 IKIO_</span>
     <nav class="footer__links" aria-label="Footer">
@@ -516,6 +543,7 @@
 
 </div>
 
+<div class="cursor-pill" id="cursorPill" aria-hidden="true">Open &rarr;</div>
 <script src="script.js" defer></script>
 </body>
 </html>

@@ -192,3 +192,71 @@
   );
   Array.prototype.forEach.call(els, function (el) { io.observe(el); });
 })();
+
+/* Ericode pass 2: cursor-follower pill on project cards + scroll-spy nav. */
+(function () {
+  "use strict";
+
+  /* "Open →" pill follows the cursor across project cards, eased. */
+  var pill = document.getElementById("cursorPill");
+  if (pill && window.matchMedia("(pointer: fine)").matches) {
+    var tx = 0, ty = 0, px = 0, py = 0, raf = 0, on = false;
+
+    function loop() {
+      px += (tx - px) * 0.16;
+      py += (ty - py) * 0.16;
+      pill.style.transform =
+        "translate(" + px + "px," + py + "px) translate(-50%,-130%)" + (on ? " scale(1)" : " scale(.85)");
+      if (on || Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    document.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      var card = e.target && e.target.closest ? e.target.closest(".pcard") : null;
+      var show = !!card;
+      if (show !== on) {
+        on = show;
+        pill.classList.toggle("on", on);
+      }
+      if (on) kick();
+    });
+    document.addEventListener("mouseleave", function () {
+      on = false;
+      pill.classList.remove("on");
+    });
+    window.addEventListener("scroll", function () {
+      on = false;
+      pill.classList.remove("on");
+    }, { passive: true });
+  }
+
+  /* Scroll-spy: the nav link for the section in view turns accent. */
+  var links = document.querySelectorAll('.nav__links a[href^="#"]');
+  if (links.length && "IntersectionObserver" in window) {
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      map[a.getAttribute("href").slice(1)] = a;
+    });
+    var spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          var a = map[en.target.id];
+          if (a && en.isIntersecting) {
+            Array.prototype.forEach.call(links, function (x) { x.classList.remove("active"); });
+            a.classList.add("active");
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    Object.keys(map).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+})();
