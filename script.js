@@ -260,3 +260,54 @@
     });
   }
 })();
+
+/* Enhance pass: vitals count-up + magnetic pills. Additive; touches nothing above. */
+(function () {
+  "use strict";
+
+  /* Count the vital numbers up when they scroll into view. */
+  var nums = document.querySelectorAll(".vital__num");
+  function countUp(el) {
+    var target = parseInt(el.textContent, 10);
+    if (isNaN(target)) return;
+    var t0 = null, dur = 900;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(frame);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window && nums.length) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          countUp(en.target);
+          cio.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    Array.prototype.forEach.call(nums, function (n) { cio.observe(n); });
+  }
+
+  /* Magnetic pull on pills and buttons (fine pointers only). */
+  if (window.matchMedia("(pointer: fine)").matches) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".pill, .btn--accent"),
+      function (el) {
+        el.addEventListener("mousemove", function (e) {
+          var r = el.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          el.style.transform =
+            "translate(" + dx * 0.18 + "px," + dy * 0.28 + "px)";
+        });
+        el.addEventListener("mouseleave", function () {
+          el.style.transform = "";
+        });
+      }
+    );
+  }
+})();

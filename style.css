@@ -1437,3 +1437,87 @@ body::after {
   .stack__groups { grid-template-columns: minmax(0, 1fr); }
   .ameta { padding: 14px var(--pad); }
 }
+
+/* ==========================================================================
+   Enhance pass — spec readout, scrollbar, shot hover, back-to-top,
+   project art banners, magnetic buttons.
+   ========================================================================== */
+
+/* ---------- Custom scrollbar ------------------------------------------------ */
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+html { scrollbar-width: thin; scrollbar-color: var(--line) var(--bg); }
+
+/* ---------- Hardware spec readout -------------------------------------------- */
+
+.specread { padding-top: clamp(20px, 3vw, 32px); }
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 14px;
+}
+
+.specs > div { background: var(--bg); padding: 14px 16px; }
+
+.specs dt { color: var(--muted); font-size: .62rem; margin-bottom: 8px; }
+
+.specs dd { margin: 0; color: var(--text); font-size: .74rem; }
+
+.specs dd::before { content: "> "; color: var(--accent); }
+
+/* ---------- Shot tile hover ---------------------------------------------------- */
+
+.shot__frame { overflow: hidden; }
+
+.shot__frame img { transition: transform .5s ease; }
+
+.shot:hover .shot__frame img { transform: scale(1.03); }
+
+/* ---------- Project page art banner ---------------------------------------------- */
+
+.phero-art {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #000;
+  overflow: hidden;
+}
+
+.phero-art svg,
+.phero-art img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 30vw, 340px);
+  object-fit: cover;
+}
+
+/* ---------- Terminal labels on project sections ----------------------------------- */
+
+.pbody h2.mono::before { content: "/ "; color: var(--accent); }
+
+/* ---------- Back to top ------------------------------------------------------------- */
+
+.totop {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.totop:hover { color: var(--accent); }
+
+/* ---------- Magnetic buttons ----------------------------------------------------------- */
+
+.pill, .btn { will-change: transform; }
+
+@media (max-width: 760px) {
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
