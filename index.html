@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23e8491d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,23 +22,25 @@
       <a class="logo" href="index.html">IKIO<span>.</span></a>
 
       <nav class="nav__links" aria-label="Sections">
-        <a class="nav__link" href="#work">Work</a>
-        <a class="nav__link" href="#about">About</a>
-        <a class="nav__link" href="#hardware">Hardware</a>
-        <a class="nav__link" href="#kaizo">Kaizo</a>
-        <a class="nav__link" href="#contact">Contact</a>
+        <a class="nav__link" href="#work"><span class="nav__num">01/</span>Work</a>
+        <a class="nav__link" href="#about"><span class="nav__num">02/</span>About</a>
+        <a class="nav__link" href="#hardware"><span class="nav__num">03/</span>Hardware</a>
+        <a class="nav__link" href="#kaizo"><span class="nav__num">04/</span>Kaizo</a>
+        <a class="nav__link" href="#contact"><span class="nav__num">05/</span>Contact</a>
       </nav>
+
+      <a class="pill nav__cta" href="#contact">Say_hello →</a>
 
       <button class="nav__toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navPanel">Menu</button>
     </div>
 
     <div class="nav__panel" id="navPanel" data-open="false">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#kaizo">Kaizo</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#work">01/Work</a></li>
+        <li><a href="#about">02/About</a></li>
+        <li><a href="#hardware">03/Hardware</a></li>
+        <li><a href="#kaizo">04/Kaizo</a></li>
+        <li><a href="#contact">05/Contact</a></li>
       </ul>
     </div>
   </header>
@@ -50,7 +52,11 @@
       <div class="pad">
         <div class="hero__inner">
           <div>
-            <span class="mono hero__label">// portfolio v1.0</span>
+            <div class="hero__badges">
+              <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Available for work</span>
+              <span class="mono hero__clock"><span id="clock">--:--</span> IST · Asia/Kolkata</span>
+            </div>
+            <span class="tlabel">/ SRC_IKIO_HERO</span>
             <h1 class="display h1 hero__title">Ikio — I build things that survive contact with real users.</h1>
             <p class="hero__sub">Second-year CSE @ HETC. I like ideas that are demo-able, honest, and weird enough to win.</p>
             <div class="hero__actions">
@@ -73,16 +79,55 @@
       </div>
     </section>
 
+    <!-- ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__run"><span>Python</span><span class="sep">✦</span><span>C</span><span class="sep">✦</span><span>C++</span><span class="sep">✦</span><span>HTML</span><span class="sep">✦</span><span>CSS</span><span class="sep">✦</span><span>Solana</span><span class="sep">✦</span><span>ESP32</span><span class="sep">✦</span><span>FastAPI</span><span class="sep">✦</span><span>OpenCV</span><span class="sep">✦</span><span>Video editing</span><span class="sep">✦</span><span>Pitch decks</span><span class="sep">✦</span><span>Hackathons</span><span class="sep">✦</span></div>
+        <div class="ticker__run"><span>Python</span><span class="sep">✦</span><span>C</span><span class="sep">✦</span><span>C++</span><span class="sep">✦</span><span>HTML</span><span class="sep">✦</span><span>CSS</span><span class="sep">✦</span><span>Solana</span><span class="sep">✦</span><span>ESP32</span><span class="sep">✦</span><span>FastAPI</span><span class="sep">✦</span><span>OpenCV</span><span class="sep">✦</span><span>Video editing</span><span class="sep">✦</span><span>Pitch decks</span><span class="sep">✦</span><span>Hackathons</span><span class="sep">✦</span></div>
+      </div>
+    </div>
+
+    <!-- vitals -->
+    <div class="vitals">
+      <div class="vital rv">
+        <span class="vital__num">4</span>
+        <span class="vital__label">Projects shipped</span>
+      </div>
+      <div class="vital rv">
+        <span class="vital__num">1</span>
+        <span class="vital__label">SIH 2026 system</span>
+      </div>
+      <div class="vital rv">
+        <span class="vital__num">1</span>
+        <span class="vital__label">Video studio <em>· Kaizo</em></span>
+      </div>
+    </div>
+
     <!-- 01 / SELECTED WORK -->
     <section class="sec sec--flush" id="work">
       <div class="pad sec-head">
-        <span class="mono sec-head__num">01 / Selected work</span>
+        <span class="mono sec-head__num">01 / SELECTED_WORK</span>
         <span class="mono sec-head__note">4 projects · 4 detail pages</span>
       </div>
 
       <div class="grid grid--work">
 
-        <a class="pcard" href="projects/hunchfall.html">
+        <a class="pcard rv" href="projects/hunchfall.html">
+          <span class="pcard__art" aria-hidden="true">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="225" fill="#0a0a0b"/>
+              <g stroke="#1c1c20" stroke-width="1"><path d="M0 45H400M0 90H400M0 135H400M0 180H400"/><path d="M80 0V225M160 0V225M240 0V225M320 0V225"/></g>
+              <g>
+                <rect x="52" y="128" width="13" height="38" fill="#3a3a42"/><line x1="58" y1="112" x2="58" y2="180" stroke="#3a3a42" stroke-width="3"/>
+                <rect x="112" y="140" width="13" height="30" fill="#3a3a42"/><line x1="118" y1="126" x2="118" y2="184" stroke="#3a3a42" stroke-width="3"/>
+                <rect x="172" y="118" width="13" height="42" fill="#3a3a42"/><line x1="178" y1="102" x2="178" y2="174" stroke="#3a3a42" stroke-width="3"/>
+                <rect x="232" y="132" width="13" height="30" fill="#3a3a42"/><line x1="238" y1="118" x2="238" y2="176" stroke="#3a3a42" stroke-width="3"/>
+                <rect x="292" y="62" width="13" height="48" fill="#e8491d"/><line x1="298" y1="46" x2="298" y2="124" stroke="#e8491d" stroke-width="3"/>
+              </g>
+              <polyline points="16,196 110,158 190,170 290,84 384,62" fill="none" stroke="#e8491d" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="pcard__meta"><span>2026 · AI agent</span><span class="pcard__status">Paper-only</span></span>
           <span class="mono pcard__num">01</span>
           <span class="pcard__title">HUNCHFALL</span>
           <span class="pcard__desc">Autonomous Polymarket paper-trading agent. Paper-only — real money never touched.</span>
@@ -96,7 +141,22 @@
           </span>
         </a>
 
-        <a class="pcard" href="projects/kavach.html">
+        <a class="pcard rv" href="projects/kavach.html">
+          <span class="pcard__art" aria-hidden="true">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="225" fill="#0a0a0b"/>
+              <g stroke="#1c1c20" stroke-width="1"><path d="M0 45H400M0 90H400M0 135H400M0 180H400"/><path d="M80 0V225M160 0V225M240 0V225M320 0V225"/></g>
+              <rect x="152" y="32" width="96" height="136" fill="#0a0a0b" stroke="#8a8a93" stroke-width="2"/>
+              <line x1="164" y1="58" x2="236" y2="58" stroke="#3a3a42" stroke-width="5"/>
+              <line x1="164" y1="78" x2="236" y2="78" stroke="#3a3a42" stroke-width="5"/>
+              <line x1="164" y1="98" x2="212" y2="98" stroke="#3a3a42" stroke-width="5"/>
+              <rect x="142" y="112" width="116" height="18" fill="#e8491d" opacity="0.14"/>
+              <line x1="142" y1="121" x2="258" y2="121" stroke="#e8491d" stroke-width="2"/>
+              <polyline points="172,148 186,162 206,134" fill="none" stroke="#e8491d" stroke-width="3"/>
+              <g stroke="#e8491d" stroke-width="2" fill="none"><path d="M132 52V32H152M248 32H268V52M268 148V168H248M152 168H132V148"/></g>
+            </svg>
+          </span>
+          <span class="pcard__meta"><span>SIH 2026 · Python</span><span class="pcard__status">In build</span></span>
           <span class="mono pcard__num">02</span>
           <span class="pcard__title">KAVACH</span>
           <span class="pcard__desc">Fail-closed AI decision-assist for border document verification: “Officers decide; the AI assists.”</span>
@@ -111,7 +171,19 @@
           </span>
         </a>
 
-        <a class="pcard" href="projects/solhustle.html">
+        <a class="pcard rv" href="projects/solhustle.html">
+          <span class="pcard__art" aria-hidden="true">
+            <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="225" fill="#0a0a0b"/>
+              <g stroke="#1c1c20" stroke-width="1"><path d="M0 45H400M0 90H400M0 135H400M0 180H400"/><path d="M80 0V225M160 0V225M240 0V225M320 0V225"/></g>
+              <circle cx="200" cy="112" r="72" fill="none" stroke="#3a3a42" stroke-width="2"/>
+              <circle cx="200" cy="112" r="50" fill="none" stroke="#8a8a93" stroke-width="2"/>
+              <circle cx="200" cy="112" r="28" fill="none" stroke="#e8491d" stroke-width="2"/>
+              <circle cx="200" cy="112" r="6" fill="#e8491d"/>
+              <g stroke="#3a3a42" stroke-width="2"><path d="M200 22V34M200 190V202M110 112H122M278 112H290"/></g>
+            </svg>
+          </span>
+          <span class="pcard__meta"><span>2026 · Solana</span><span class="pcard__status">● Live</span></span>
           <span class="mono pcard__num">03</span>
           <span class="pcard__title">Solhustle</span>
           <span class="pcard__desc">Solana freelance escrow: post the job, lock the money, ship the work, get paid.</span>
@@ -125,7 +197,11 @@
           </span>
         </a>
 
-        <a class="pcard" href="projects/kaizo.html">
+        <a class="pcard rv" href="projects/kaizo.html">
+          <span class="pcard__art" aria-hidden="true">
+            <img src="assets/kaizo-card.png" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="pcard__meta"><span>Est. 2024 · Studio</span><span class="pcard__status">● Active</span></span>
           <span class="mono pcard__num">04</span>
           <span class="pcard__title">Kaizo</span>
           <span class="pcard__desc">My video editing studio (est. 2024). Showreels, event aftermovies, edits that make demos look expensive.</span>
@@ -142,17 +218,73 @@
       </div>
     </section>
 
-    <!-- 02 / ABOUT -->
+
+    <!-- 02 / WHAT_I_DO -->
+    <section class="sec sec--flush" id="services">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">02 / What_I_do</span>
+        <span class="mono sec-head__note">Three lanes · all active</span>
+      </div>
+
+      <div class="svcs">
+        <div class="svc rv">
+          <div class="svc__top">
+            <span class="mono svc__index">0001</span>
+            <span class="svc__active">● Active</span>
+          </div>
+          <h3 class="svc__title">Hackathon builds</h3>
+          <span class="mono svc__time">Ongoing · ships in days</span>
+          <p class="svc__desc">Research, ideas, pitch decks, and the build itself — HUNCHFALL, KAVACH, Solhustle.</p>
+          <div class="codepanel" aria-hidden="true"><span class="k">const</span> build = {
+  idea: <span class="s">"weird enough to win"</span>,
+  deck: <span class="s">"demo-first"</span>,
+  ship: <span class="s">"before judging"</span>,
+}; <span class="c">// no slides without a demo</span></div>
+        </div>
+
+        <div class="svc rv">
+          <div class="svc__top">
+            <span class="mono svc__index">0002</span>
+            <span class="svc__active">● Active</span>
+          </div>
+          <h3 class="svc__title">Video editing</h3>
+          <span class="mono svc__time">Kaizo · est. 2024</span>
+          <p class="svc__desc">Showreels, event aftermovies, anime edits — cuts that make demos look expensive.</p>
+          <ul class="checkpanel">
+            <li><span class="tick">✓</span>Cut check</li>
+            <li><span class="tick">✓</span>Beat check</li>
+            <li><span class="tick">✓</span>Retention check</li>
+          </ul>
+        </div>
+
+        <div class="svc rv">
+          <div class="svc__top">
+            <span class="mono svc__index">0003</span>
+            <span class="svc__active">● Active</span>
+          </div>
+          <h3 class="svc__title">Pitch decks</h3>
+          <span class="mono svc__time">Ongoing · judge-tested</span>
+          <p class="svc__desc">Decks built around the demo, not the other way round. SIH and hackathon formats.</p>
+          <ul class="checkpanel">
+            <li><span class="tick">✓</span>Hook check</li>
+            <li><span class="tick">✓</span>Demo check</li>
+            <li><span class="tick">✓</span>Ask check</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / ABOUT -->
     <section class="sec" id="about">
       <div class="pad sec-head">
-        <span class="mono sec-head__num">02 / About</span>
+        <span class="mono sec-head__num">03 / ABOUT</span>
         <span class="mono sec-head__note">Research · ideas · decks · build</span>
       </div>
 
       <div class="pad about">
-        <p class="about__bio">I’m a second-year CSE student at Hooghly Engineering &amp; Technology College who ships: hackathon builds (HUNCHFALL, KAVACH, Solhustle), an SIH 2026 system, and Kaizo — my video editing studio. I do research, ideas, pitch decks, and the build itself. My standard for demos: nothing simulated, presented as real.</p>
+        <p class="about__bio rv">I’m a second-year CSE student at Hooghly Engineering &amp; Technology College who ships: hackathon builds (HUNCHFALL, KAVACH, Solhustle), an SIH 2026 system, and Kaizo — my video editing studio. I do research, ideas, pitch decks, and the build itself. My standard for demos: nothing simulated, presented as real.</p>
 
-        <figure class="about__stage">
+        <figure class="about__stage rv">
           <img src="assets/stage-pitch.jpg" width="1920" height="1080" alt="Ikio pitching on stage with a mic." loading="lazy" decoding="async">
           <figcaption class="mono">Stage pitch</figcaption>
         </figure>
@@ -174,10 +306,49 @@
       </ul>
     </section>
 
-    <!-- 03 / HARDWARE -->
+
+    <!-- 04 / EXEC_HISTORY -->
+    <section class="sec sec--flush" id="history">
+      <div class="pad sec-head">
+        <span class="mono sec-head__num">04 / Exec_history</span>
+        <span class="mono sec-head__note">The short version</span>
+      </div>
+
+      <div class="exec">
+        <div class="exec__row rv">
+          <span class="mono exec__date">2024 — Present</span>
+          <div>
+            <h3 class="exec__role">Founder, Kaizo</h3>
+            <span class="mono exec__path">~/kaizo · video studio</span>
+            <p class="exec__desc">Started a video editing studio: showreels, event aftermovies, and edits for brands and creators.</p>
+            <p class="exec__metric"><strong>Est. 2024.</strong> Still cutting.</p>
+          </div>
+        </div>
+        <div class="exec__row rv">
+          <span class="mono exec__date">2025 — 2029</span>
+          <div>
+            <h3 class="exec__role">B.Tech CSE, HETC</h3>
+            <span class="mono exec__path">~/hetc · hooghly</span>
+            <p class="exec__desc">Computer Science undergrad at Hooghly Engineering &amp; Technology College. Second year, building in public.</p>
+            <p class="exec__metric">Writes <strong>Python, C, C++</strong> — and just enough HTML/CSS.</p>
+          </div>
+        </div>
+        <div class="exec__row rv">
+          <span class="mono exec__date">2026 — Present</span>
+          <div>
+            <h3 class="exec__role">Hackathon builder</h3>
+            <span class="mono exec__path">~/hackathons · sih-2026</span>
+            <p class="exec__desc">Shipped HUNCHFALL (Polymarket paper-trading agent), KAVACH (SIH 2026 document screening), and Solhustle (Solana freelance escrow, live).</p>
+            <p class="exec__metric"><strong>3 builds shipped</strong> in the 2026 run — demos over slideware.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / HARDWARE -->
     <section class="sec" id="hardware">
       <div class="pad sec-head">
-        <span class="mono sec-head__num">03 / Hardware</span>
+        <span class="mono sec-head__num">05 / HARDWARE</span>
         <span class="mono sec-head__note">ESP32 · touch-TFT · breadboard</span>
       </div>
 
@@ -187,7 +358,7 @@
       </div>
 
       <div class="shots">
-        <button class="shot" type="button" data-video="assets/hardware-tft.mp4" data-poster="assets/hardware-tft.jpg">
+        <button class="shot rv" type="button" data-video="assets/hardware-tft.mp4" data-poster="assets/hardware-tft.jpg">
           <span class="shot__frame">
             <img src="assets/hardware-tft.jpg" width="1080" height="1920" alt="ESP32 touch-TFT demo poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -198,7 +369,7 @@
           </span>
         </button>
 
-        <button class="shot" type="button" data-video="assets/hardware-build.mp4" data-poster="assets/hardware-build.jpg">
+        <button class="shot rv" type="button" data-video="assets/hardware-build.mp4" data-poster="assets/hardware-build.jpg">
           <span class="shot__frame">
             <img src="assets/hardware-build.jpg" width="540" height="960" alt="ESP32 and breadboard build shot poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -214,12 +385,12 @@
     <!-- 04 / KAIZO -->
     <section class="sec kaizo" id="kaizo">
       <div class="pad sec-head">
-        <span class="mono sec-head__num">04 / Kaizo</span>
+        <span class="mono sec-head__num">06 / KAIZO</span>
         <span class="mono sec-head__note">Brand: red / charcoal / amber</span>
       </div>
 
       <div class="pad kaizo__inner">
-        <img class="kaizo__brand" src="assets/kaizo-card.png" width="1376" height="768" alt="Kaizo brand card — video agency, since 2024." loading="lazy" decoding="async">
+        <img class="kaizo__brand rv" src="assets/kaizo-card.png" width="1376" height="768" alt="Kaizo brand card — video agency, since 2024." loading="lazy" decoding="async">
 
         <div class="kaizo__copy">
           <p class="lede">My video editing studio (est. 2024). Showreels, event aftermovies, edits that make demos look expensive.</p>
@@ -228,7 +399,7 @@
       </div>
 
       <div class="shots">
-        <button class="shot" type="button" data-video="assets/showreel-1.mp4" data-poster="assets/showreel-1.jpg">
+        <button class="shot rv" type="button" data-video="assets/showreel-1.mp4" data-poster="assets/showreel-1.jpg">
           <span class="shot__frame">
             <img src="assets/showreel-1.jpg" width="2560" height="1440" alt="Showreel 01 poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -239,7 +410,7 @@
           </span>
         </button>
 
-        <button class="shot" type="button" data-video="assets/showreel-2.mp4" data-poster="assets/showreel-2.jpg">
+        <button class="shot rv" type="button" data-video="assets/showreel-2.mp4" data-poster="assets/showreel-2.jpg">
           <span class="shot__frame">
             <img src="assets/showreel-2.jpg" width="1080" height="1350" alt="Showreel 02 poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -250,7 +421,7 @@
           </span>
         </button>
 
-        <button class="shot" type="button" data-video="assets/showreel-3.mp4" data-poster="assets/showreel-3.jpg">
+        <button class="shot rv" type="button" data-video="assets/showreel-3.mp4" data-poster="assets/showreel-3.jpg">
           <span class="shot__frame">
             <img src="assets/showreel-3.jpg" width="3840" height="1728" alt="Showreel 03 poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -261,7 +432,7 @@
           </span>
         </button>
 
-        <button class="shot" type="button" data-video="assets/showreel-4.mp4" data-poster="assets/showreel-4.jpg">
+        <button class="shot rv" type="button" data-video="assets/showreel-4.mp4" data-poster="assets/showreel-4.jpg">
           <span class="shot__frame">
             <img src="assets/showreel-4.jpg" width="3840" height="2112" alt="Showreel 04 poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -272,7 +443,7 @@
           </span>
         </button>
 
-        <button class="shot shot--wide" type="button" data-video="assets/showreel-5.mp4" data-poster="assets/showreel-5.jpg">
+        <button class="shot shot--wide rv" type="button" data-video="assets/showreel-5.mp4" data-poster="assets/showreel-5.jpg">
           <span class="shot__frame">
             <img src="assets/showreel-5.jpg" width="1280" height="720" alt="Showreel 05 poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -283,7 +454,7 @@
           </span>
         </button>
 
-        <button class="shot shot--wide" type="button" data-video="assets/kaizo-site.mp4" data-poster="assets/kaizo-site.jpg">
+        <button class="shot shot--wide rv" type="button" data-video="assets/kaizo-site.mp4" data-poster="assets/kaizo-site.jpg">
           <span class="shot__frame">
             <img src="assets/kaizo-site.jpg" width="1900" height="966" alt="Kaizo studio website walkthrough poster." loading="lazy" decoding="async">
             <span class="shot__glyph" aria-hidden="true">▶</span>
@@ -299,19 +470,31 @@
     <!-- 05 / CONTACT -->
     <section class="sec" id="contact">
       <div class="pad sec-head">
-        <span class="mono sec-head__num">05 / Contact</span>
+        <span class="mono sec-head__num">07 / CONTACT</span>
         <span class="mono sec-head__note">Open to hackathons, collabs, freelance video</span>
       </div>
 
       <div class="pad">
-        <h2 class="display contact__title">LET’S BUILD</h2>
+        <span class="tlabel">/ INIT_MESSAGE</span>
+        <h2 class="display contact__title rv">LET'S BUILD</h2>
 
-        <div class="contact__body">
+        <div class="contact__direct rv">
+          <span class="tlabel">/ DIRECT</span><br>
+          <a class="contact__email" href="mailto:saswatahowladar@gmail.com">&lt;saswatahowladar@gmail.com&gt;</a>
+        </div>
+
+        <div class="contact__body rv">
           <p class="lede">Based near Bandel, West Bengal — open to hackathons, collabs, and freelance video work.</p>
+        </div>
 
-          <div class="contact__list">
-            <a href="https://github.com/ikio-nen" target="_blank" rel="noopener noreferrer">GitHub <span>github.com/ikio-nen</span></a>
-            <a href="mailto:saswatahowladar@gmail.com">Email <span>saswatahowladar@gmail.com</span></a>
+        <div class="contact__rows rv">
+          <div class="contact__cell">
+            <span class="tlabel">/ ELSEWHERE</span>
+            <a href="https://github.com/ikio-nen" target="_blank" rel="noopener noreferrer">GitHub →</a>
+          </div>
+          <div class="contact__cell">
+            <span class="tlabel">/ STATUS</span>
+            <a href="mailto:saswatahowladar@gmail.com">Available for work →</a>
           </div>
         </div>
       </div>
@@ -320,8 +503,14 @@
   </main>
 
   <footer class="footer pad">
-    <span class="mono">© 2026 Ikio</span>
-    <span class="mono">Saswata Howladar</span>
+    <span class="mono">© 2026 IKIO_</span>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#work">01/Work</a>
+      <a href="#about">02/About</a>
+      <a href="#hardware">03/Hardware</a>
+      <a href="#kaizo">04/Kaizo</a>
+      <a href="#contact">05/Contact</a>
+    </nav>
     <span class="mono">Built by hand, no templates were harmed</span>
   </footer>
 

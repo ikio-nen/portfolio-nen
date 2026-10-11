@@ -147,3 +147,48 @@
     true
   );
 })();
+
+/* Ericode pass: live IST clock + scroll reveal. Additive; touches nothing above. */
+(function () {
+  "use strict";
+
+  document.documentElement.classList.add("js");
+
+  /* Ticking clock, Asia/Kolkata. */
+  var clock = document.getElementById("clock");
+  function tick() {
+    if (!clock) return;
+    try {
+      clock.textContent = new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Kolkata",
+      }).format(new Date());
+    } catch (e) {
+      clock.textContent = "";
+    }
+  }
+  if (clock) {
+    tick();
+    setInterval(tick, 20000);
+  }
+
+  /* Scroll reveal: sections rise in once. */
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || !els.length) {
+    Array.prototype.forEach.call(els, function (el) { el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+  Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+})();
