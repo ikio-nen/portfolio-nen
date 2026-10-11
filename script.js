@@ -311,3 +311,92 @@
     );
   }
 })();
+
+/* MORE BETTER: boot, progress, typing line, portrait parallax, wordmark drift. Additive. */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Boot overlay: lift shortly after load, hard fallback at 2.2s. */
+  var boot = document.getElementById("boot");
+  if (boot) {
+    var lifted = false;
+    function lift() {
+      if (!lifted) { lifted = true; boot.classList.add("done"); }
+    }
+    window.addEventListener("load", function () { setTimeout(lift, reduced ? 0 : 350); });
+    setTimeout(lift, 2200);
+  }
+
+  /* Scroll progress bar, rAF-throttled. */
+  var bar = document.getElementById("progress");
+  if (bar && !reduced) {
+    var ticking = false;
+    function upd() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+    }, { passive: true });
+    upd();
+  }
+
+  /* Hero terminal typing line. */
+  var typed = document.getElementById("typed");
+  if (typed && !reduced) {
+    var txt = "cat mission.txt  →  ship demos that survive judges.";
+    var i = 0;
+    function type() {
+      if (i <= txt.length) {
+        typed.textContent = txt.slice(0, i);
+        i++;
+        setTimeout(type, i < 16 ? 70 : 34);
+      }
+    }
+    setTimeout(type, 900);
+  }
+
+  /* Hero portrait: gentle parallax toward the cursor (fine pointers only). */
+  var media = document.querySelector(".hero__media");
+  if (media && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    var px = 0, py = 0, cx = 0, cy = 0, raf = null;
+    function loop() {
+      cx += (px - cx) * 0.08;
+      cy += (py - cy) * 0.08;
+      media.style.transform = "translate(" + cx + "px," + cy + "px)";
+      if (Math.abs(px - cx) > 0.1 || Math.abs(py - cy) > 0.1) raf = requestAnimationFrame(loop);
+      else raf = null;
+    }
+    document.querySelector(".hero").addEventListener("mousemove", function (e) {
+      var r = media.getBoundingClientRect();
+      px = (e.clientX - (r.left + r.width / 2)) * 0.03;
+      py = (e.clientY - (r.top + r.height / 2)) * 0.03;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    document.querySelector(".hero").addEventListener("mouseleave", function () {
+      px = 0; py = 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+  }
+
+  /* Footer wordmark: drifts left as you scroll the footer into view. */
+  var word = document.querySelector(".footmark");
+  if (word && !reduced) {
+    var wt = false;
+    function wupd() {
+      var r = word.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.top < vh && r.bottom > 0) {
+        var k = Math.min(Math.max((vh - r.top) / vh, 0), 1);
+        word.style.transform = "translateX(" + (-k * 90) + "px)";
+      }
+      wt = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!wt) { wt = true; requestAnimationFrame(wupd); }
+    }, { passive: true });
+  }
+})();

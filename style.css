@@ -1521,3 +1521,66 @@ html { scrollbar-width: thin; scrollbar-color: var(--line) var(--bg); }
 @media (max-width: 760px) {
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   MORE BETTER — boot, progress, typing line, contact face, exec hover.
+   ========================================================================== */
+
+/* ---------- Boot overlay ------------------------------------------------------ */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  transition: opacity .45s ease, visibility .45s;
+}
+
+.boot.done { opacity: 0; visibility: hidden; }
+
+.boot .mono { color: var(--accent); font-size: .8rem; }
+
+/* ---------- Scroll progress ----------------------------------------------------- */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 250;
+}
+
+/* ---------- Hero typing line ------------------------------------------------------ */
+
+.type-line { margin-top: 18px; color: var(--muted); min-height: 1.4em; }
+
+.type-line .tp { color: var(--accent); }
+
+/* ---------- Contact face ------------------------------------------------------------ */
+
+.contact__head { display: flex; gap: 20px; align-items: center; }
+
+.contact__face {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--line);
+  flex: none;
+}
+
+/* ---------- Exec history hover --------------------------------------------------------- */
+
+.exec__row { transition: background .25s ease; }
+
+.exec__row:hover { background: #101014; }
+
+.exec__row:hover .exec__role { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .boot { display: none; }
+}

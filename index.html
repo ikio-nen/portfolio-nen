@@ -15,6 +15,9 @@
 </head>
 <body id="top">
 
+<div class="boot" id="boot" aria-hidden="true"><span class="mono">ikio@portfolio:~$ ./boot<span class="blink">_</span></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <div class="shell">
 
   <header class="nav">
@@ -59,6 +62,7 @@
             <span class="tlabel">/ SRC_IKIO_HERO</span>
             <h1 class="display h1 hero__title">Ikio — I build things that survive contact with <span class="hl">real users.</span></h1>
             <p class="hero__sub">Second-year CSE @ HETC. I like ideas that are demo-able, honest, and weird enough to win.</p>
+            <p class="mono type-line rv" aria-hidden="true"><span class="tp">$</span> <span id="typed"></span><span class="blink">_</span></p>
             <div class="hero__actions">
               <a class="btn btn--accent" href="#work">See the work</a>
               <a class="btn" href="https://github.com/ikio-nen" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -370,21 +374,6 @@
         <span class="tlabel">Design_philosophy</span>
         <p class="display philo__q">&ldquo;Nothing simulated, presented as real.&rdquo;</p>
       </blockquote>
-
-      <ul class="stats">
-        <li>
-          <strong class="display">4</strong>
-          <span class="mono">Projects</span>
-        </li>
-        <li>
-          <strong class="display">1</strong>
-          <span class="mono">SIH system</span>
-        </li>
-        <li>
-          <strong class="display">1</strong>
-          <span class="mono">Video studio</span>
-        </li>
-      </ul>
     </section>
 
 
@@ -569,8 +558,13 @@
       </div>
 
       <div class="pad">
-        <span class="tlabel">/ INIT_MESSAGE</span>
-        <h2 class="display contact__title rv">LET'S BUILD</h2>
+        <div class="contact__head rv">
+          <img class="contact__face" src="assets/hero.jpg" alt="Ikio." loading="lazy" decoding="async">
+          <div>
+            <span class="tlabel">/ INIT_MESSAGE</span>
+            <h2 class="display contact__title">LET'S BUILD</h2>
+          </div>
+        </div>
 
         <div class="contact__direct rv">
           <span class="tlabel">/ DIRECT</span><br>
