@@ -1,60 +1,48 @@
-# Ikio — portfolio
+# Saswata Howladar — aka IKIO (Portfolio v2)
 
-Hand-coded static portfolio for Saswata "Ikio" Howladar — hackathon builds, an
-SIH 2026 system, and Kaizo, a video editing studio. Dark brutalist, monochrome
-with one red-orange accent.
+Dark obsidian (`#000000`) portfolio with **bone white (`#F5F5F0`) & antique gold (`#D4AF37`)** animated background art, **Ethiack-style interactive UX** (`console.log` telemetry rail, `[ ⌘K ]` command palette, hover-index work list, interactive pipeline rail), a custom **Japanese Katana + Cuban-link Rap Chains loader**, **GSAP motion**, and a full **Cloudflare D1 CMS at `/admin` (NO R2)**.
 
-No build step, no frameworks, no package manager. Open `index.html`.
+## Stack
 
-## Pages
+- **Frontend:** Vite + React 19 + TypeScript + Tailwind CSS v4 + GSAP
+- **Backend:** Cloudflare Worker (`worker/index.ts`) + Workers Static Assets (`./dist`)
+- **Database:** Cloudflare D1 (`portfolio-db`, text/links/repo paths only — **no R2 bucket**)
 
-| Path | What's on it |
-| --- | --- |
-| `index.html` | Hero, `01 / SELECTED WORK` (4 cards), `02 / ABOUT` (bio + stage still + stat strip), `03 / HARDWARE`, `04 / KAIZO` (6 click-to-play clips), `05 / CONTACT` |
-| `projects/hunchfall.html` | HUNCHFALL — autonomous Polymarket **paper-trading** agent. `01 / 04` |
-| `projects/kavach.html` | KAVACH — SIH 2026 (SIH26188) document-verification assist. `02 / 04` |
-| `projects/solhustle.html` | Solhustle — Solana freelance escrow, live at [solhustle.xyz](https://solhustle.xyz). `03 / 04` |
-| `projects/kaizo.html` | Kaizo — video editing studio (est. 2024). `04 / 04` |
-| `404.html` | Brutalist not-found page |
+## Verified Live Sites & Credits (`2026-12-27`)
 
-Each detail page ends with `← prev / next →` navigation that wraps around the
-four projects.
+- **MERLIN** (`https://merlin.745482.xyz`) — Made with Falacy Labs · `LIVE`
+- **lumos.** (`https://lumos.745482.xyz`) — Made with Falacy Labs · `LIVE`
+- **Jodiac Studio** (`https://jodiac.pages.dev`) — Ikio / Jodiac · `LIVE`
+- **Arambh Health** (`https://arambh-health-application.vercel.app`) — Ikio × Team Nivox (SIH team) · `LIVE`
+- **Solhustle** — Ikio × Team Mentalist · `In Progress` (`solhustle.xyz` returned `404`; Vercel preview auth-gated)
+- **KAVACH (SIH26188)** — Ikio × Team Nivox (SIH team) · `In Progress`
+- **HUNCHFALL** — Team dead Wallets · Ikio · `In Progress` (`paper prediction · no trade placed`)
 
-## Assets
+See [docs/links-check.md](docs/links-check.md) for the HTTP verification log.
 
-`assets/` holds the curated web-ready pack — 20 files, ~81 MB:
+## Storage Limits & No-R2 Policy
 
-- `hero.jpg` — portrait
-- `kaizo-card.png` — Kaizo brand card
-- `showreel-1..5.mp4` + matching `.jpg` posters (05 is the Demon Slayer anime edit)
-- `hardware-tft.mp4`, `hardware-build.mp4` + posters (ESP32 hardware prototype footage)
-- `kaizo-site.mp4` + poster, `stage-pitch.mp4` + poster
+- **D1 Free:** 500 MB per database (this portfolio's text data is < 1 MB).
+- **Workers Static Assets Free:** 20,000 files per version, 25 MiB max per file.
+- **No R2:** Images and videos live inside `public/assets/`. The `/admin` CMS stores `image_path` strings only and never fakes runtime uploads.
 
-Video is 720p H.264, ≤10 MB per clip, and is served in place — nothing is
-re-encoded at runtime. Posters are set on every clip; clips are click-to-play.
+## Local Development
 
-## Run it locally
-
-```sh
-python3 -m http.server 8000
-# then open http://127.0.0.1:8000/
+```powershell
+npm install
+npm run types
+npm run db:migrate:local
+npm run typecheck
+npm run build
+npx wrangler dev
 ```
 
-Any static host works. For GitHub Pages: **Settings → Pages → Deploy from a
-branch → `main` / `/ (root)`**. The included `.nojekyll` keeps Jekyll out of the
-way, and because `404.html` sits at the root, Pages serves it for missing paths.
+To test `/admin` locally, add `ADMIN_TOKEN=your-local-secret` to `.dev.vars` (git-ignored).
 
-## Notes
+## Database Backup & Deploy (Only When Approved)
 
-- All copy is written, not generated filler — no lorem ipsum, no stock imagery,
-  no invented metrics or awards.
-- HUNCHFALL is paper-only. The page says so: `paper prediction · no trade placed`.
-- The only external requests are Google Fonts (Archivo Black, Inter, JetBrains Mono).
-- `FREBUFF_PROMPT.md` is the build brief this site was implemented against —
-  design tokens, asset manifest, copy, site map, honesty rules, done criteria.
-
-## Links
-
-- GitHub: [@ikio-nen](https://github.com/ikio-nen)
-- Email: [saswatahowladar@gmail.com](mailto:saswatahowladar@gmail.com)
-- Solhustle (live): [solhustle.xyz](https://solhustle.xyz)
+```powershell
+npm run db:export          # exports remote D1 to backup.sql
+npm run db:migrate:remote  # applies migrations to remote D1
+npm run deploy             # builds dist/ and deploys via Wrangler
+```
