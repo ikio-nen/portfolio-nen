@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import type { BootstrapData } from "@/lib/types";
-import { Header } from "@/components/site/Header";
+import { ZentryNavbar } from "@/components/zentry/ZentryNavbar";
 import { CommandPalette } from "@/components/site/CommandPalette";
-import { ScrollProgressBar } from "@/components/site/ScrollProgressBar";
-import { PreloaderOverlay } from "@/components/site/PreloaderOverlay";
 import { HomePage } from "@/pages/HomePage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { AdminPage } from "@/pages/AdminPage";
@@ -26,7 +24,10 @@ function ScrollManager() {
     if (hash) {
       const id = hash.slice(1);
       window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        const el = document.getElementById(id);
+        if (!el) return;
+        const far = Math.abs(el.getBoundingClientRect().top) > window.innerHeight * 2;
+        el.scrollIntoView({ behavior: far ? "auto" : "smooth", block: "start" });
       }, 60);
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
@@ -39,7 +40,6 @@ function ScrollManager() {
 function Shell() {
   const [data, setData] = useState<BootstrapData>(EMPTY_BOOTSTRAP);
   const [loaded, setLoaded] = useState(false);
-  const [loaderDone, setLoaderDone] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [totalViews, setTotalViews] = useState(0);
   const location = useLocation();
@@ -87,94 +87,87 @@ function Shell() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const handleLoaderDone = useCallback(() => setLoaderDone(true), []);
+  const isHome = location.pathname === "/";
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-[#0E0C0B] text-[#EFE6D2]">
+    <div className={`min-h-screen flex flex-col relative ${isHome ? "bg-[#DFDFF0]" : "bg-[#010101] text-[#F0F2FA]"}`}>
       <ScrollManager />
-      {!isAdmin && <ScrollProgressBar />}
-      {!isAdmin && <PreloaderOverlay onDone={handleLoaderDone} />}
+      {!isAdmin && <ZentryNavbar onOpenCmd={() => setCmdOpen(true)} />}
 
-      <div className="relative z-10 flex flex-col min-h-screen">
-        {!isAdmin && <Header onOpenCmd={() => setCmdOpen(true)} />}
-
-        <main className="flex-1">
-          {!loaded && !isAdmin ? (
-            <div className="container-ikio py-32 font-body text-[16px] text-[#EFE6D2]/80">
-              Loading portfolio from Cloudflare D1…
-            </div>
-          ) : (
-            <Routes>
-              <Route
-                path="/"
-                element={<HomePage data={data} loaderDone={loaderDone} totalViews={totalViews} />}
-              />
-              <Route path="/projects/:slug" element={<ProjectDetailPage data={data} />} />
-              <Route path="/admin/*" element={<AdminPage onDataChanged={refreshBootstrap} />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          )}
-        </main>
-
-        {!isAdmin && (
-          <footer className="band-ink border-t border-[#EFE6D2]/20">
-            <div className="container-ikio py-10 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4 font-body text-[14px] text-[#EFE6D2]/85">
-                <span>
-                  © 2026 <strong className="text-[#EFE6D2]">Saswata Howladar</strong> · aka{" "}
-                  <strong className="text-[#E8AD2F]">IKIO</strong> · Bandel, West Bengal
-                </span>
-                <div className="flex flex-wrap items-center gap-6">
-                  <a
-                    href="https://github.com/ikio-nen"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://github.com/ikio-nen/portfolio-nen"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
-                  >
-                    Source
-                  </a>
-                  <a
-                    href="mailto:saswatahowladar@gmail.com"
-                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
-                  >
-                    Email
-                  </a>
-                  <span className="border border-[#E8AD2F]/60 px-2.5 py-1 text-[#E8AD2F] tabular-nums">
-                    ● {totalViews} views
-                  </span>
-                  <Link
-                    to="/admin"
-                    className="text-[#EFE6D2]/80 hover:text-[#E8AD2F] min-h-[44px] inline-flex items-center"
-                  >
-                    /admin CMS
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="text-[#EFE6D2] hover:text-[#E8AD2F] min-h-[44px] inline-flex items-center cursor-pointer"
-                  >
-                    ↑ Top
-                  </button>
-                </div>
-              </div>
-              <p className="font-body text-[14px] text-[#EFE6D2]/65 border-t border-[#EFE6D2]/12 pt-4">
-                Art credits: supplied posters &amp; Indian stamp artworks from{" "}
-                <code className="text-[#EFE6D2]/85">assets/art/</code> (Seedhe Maut, Nanku &amp; traditional Indian
-                mudra/lotus prints — credited as supplied reference art). Devfolio stats sourced verbatim from{" "}
-                <code className="text-[#EFE6D2]/85">devfolio-recapped.jpg</code>.
-              </p>
-            </div>
-          </footer>
+      <main className={`flex-1 ${!isHome && !isAdmin ? "pt-24" : ""}`}>
+        {!loaded && !isAdmin ? (
+          <div className="min-h-screen flex items-center justify-center bg-[#010101] text-[#EDFF66] font-zdisplay text-4xl tracking-wider">
+            IKIO…
+          </div>
+        ) : (
+          <Routes>
+            <Route
+              path="/"
+              element={<HomePage data={data} loaderDone={true} totalViews={totalViews} />}
+            />
+            <Route path="/projects/:slug" element={<ProjectDetailPage data={data} />} />
+            <Route path="/admin/*" element={<AdminPage onDataChanged={refreshBootstrap} />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         )}
-      </div>
+      </main>
+
+      {!isAdmin && (
+        <footer className="w-full bg-[#5724FF] text-[#010101]">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 py-6 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 text-[13px] font-medium">
+              <span>
+                © 2026 <strong>Saswata Howladar</strong> · aka <strong>IKIO</strong> · Bandel, WB
+              </span>
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href="https://github.com/ikio-nen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center hover:underline"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://github.com/ikio-nen/portfolio-nen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[40px] inline-flex items-center hover:underline"
+                >
+                  Source
+                </a>
+                <a
+                  href="mailto:saswatahowladar@gmail.com"
+                  className="min-h-[40px] inline-flex items-center hover:underline"
+                >
+                  Email
+                </a>
+                <span className="rounded-full bg-[#010101] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#EDFF66] tabular-nums">
+                  ● {totalViews} views
+                </span>
+                <Link
+                  to="/admin"
+                  className="min-h-[40px] inline-flex items-center font-semibold hover:underline"
+                >
+                  /admin CMS
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
+                  className="min-h-[40px] inline-flex items-center font-semibold hover:underline cursor-pointer"
+                >
+                  ↑ Top
+                </button>
+              </div>
+            </div>
+            <p className="text-[12px] text-[#010101]/75 border-t border-[#010101]/15 pt-3">
+              Art credits: supplied posters &amp; Indian stamp prints from{" "}
+              <code>assets/art/</code> (Seedhe Maut, Nanku &amp; traditional prints). Devfolio stats
+              from <code>devfolio-recapped.jpg</code>.
+            </p>
+          </div>
+        </footer>
+      )}
 
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} projects={data.projects} />
     </div>

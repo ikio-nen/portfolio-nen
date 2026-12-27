@@ -10,16 +10,15 @@ interface Props {
 }
 
 // Targets must match the real section ids on HomePage.tsx
-// (#hero, #work, #videos, #hackathons, #github, #art, #collab, #contact).
+// (#hero, #origin, #work, #videos, #hackathons, #art, #contact).
 const SECTIONS = [
-  { label: "01 / Origin of Ikio", href: "/#hero" },
-  { label: "02 / Verified Work Index", href: "/#work" },
-  { label: "03 / Kaizo Reels & Hardware Lab", href: "/#videos" },
-  { label: "04 / Devfolio & Hackathons", href: "/#hackathons" },
-  { label: "05 / GitHub Index", href: "/#github" },
-  { label: "06 / Wall of Art", href: "/#art" },
-  { label: "07 / Collab Scopes & FAQ", href: "/#collab" },
-  { label: "08 / Contact Console", href: "/#contact" },
+  { label: "01 / Hero Reels", href: "/#hero" },
+  { label: "02 / Origin & Portrait", href: "/#origin" },
+  { label: "03 / Builds Bento Grid", href: "/#work" },
+  { label: "04 / Kaizo Reels & Hardware", href: "/#videos" },
+  { label: "05 / Devfolio & 7 Hackathons", href: "/#hackathons" },
+  { label: "06 / India × Japan Art Wall", href: "/#art" },
+  { label: "07 / Contact Console", href: "/#contact" },
 ];
 
 export function CommandPalette({ open, onClose, projects }: Props) {
