@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ikionen",
+  "compatibility_date": "2026-12-24",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-db",
+      "database_id": "f740a04b-8a27-4f60-b446-e3ae675f9195",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
