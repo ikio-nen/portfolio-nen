@@ -1,0 +1,106 @@
+/* Adapted from annnimate-starter-pack/magnetic-tag-cloud (compact portfolio stage) */
+
+.scramble-mid {
+  color: var(--gold);
+}
+.scramble-end {
+  color: inherit;
+}
+
+.ikio-mtc-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+}
+
+.ikio-mtc-cloud {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 290px;
+  padding: 28px 20px;
+}
+
+.ikio-mtc-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ikio-mtc-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 2.35em;
+  padding: 0 1.05em;
+  border: 1px solid var(--rule);
+  background: rgba(8, 8, 10, 0.9);
+  color: #f5f5f0;
+  font-family: var(--font-mono);
+  font-size: calc(clamp(12px, 1.05vw, 14px) * var(--mtc-fit, 1));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.ikio-mtc-tag--gold {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #000000;
+  font-weight: 600;
+}
+
+.ikio-mtc-tag--crimson {
+  background: rgba(196, 30, 58, 0.2);
+  border-color: #c41e3a;
+  color: #f5f5f0;
+}
+
+.ikio-mtc-tag--white {
+  background: #f5f5f0;
+  border-color: #f5f5f0;
+  color: #000000;
+  font-weight: 600;
+}
+
+html.theme-light .ikio-mtc-tag {
+  background: #faf7f1;
+  color: #0b0b0d;
+  border-color: rgba(11, 11, 13, 0.28);
+}
+html.theme-light .ikio-mtc-tag--gold {
+  background: #8e6706;
+  border-color: #8e6706;
+  color: #faf7f1;
+}
+html.theme-light .ikio-mtc-tag--crimson {
+  background: #b01e2e;
+  border-color: #b01e2e;
+  color: #faf7f1;
+}
+html.theme-light .ikio-mtc-tag--white {
+  background: #0b0b0d;
+  border-color: #0b0b0d;
+  color: #faf7f1;
+}
+
+.ikio-mtc-wrap.is-live .ikio-mtc-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+}

@@ -19,6 +19,23 @@ const EMPTY_BOOTSTRAP: BootstrapData = {
   cms: { db: "connecting", r2: false },
 };
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function Shell() {
   const [data, setData] = useState<BootstrapData>(EMPTY_BOOTSTRAP);
   const [loaded, setLoaded] = useState(false);
@@ -97,6 +114,7 @@ function Shell() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
+      <ScrollManager />
       {!isAdmin && <KatanaLoader onDone={handleLoaderDone} />}
       <AnimatedBackdrop />
 
@@ -129,6 +147,25 @@ function Shell() {
                 <b className="text-[#D4AF37]">IKIO</b>
               </span>
               <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://github.com/ikio-nen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4AF37]"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://github.com/ikio-nen/portfolio-nen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4AF37]"
+                >
+                  Source
+                </a>
+                <a href="mailto:saswatahowladar@gmail.com" className="hover:text-[#D4AF37]">
+                  Email
+                </a>
                 <span className="border border-[#D4AF37]/40 px-2.5 py-0.5 text-[#D4AF37] tabular-nums">
                   ● {totalViews} views
                 </span>
@@ -136,9 +173,13 @@ function Shell() {
                 <Link to="/admin" className="hover:text-[#D4AF37]">
                   /admin CMS
                 </Link>
-                <a href="#top" className="hover:text-[#F5F5F0]">
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="hover:text-[#F5F5F0] cursor-pointer"
+                >
                   ↑ Top
-                </a>
+                </button>
               </div>
             </div>
           </footer>

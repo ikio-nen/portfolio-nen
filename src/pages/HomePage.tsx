@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, Mail, X } from "lucide-react";
 import type { BootstrapData, MediaItem } from "@/lib/types";
 import { Badge, Button } from "@/components/ui/primitives";
 import { TypewriterAlias } from "@/components/site/TypewriterAlias";
@@ -11,6 +11,8 @@ import { PipelineExplorer } from "@/components/site/PipelineExplorer";
 import { MediaTile } from "@/components/site/MediaTile";
 import { ElasticDivider } from "@/components/site/ElasticDivider";
 import { ContactConsole } from "@/components/site/ContactConsole";
+import { ScrambleText } from "@/components/annnimate/ScrambleText";
+import { MagneticTagCloud } from "@/components/annnimate/MagneticTagCloud";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,29 +24,15 @@ const ORIGIN_TEAMS = [
   { tag: "Team · Web3", name: "Team Mentalist", desc: "Solhustle — Solana freelance escrow for HackNex Season 2." },
 ];
 
-const HERO_STAMPS = [
-  {
-    src: "/assets/art/indian-artworks/8d0b57de09c43db5376f93e302e2b1359bf2fee9dead009acf2528fd965cf116.jpg",
-    label: "Kolkata",
-    sub: "Origin",
-    tone: "neutral",
-    tall: true,
-  },
-  {
-    src: "/assets/art/indian-artworks/6126aa782eea17fc7c3fe56d8858b132db8945fee54054ff3e85d2513daef0f9.jpg",
-    label: "Mudra × Lotus",
-    sub: "Plate",
-    tone: "crimson",
-    tall: false,
-  },
-  {
-    src: "/assets/art/indian-artworks/2e19d349c03267347809f16df37aed5d7327df39212f0a0f819de4b975b7c565.jpg",
-    label: "15P Bharat",
-    sub: "Stamp",
-    tone: "gold",
-    tall: false,
-  },
-];
+type ArchiveTab = "ALL" | "STAMPS" | "MOTIFS" | "SOUND";
+
+function classifyWall(item: MediaItem): "STAMPS" | "MOTIFS" {
+  const t = `${item.title} ${item.subtitle}`.toLowerCase();
+  if (t.includes("stamp") || t.includes("15p") || t.includes("50p") || t.includes("kolkata")) {
+    return "STAMPS";
+  }
+  return "MOTIFS";
+}
 
 export function HomePage({
   data,
@@ -57,6 +45,7 @@ export function HomePage({
 }) {
   const scopeRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState("ALL");
+  const [archiveTab, setArchiveTab] = useState<ArchiveTab>("ALL");
   const [hoverSlug, setHoverSlug] = useState<string>(data.projects[0]?.slug ?? "merlin");
   const [lightbox, setLightbox] = useState<MediaItem | null>(null);
 
@@ -88,6 +77,15 @@ export function HomePage({
   const activeHover =
     liveProjects.find((p) => p.slug === hoverSlug) ?? liveProjects[0] ?? data.projects[0];
 
+  const archiveItems = useMemo(() => {
+    const wall = data.media.wall;
+    const sound = data.media.sound;
+    if (archiveTab === "STAMPS") return wall.filter((w) => classifyWall(w) === "STAMPS");
+    if (archiveTab === "MOTIFS") return wall.filter((w) => classifyWall(w) === "MOTIFS");
+    if (archiveTab === "SOUND") return sound;
+    return [...wall, ...sound];
+  }, [data.media.wall, data.media.sound, archiveTab]);
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -95,15 +93,15 @@ export function HomePage({
         gsap.utils.toArray<HTMLElement>(".reveal-section").forEach((sec) => {
           gsap.fromTo(
             sec,
-            { y: 22, opacity: 0.01 },
+            { y: 20, opacity: 0.01 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.65,
+              duration: 0.6,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: sec,
-                start: "top 86%",
+                start: "top 88%",
                 once: true,
               },
             }
@@ -115,12 +113,14 @@ export function HomePage({
   );
 
   const copy = data.copy;
+  const email = copy.email ?? "saswatahowladar@gmail.com";
+  const github = copy.github ?? "https://github.com/ikio-nen";
 
   return (
     <div ref={scopeRef} className="max-w-[1440px] mx-auto px-4 lg:px-7 pb-16">
       {/* ============================================================= 01 / HERO */}
       <section className="mt-4 grid grid-cols-1 lg:grid-cols-[1fr_268px] border border-white/15">
-        <div className="grid grid-cols-1 xl:grid-cols-[1.08fr_0.92fr] lg:border-r lg:border-white/15">
+        <div className="grid grid-cols-1 xl:grid-cols-[1.12fr_0.88fr] lg:border-r lg:border-white/15">
           {/* Left hero copy */}
           <div className="glass-panel border-0 xl:border-r xl:border-white/15 p-6 md:p-9 flex flex-col justify-between gap-7">
             <div>
@@ -131,7 +131,7 @@ export function HomePage({
                 <span className="font-deva text-[#C41E3A]">बंडेल</span>
               </div>
 
-              <h1 className="font-display text-[clamp(3.6rem,7.8vw,6.1rem)] leading-[0.86] tracking-tight text-[#F5F5F0]">
+              <h1 className="font-display text-[clamp(3.6rem,7.6vw,6rem)] leading-[0.86] tracking-tight text-[#F5F5F0]">
                 <span className="block">SASWATA</span>
                 <span className="block text-[#C41E3A]">HOWLADAR</span>
                 <span className="block">
@@ -141,7 +141,7 @@ export function HomePage({
 
               <div className="mt-5 bg-black/80 border border-white/15 border-l-2 border-l-[#C41E3A] px-3.5 py-2.5 font-mono text-[11px] text-[#F5F5F0] max-w-xl">
                 <span className="text-[#F26378]">console.log(</span>
-                <span>"systems × mandala wall × Kaizo reels"</span>
+                <span>"systems × mandala × Kaizo reels"</span>
                 <span className="text-[#F26378]">)</span>
                 <span className="text-[#A3A098]"> // {liveProjects.length} verified live</span>
               </div>
@@ -151,18 +151,27 @@ export function HomePage({
                   "2nd-year CSE @ HETC (MAKAUT), Bandel. Building systems across Falacy Labs, Team Nivox, Team Mentalist & Kaizo Studio."}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              {/* Clean restored links */}
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 <a
                   href="#work"
                   className="cta-primary-btn inline-flex items-center gap-2 bg-[#F5F5F0] text-black px-5 py-2.5 font-mono-label text-[11px] font-semibold hover:bg-[#D4AF37] transition-colors"
                 >
-                  Explore work index →
+                  See the work →
                 </a>
                 <a
-                  href="#wall"
-                  className="inline-flex items-center gap-2 border border-white/25 bg-black/60 text-[#F5F5F0] px-5 py-2.5 font-mono-label text-[11px] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/25 bg-black/60 text-[#F5F5F0] px-4 py-2.5 font-mono-label text-[11px] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
                 >
-                  Wall of art ({data.media.wall.length})
+                  <Github className="w-3.5 h-3.5" /> GitHub
+                </a>
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex items-center gap-2 border border-white/20 bg-black/60 text-[#CFCBC2] px-4 py-2.5 font-mono-label text-[11px] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" /> Email
                 </a>
               </div>
             </div>
@@ -179,46 +188,26 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Right hero stamp collage floating over white & gold mandala wall */}
-          <div className="wall-section-bg relative overflow-hidden p-4 md:p-5 border-t xl:border-t-0 border-white/15 bg-black min-h-[380px]">
+          {/* Right hero: Ikio's REAL portrait framed cleanly over white & gold mandala wall */}
+          <div className="wall-section-bg relative overflow-hidden p-5 md:p-7 border-t xl:border-t-0 border-white/15 bg-black flex items-center justify-center min-h-[380px]">
             <div
               aria-hidden="true"
               className="bg-mandala-animated absolute inset-0 bg-center bg-cover pointer-events-none"
               style={{ backgroundImage: "url('/assets/bg/mandala-bwgold.png')" }}
             />
-            <div className="relative z-10 grid grid-cols-[1.38fr_1fr] grid-rows-2 gap-3 h-full">
-              {HERO_STAMPS.map((st) => (
-                <figure
-                  key={st.label}
-                  className={cn(
-                    "group theme-surface bg-black/75 backdrop-blur-sm border flex flex-col overflow-hidden",
-                    st.tall && "row-span-2",
-                    st.tone === "crimson"
-                      ? "border-[#C41E3A]/65"
-                      : st.tone === "gold"
-                      ? "border-[#D4AF37]/65"
-                      : "border-white/25"
-                  )}
-                >
-                  <div className="flex-1 min-h-0 overflow-hidden relative">
-                    <img
-                      src={st.src}
-                      alt={st.label}
-                      className={cn(
-                        "w-full h-full object-center art-plate-filter",
-                        st.tall ? "object-cover" : "object-cover"
-                      )}
-                    />
-                  </div>
-                  <figcaption className="px-2.5 py-1.5 flex items-center justify-between font-mono-label text-[9px] text-[#A3A098] border-t border-white/10">
-                    <span>{st.label}</span>
-                    <span className={st.tone === "crimson" ? "text-[#F26378]" : "text-[#D4AF37]"}>
-                      {st.sub}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <figure className="relative z-10 w-full max-w-[380px] aspect-[4/4.35] border border-[#D4AF37]/55 bg-black/80 overflow-hidden group shadow-2xl">
+              <img
+                src="/assets/hero.jpg"
+                alt="Saswata Howladar (Ikio) portrait"
+                className="w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pt-10 pb-3 flex items-center justify-between font-mono-label text-[9.5px]">
+                <span className="text-[#F5F5F0]">Ikio · Bandel, WB</span>
+                <span className="text-[#D4AF37] border border-[#D4AF37]/60 bg-black/70 px-2 py-0.5">
+                  HETC · CSE
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
@@ -246,47 +235,62 @@ export function HomePage({
                 <span className="text-[#D4AF37]">{liveProjects.length} verified</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#A3A098]">wip_builds</span>
-                <span className="text-[#F26378]">{otherProjects.length} listed</span>
-              </div>
-              <div className="flex justify-between">
                 <span className="text-[#A3A098]">views</span>
                 <span className="text-[#F5F5F0] tabular-nums">{totalViews}</span>
               </div>
             </div>
 
+            <div className="border-t border-white/15 pt-3 space-y-1">
+              <div className="text-[9px] tracking-[0.14em] text-[#A3A098]">QUICK LINKS</div>
+              <a
+                href="https://merlin.745482.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex justify-between text-[10px] hover:text-[#D4AF37]"
+              >
+                <span>merlin.745482.xyz</span>
+                <span className="text-[#D4AF37]">200</span>
+              </a>
+              <a
+                href="https://lumos.745482.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex justify-between text-[10px] hover:text-[#D4AF37]"
+              >
+                <span>lumos.745482.xyz</span>
+                <span className="text-[#D4AF37]">200</span>
+              </a>
+              <a
+                href="https://jodiac.pages.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex justify-between text-[10px] hover:text-[#D4AF37]"
+              >
+                <span>jodiac.pages.dev</span>
+                <span className="text-[#D4AF37]">200</span>
+              </a>
+              <a
+                href="https://arambh-health-application.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex justify-between text-[10px] hover:text-[#D4AF37]"
+              >
+                <span>arambh-health.vercel</span>
+                <span className="text-[#D4AF37]">200</span>
+              </a>
+              <div className="flex justify-between text-[10px]">
+                <span className="text-[#A3A098]">solhustle.xyz</span>
+                <span className="text-[#F26378]">WIP</span>
+              </div>
+            </div>
+
             <div className="border-t border-white/15 pt-3 space-y-1.5">
               <div className="text-[9px] tracking-[0.14em] text-[#A3A098]">DEVFOLIO RECAPPED</div>
-              <div className="flex justify-between text-[10px]">
-                <span className="text-[#A3A098]">hackathons</span>
-                <span className="text-[#D4AF37]">7</span>
-              </div>
-              <div className="flex justify-between text-[10px]">
-                <span className="text-[#A3A098]">hacking</span>
-                <span className="text-[#F5F5F0]">37h · top 9%</span>
-              </div>
-              <div className="flex justify-between text-[10px]">
-                <span className="text-[#A3A098]">teammates</span>
-                <span className="text-[#F5F5F0]">8</span>
-              </div>
-              <div className="flex justify-between text-[10px]">
-                <span className="text-[#A3A098]">badge</span>
-                <span className="text-[#D4AF37]">Vanguard</span>
-              </div>
               <img
                 src="/assets/art/devfolio-recapped.jpg"
                 alt="Devfolio Recapped card"
-                className="w-full border border-white/20 mt-1"
+                className="w-full border border-white/20 block object-cover"
               />
-            </div>
-
-            <div className="border-t border-white/15 pt-3 text-[9.5px] leading-relaxed text-[#CFCBC2]">
-              <div className="text-[9px] tracking-[0.14em] text-[#A3A098] mb-1">HTTP AUDIT · 2026-12-27</div>
-              <div><span className="text-[#D4AF37]">200</span> merlin.745482.xyz</div>
-              <div><span className="text-[#D4AF37]">200</span> lumos.745482.xyz</div>
-              <div><span className="text-[#D4AF37]">200</span> jodiac.pages.dev</div>
-              <div><span className="text-[#D4AF37]">200</span> arambh-health.vercel</div>
-              <div><span className="text-[#F26378]">404</span> solhustle.xyz → WIP</div>
             </div>
           </div>
 
@@ -327,12 +331,13 @@ export function HomePage({
       <section id="origin" className="reveal-section scroll-mt-20 space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">01 /</span>Origin of Ikio
+            <span className="text-[#C41E3A] mr-2">01 /</span>
+            <ScrambleText text="Origin of Ikio" />
           </h2>
           <span className="font-mono-label text-[10px] text-[#D4AF37]">Bandel · Kolkata · HETC (MAKAUT)</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-5">
           <div className="glass-panel p-6 md:p-8 flex flex-col justify-between gap-6">
             <p className="text-base md:text-lg text-[#E4E0D8] leading-relaxed">
               {copy.origin_bio ??
@@ -346,16 +351,35 @@ export function HomePage({
             </blockquote>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {ORIGIN_TEAMS.map((t) => (
-              <div key={t.name} className="glass-panel p-5 flex flex-col justify-between gap-2 hover:border-[#D4AF37]/50 transition-colors">
-                <span className="font-mono-label text-[9.5px] text-[#C41E3A]">{t.tag}</span>
-                <h3 className="font-display text-3xl text-[#F5F5F0] leading-none">{t.name}</h3>
-                <p className="text-xs text-[#A3A098] leading-relaxed">{t.desc}</p>
-              </div>
-            ))}
-          </div>
+          {/* Real stage pitch photo — restored cleanly */}
+          <figure className="glass-panel overflow-hidden flex flex-col group">
+            <div className="flex-1 min-h-[240px] overflow-hidden">
+              <img
+                src="/assets/stage-pitch.jpg"
+                alt="Saswata Howladar (Ikio) pitching on stage with a microphone"
+                loading="lazy"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <figcaption className="px-4 py-2.5 border-t border-white/15 flex items-center justify-between font-mono-label text-[9.5px] text-[#A3A098]">
+              <span>Live stage pitch</span>
+              <span className="text-[#D4AF37]">Demo-first</span>
+            </figcaption>
+          </figure>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {ORIGIN_TEAMS.map((t) => (
+            <div key={t.name} className="glass-panel p-5 flex flex-col justify-between gap-2 hover:border-[#D4AF37]/50 transition-colors">
+              <span className="font-mono-label text-[9.5px] text-[#C41E3A]">{t.tag}</span>
+              <h3 className="font-display text-3xl text-[#F5F5F0] leading-none">{t.name}</h3>
+              <p className="text-xs text-[#A3A098] leading-relaxed">{t.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Real Annnimate Starter Pack component: Magnetic Tag Cloud */}
+        <MagneticTagCloud />
       </section>
 
       <ElasticDivider />
@@ -364,7 +388,8 @@ export function HomePage({
       <section id="work" className="reveal-section scroll-mt-20 space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">02 /</span>Verified Work Index
+            <span className="text-[#C41E3A] mr-2">02 /</span>
+            <ScrambleText text="Verified Work Index" />
           </h2>
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
@@ -389,7 +414,7 @@ export function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] border border-white/20 glass-panel overflow-hidden">
             <div className="border-b lg:border-b-0 lg:border-r border-white/15 flex flex-col">
               <div className="px-4 py-2.5 border-b border-white/15 font-mono-label text-[9.5px] text-[#D4AF37] flex justify-between">
-                <span>Hover / Select Live Site</span>
+                <span>Hover / Click Live Site</span>
                 <span>HTTP 200</span>
               </div>
               {filteredLive.map((p) => {
@@ -419,15 +444,18 @@ export function HomePage({
 
             {activeHover && (
               <div className="p-4 md:p-6 flex flex-col justify-between gap-4 bg-black/50">
-                <div className="aspect-[16/10] bg-black border border-white/20 overflow-hidden">
+                <Link
+                  to={`/projects/${activeHover.slug}`}
+                  className="block aspect-[16/10] bg-black border border-white/20 overflow-hidden group"
+                >
                   {activeHover.imagePath && (
                     <img
                       src={activeHover.imagePath}
                       alt={`${activeHover.title} live website screenshot`}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   )}
-                </div>
+                </Link>
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="space-y-1 max-w-xl">
                     <div className="flex items-center gap-2">
@@ -450,7 +478,7 @@ export function HomePage({
                     )}
                     <Link
                       to={`/projects/${activeHover.slug}`}
-                      className="inline-flex items-center gap-1.5 bg-[#F5F5F0] text-black px-3.5 py-2 font-mono-label text-[10px] font-semibold hover:bg-[#D4AF37] transition-colors"
+                      className="cta-primary-btn inline-flex items-center gap-1.5 bg-[#F5F5F0] text-black px-3.5 py-2 font-mono-label text-[10px] font-semibold hover:bg-[#D4AF37] transition-colors"
                     >
                       Details <ArrowUpRight className="w-3 h-3" />
                     </Link>
@@ -500,9 +528,10 @@ export function HomePage({
       <section id="pipeline" className="reveal-section scroll-mt-20 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">03 /</span>System Pipeline
+            <span className="text-[#C41E3A] mr-2">03 /</span>
+            <ScrambleText text="System Pipeline" />
           </h2>
-          <span className="font-mono-label text-[10px] text-[#A3A098]">Process-rail · D1 driven</span>
+          <span className="font-mono-label text-[10px] text-[#A3A098]">Interactive · D1 driven</span>
         </div>
         <PipelineExplorer pipelines={data.pipelines} />
       </section>
@@ -513,17 +542,18 @@ export function HomePage({
       <section id="devfolio" className="reveal-section scroll-mt-20 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">04 /</span>Devfolio &amp; Hackathons
+            <span className="text-[#C41E3A] mr-2">04 /</span>
+            <ScrambleText text="Devfolio & Hackathons" />
           </h2>
           <span className="font-mono-label text-[10px] text-[#D4AF37]">HackNex Season 2 · 26 Sep 2026</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] gap-5 items-stretch">
-          <div className="glass-deep p-3">
+          <div className="glass-deep overflow-hidden">
             <img
               src="/assets/art/devfolio-recapped.jpg"
               alt="Devfolio Recapped card — 7 hackathons, 1 project, 8 teammates, 37h hacking, Top 9%, Vanguard, Solhustle, HackNex Season 2, 26 Sep 2026"
-              className="w-full h-auto block border border-white/15"
+              className="w-full h-full object-cover block"
             />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -552,9 +582,17 @@ export function HomePage({
       <section id="kaizo" className="reveal-section scroll-mt-20 space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">05 /</span>Kaizo Studio &amp; Hardware
+            <span className="text-[#C41E3A] mr-2">05 /</span>
+            <ScrambleText text="Kaizo Studio & Hardware" />
           </h2>
-          <span className="font-mono-label text-[10px] text-[#D4AF37]">Click any frame to play · 720p local</span>
+          <a
+            href="https://github.com/ikio-nen/kaizo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-label text-[10px] text-[#D4AF37] hover:underline inline-flex items-center gap-1"
+          >
+            github.com/ikio-nen/kaizo <ExternalLink className="w-3 h-3" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -577,7 +615,7 @@ export function HomePage({
 
       <ElasticDivider />
 
-      {/* ================================================== 06 / WALL OF ART (MANDALA BG) */}
+      {/* ================================================== 06 / CURATED ARCHIVE (WALL + SOUND) */}
       <section
         id="wall"
         className="wall-section-bg reveal-section scroll-mt-20 relative overflow-hidden border border-[#D4AF37]/30 p-5 md:p-8 bg-black"
@@ -587,26 +625,40 @@ export function HomePage({
           className="bg-mandala-animated absolute inset-0 bg-center bg-cover pointer-events-none"
           style={{ backgroundImage: "url('/assets/bg/mandala-bwgold.png')" }}
         />
-        <div className="relative z-10 space-y-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/20 pb-3">
+        <div id="sound" className="relative z-10 space-y-6 scroll-mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/20 pb-3">
             <div>
               <h2 className="font-display text-4xl md:text-5xl leading-none">
-                <span className="text-[#C41E3A] mr-2">06 /</span>Wall of Art
+                <span className="text-[#C41E3A] mr-2">06 /</span>
+                <ScrambleText text="Wall of Art & Sound" />
               </h2>
               <p className="text-xs text-[#CFCBC2] mt-1.5 max-w-2xl">
-                Indian &amp; Japanese print plates suspended over a breathing white-and-gold etched mandala wall.
-                Styled in cohesive B&amp;W/gold editorial tone — hover to view full color. Third-party references remain credited as mood/inspiration.
+                Organized collection of Indian &amp; Japanese print references plus listening rotation (<strong>Seedhe Maut</strong> &amp; <strong>Nanku</strong> — strictly hobbies, full credit to the artists). Hover for full color; click to expand.
               </p>
             </div>
-            <span className="font-mono-label text-[10px] text-[#D4AF37]">
-              {data.media.wall.length} plates · edge-to-edge
-            </span>
+
+            <div className="flex flex-wrap gap-2">
+              {(["ALL", "STAMPS", "MOTIFS", "SOUND"] as ArchiveTab[]).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setArchiveTab(tab)}
+                  className={cn(
+                    "px-2.5 py-1 border font-mono-label text-[9.5px] transition-colors cursor-pointer",
+                    archiveTab === tab
+                      ? "border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/15"
+                      : "border-white/20 bg-black/60 text-[#A3A098] hover:border-white/40 hover:text-[#F5F5F0]"
+                  )}
+                >
+                  {tab === "SOUND" ? "SOUND & HOBBIES" : tab}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
-            {data.media.wall.map((art) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            {archiveItems.map((art) => (
               <button
-                key={art.id}
+                key={`${art.section}-${art.id}`}
                 onClick={() => setLightbox(art)}
                 className={cn(
                   "group theme-surface text-left bg-black/75 backdrop-blur-sm border flex flex-col cursor-pointer transition-colors hover:border-[#D4AF37] overflow-hidden",
@@ -624,11 +676,11 @@ export function HomePage({
                     loading="lazy"
                     className="w-full h-full object-cover object-center art-plate-filter"
                   />
-                  <div className="art-halftone absolute inset-0 pointer-events-none opacity-35" />
+                  <div className="art-halftone absolute inset-0 pointer-events-none opacity-30" />
                 </div>
-                <div className="px-3 py-2.5 flex items-center justify-between gap-2 font-mono-label text-[9.5px] border-t border-white/10">
-                  <span className="text-[#F5F5F0] truncate">{art.title}</span>
-                  <span className="text-[#A3A098] shrink-0">{art.credit}</span>
+                <div className="px-2.5 py-2 border-t border-white/10">
+                  <div className="font-mono text-[10px] text-[#F5F5F0] truncate">{art.title}</div>
+                  <div className="font-mono text-[8.5px] text-[#A3A098] truncate">{art.credit}</div>
                 </div>
               </button>
             ))}
@@ -638,51 +690,12 @@ export function HomePage({
 
       <ElasticDivider />
 
-      {/* ================================================== 07 / SOUND & HOBBIES */}
-      <section id="sound" className="reveal-section scroll-mt-20 space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
-          <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">07 /</span>Sound &amp; Hobbies
-          </h2>
-          <span className="font-mono-label text-[10px] text-[#D4AF37]">Listening rotation · not my art</span>
-        </div>
-
-        <p className="text-sm text-[#CFCBC2] max-w-2xl">
-          {copy.hobbies_note ??
-            "Off the keyboard: heavy rotation of Seedhe Maut (DHH rap) and Nanku-genre indie music. Posters below are strictly listening inspiration — full credit to the artists."}
-        </p>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {data.media.sound.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => setLightbox(s)}
-              className="group glass-panel text-left flex flex-col cursor-pointer hover:border-[#D4AF37] overflow-hidden"
-            >
-              <div className="aspect-square w-full bg-[#08080A] overflow-hidden">
-                <img
-                  src={s.imagePath}
-                  alt={s.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-center art-plate-filter"
-                />
-              </div>
-              <div className="p-2.5 border-t border-white/10">
-                <div className="font-mono text-[10px] text-[#F5F5F0] truncate">{s.title}</div>
-                <div className="font-mono text-[8.5px] text-[#A3A098] truncate">{s.credit}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <ElasticDivider />
-
-      {/* ================================================== 08 / CONTACT CONSOLE */}
+      {/* ================================================== 07 / CONTACT CONSOLE */}
       <section id="contact" className="reveal-section scroll-mt-20 space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/20 pb-3">
           <h2 className="font-display text-4xl md:text-5xl leading-none">
-            <span className="text-[#C41E3A] mr-2">08 /</span>Contact Console
+            <span className="text-[#C41E3A] mr-2">07 /</span>
+            <ScrambleText text="Contact Console" />
           </h2>
           <span className="font-mono-label text-[10px] text-[#D4AF37]">
             {copy.availability ?? "Open to hackathons, collabs & Kaizo edits"}
@@ -691,26 +704,41 @@ export function HomePage({
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 items-start">
           <div className="glass-panel p-6 md:p-8 space-y-5">
-            <h3 className="font-display text-5xl md:text-6xl leading-[0.88] text-[#F5F5F0]">
-              START A <span className="text-[#D4AF37]">BUILD.</span>
-            </h3>
+            <div className="flex items-center gap-4">
+              <img
+                src="/assets/hero.jpg"
+                alt="Ikio"
+                className="w-16 h-16 object-cover object-[center_20%] border border-[#D4AF37]/50 shrink-0"
+              />
+              <h3 className="font-display text-4xl md:text-5xl leading-[0.88] text-[#F5F5F0]">
+                START A <span className="text-[#D4AF37]">BUILD.</span>
+              </h3>
+            </div>
             <p className="text-sm text-[#CFCBC2] leading-relaxed">
               Based in {copy.location ?? "Bandel, West Bengal"}. Open to hackathons, engineering collabs, and Kaizo video editing work.
             </p>
-            <div className="space-y-2.5 pt-2 font-mono text-xs">
-              <a
-                href={`mailto:${copy.email ?? "saswatahowladar@gmail.com"}`}
-                className="block text-[#D4AF37] hover:underline"
-              >
-                {copy.email ?? "saswatahowladar@gmail.com"}
+            <div className="grid gap-2.5 pt-2 font-mono text-xs border-t border-white/15">
+              <a href={`mailto:${email}`} className="flex items-center justify-between text-[#D4AF37] hover:underline">
+                <span>{email}</span>
+                <span>Email →</span>
               </a>
               <a
-                href={copy.github ?? "https://github.com/ikio-nen"}
+                href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#F5F5F0] hover:text-[#D4AF37]"
+                className="flex items-center justify-between text-[#F5F5F0] hover:text-[#D4AF37]"
               >
-                github.com/ikio-nen <ExternalLink className="w-3.5 h-3.5" />
+                <span>github.com/ikio-nen</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://github.com/ikio-nen/portfolio-nen"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between text-[#A3A098] hover:text-[#D4AF37]"
+              >
+                <span>View portfolio source</span>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -719,7 +747,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Lightbox modal for Wall of Art / Sound posters */}
+      {/* Lightbox modal */}
       {lightbox && (
         <div
           className="fixed inset-0 z-[160] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
@@ -740,10 +768,7 @@ export function HomePage({
                 <X className="w-4 h-4" />
               </Button>
             </div>
-            <div
-              className="max-h-[70vh] flex items-center justify-center overflow-hidden p-3"
-              style={{ backgroundColor: lightbox.matBg || "#000" }}
-            >
+            <div className="max-h-[70vh] flex items-center justify-center overflow-hidden bg-black">
               <img
                 src={lightbox.imagePath}
                 alt={lightbox.title}
