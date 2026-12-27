@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 import type { BootstrapData } from "@/lib/types";
-import { AnimatedBackdrop } from "@/components/site/AnimatedBackdrop";
-import { KatanaLoader } from "@/components/site/KatanaLoader";
 import { Header } from "@/components/site/Header";
 import { CommandPalette } from "@/components/site/CommandPalette";
+import { ScrollProgressBar } from "@/components/site/ScrollProgressBar";
+import { PreloaderOverlay } from "@/components/site/PreloaderOverlay";
 import { HomePage } from "@/pages/HomePage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
 import { AdminPage } from "@/pages/AdminPage";
@@ -42,29 +42,8 @@ function Shell() {
   const [loaderDone, setLoaderDone] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [totalViews, setTotalViews] = useState(0);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
-    return localStorage.getItem("ikio_theme") === "light" ? "light" : "dark";
-  });
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "light") {
-      root.classList.add("theme-light");
-      root.classList.remove("dark");
-    } else {
-      root.classList.remove("theme-light");
-      root.classList.add("dark");
-    }
-    localStorage.setItem("ikio_theme", theme);
-  }, [theme]);
-
-  const toggleTheme = useCallback(
-    () => setTheme((prev) => (prev === "dark" ? "light" : "dark")),
-    []
-  );
 
   const refreshBootstrap = useCallback(async () => {
     try {
@@ -83,7 +62,6 @@ function Shell() {
     void refreshBootstrap();
   }, [refreshBootstrap]);
 
-  // Anonymous page-view ping
   useEffect(() => {
     if (isAdmin) return;
     fetch("/api/views", {
@@ -98,7 +76,6 @@ function Shell() {
       .catch(() => {});
   }, [location.pathname, isAdmin]);
 
-  // Global Cmd/Ctrl+K shortcut
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -113,18 +90,18 @@ function Shell() {
   const handleLoaderDone = useCallback(() => setLoaderDone(true), []);
 
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="min-h-screen flex flex-col relative bg-[#0E0C0B] text-[#EFE6D2]">
       <ScrollManager />
-      {!isAdmin && <KatanaLoader onDone={handleLoaderDone} />}
-      <AnimatedBackdrop />
+      {!isAdmin && <ScrollProgressBar />}
+      {!isAdmin && <PreloaderOverlay onDone={handleLoaderDone} />}
 
       <div className="relative z-10 flex flex-col min-h-screen">
-        {!isAdmin && <Header onOpenCmd={() => setCmdOpen(true)} theme={theme} onToggleTheme={toggleTheme} />}
+        {!isAdmin && <Header onOpenCmd={() => setCmdOpen(true)} />}
 
         <main className="flex-1">
           {!loaded && !isAdmin ? (
-            <div className="max-w-[1440px] mx-auto px-4 lg:px-7 py-24 font-mono text-xs text-[#A3A098]">
-              Loading portfolio from D1...
+            <div className="container-ikio py-32 font-body text-[16px] text-[#EFE6D2]/80">
+              Loading portfolio from Cloudflare D1…
             </div>
           ) : (
             <Routes>
@@ -140,47 +117,60 @@ function Shell() {
         </main>
 
         {!isAdmin && (
-          <footer className="border-t border-white/15 bg-black/90 backdrop-blur-md">
-            <div className="max-w-[1440px] mx-auto px-4 lg:px-7 py-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[10.5px] text-[#A3A098]">
-              <span>
-                © 2026 <b className="text-[#F5F5F0]">SASWATA HOWLADAR</b> · aka{" "}
-                <b className="text-[#D4AF37]">IKIO</b>
-              </span>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="https://github.com/ikio-nen"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#D4AF37]"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="https://github.com/ikio-nen/portfolio-nen"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#D4AF37]"
-                >
-                  Source
-                </a>
-                <a href="mailto:saswatahowladar@gmail.com" className="hover:text-[#D4AF37]">
-                  Email
-                </a>
-                <span className="border border-[#D4AF37]/40 px-2.5 py-0.5 text-[#D4AF37] tabular-nums">
-                  ● {totalViews} views
+          <footer className="band-ink border-t border-[#EFE6D2]/20">
+            <div className="container-ikio py-10 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 font-body text-[14px] text-[#EFE6D2]/85">
+                <span>
+                  © 2026 <strong className="text-[#EFE6D2]">Saswata Howladar</strong> · aka{" "}
+                  <strong className="text-[#E8AD2F]">IKIO</strong> · Bandel, West Bengal
                 </span>
-                <span className="text-white/25">|</span>
-                <Link to="/admin" className="hover:text-[#D4AF37]">
-                  /admin CMS
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="hover:text-[#F5F5F0] cursor-pointer"
-                >
-                  ↑ Top
-                </button>
+                <div className="flex flex-wrap items-center gap-6">
+                  <a
+                    href="https://github.com/ikio-nen"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://github.com/ikio-nen/portfolio-nen"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
+                  >
+                    Source
+                  </a>
+                  <a
+                    href="mailto:saswatahowladar@gmail.com"
+                    className="text-[#E8AD2F] hover:underline min-h-[44px] inline-flex items-center"
+                  >
+                    Email
+                  </a>
+                  <span className="border border-[#E8AD2F]/60 px-2.5 py-1 text-[#E8AD2F] tabular-nums">
+                    ● {totalViews} views
+                  </span>
+                  <Link
+                    to="/admin"
+                    className="text-[#EFE6D2]/80 hover:text-[#E8AD2F] min-h-[44px] inline-flex items-center"
+                  >
+                    /admin CMS
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="text-[#EFE6D2] hover:text-[#E8AD2F] min-h-[44px] inline-flex items-center cursor-pointer"
+                  >
+                    ↑ Top
+                  </button>
+                </div>
               </div>
+              <p className="font-body text-[14px] text-[#EFE6D2]/65 border-t border-[#EFE6D2]/12 pt-4">
+                Art credits: supplied posters &amp; Indian stamp artworks from{" "}
+                <code className="text-[#EFE6D2]/85">assets/art/</code> (Seedhe Maut, Nanku &amp; traditional Indian
+                mudra/lotus prints — credited as supplied reference art). Devfolio stats sourced verbatim from{" "}
+                <code className="text-[#EFE6D2]/85">devfolio-recapped.jpg</code>.
+              </p>
             </div>
           </footer>
         )}

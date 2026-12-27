@@ -1,302 +1,693 @@
 @import "tailwindcss";
 
 :root {
-  --void: #000000;
-  --panel: rgba(5, 5, 6, 0.78);
-  --panel-deep: rgba(2, 2, 3, 0.88);
-  --cream: #f5f5f0;
-  --muted: #a3a098;
-  --rule: rgba(245, 245, 240, 0.14);
-  --rule-gold: rgba(212, 175, 55, 0.34);
-  --crimson: #c41e3a;
-  --gold: #d4af37;
-
-  --font-display: "Bebas Neue", Impact, sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-deva: "Noto Sans Devanagari", sans-serif;
-  --font-jp: "Noto Sans JP", sans-serif;
-}
-
-/* Light (Archival Zine) Theme */
-html.theme-light {
-  --void: #f2ede3;
-  --panel: rgba(250, 247, 241, 0.88);
-  --panel-deep: rgba(244, 239, 230, 0.94);
-  --cream: #0b0b0d;
-  --muted: #4f4c47;
-  --rule: rgba(11, 11, 13, 0.18);
-  --rule-gold: rgba(158, 116, 8, 0.45);
-  --crimson: #b01e2e;
-  --gold: #8e6706;
-}
-
-html.theme-light body {
-  background: var(--void);
-  color: var(--cream);
-}
-
-html.theme-light .glass-panel,
-html.theme-light .glass-deep {
-  color: #0b0b0d;
-}
-
-html.theme-light .bg-waves-animated {
-  filter: invert(1) opacity(0.18);
-}
-
-html.theme-light .bg-mandala-animated {
-  filter: invert(1) sepia(0.28) opacity(0.22);
-}
-
-html.theme-light .bg-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(11, 11, 13, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 11, 13, 0.055) 1px, transparent 1px);
-}
-
-/* Ensure hard-coded dark utility text/bg adapt cleanly inside Light Zine mode */
-html.theme-light header {
-  background: rgba(250, 247, 241, 0.92) !important;
-  border-color: rgba(11, 11, 13, 0.2) !important;
-}
-html.theme-light footer {
-  background: rgba(244, 239, 230, 0.95) !important;
-  border-color: rgba(11, 11, 13, 0.2) !important;
-}
-html.theme-light .theme-surface {
-  background: rgba(250, 247, 241, 0.85) !important;
-  border-color: rgba(11, 11, 13, 0.2) !important;
-}
-html.theme-light .theme-bg-root {
-  background: #f2ede3 !important;
-}
-html.theme-light .text-\[\#F5F5F0\],
-html.theme-light .text-\[\#E4E0D8\],
-html.theme-light .text-\[\#CFCBC2\] {
-  color: #141312 !important;
-}
-html.theme-light .text-\[\#A3A098\],
-html.theme-light .text-\[\#7D7A72\] {
-  color: #55524c !important;
-}
-html.theme-light .text-\[\#D4AF37\] {
-  color: #8e6706 !important;
-}
-html.theme-light .text-\[\#C41E3A\],
-html.theme-light .text-\[\#F26378\] {
-  color: #b01e2e !important;
-}
-html.theme-light .border-white\/15,
-html.theme-light .border-white\/20,
-html.theme-light .border-white\/25,
-html.theme-light .border-white\/10 {
-  border-color: rgba(11, 11, 13, 0.18) !important;
-}
-html.theme-light .divide-white\/10 > :not(:last-child),
-html.theme-light .divide-white\/15 > :not(:last-child) {
-  border-color: rgba(11, 11, 13, 0.16) !important;
-}
-html.theme-light .bg-black\/80,
-html.theme-light .bg-black\/75,
-html.theme-light .bg-black\/70,
-html.theme-light .bg-black\/60,
-html.theme-light .bg-black\/50 {
-  background-color: rgba(250, 247, 241, 0.85) !important;
-}
-html.theme-light input,
-html.theme-light select,
-html.theme-light textarea {
-  background-color: #faf7f1 !important;
-  color: #0b0b0d !important;
-  border-color: rgba(11, 11, 13, 0.25) !important;
-}
-html.theme-light .cta-primary-btn {
-  background: #0b0b0d !important;
-  color: #f5f5f0 !important;
-}
-html.theme-light .cta-primary-btn:hover {
-  background: #8e6706 !important;
-  color: #faf7f1 !important;
-}
-html.theme-light .wall-section-bg {
-  background: #ebe4d6 !important;
+  --ink: #0e0c0b;
+  --paper: #efe6d2;
+  --sindoor: #8e121d;
+  --rose: #ff3b5c;
+  --indigo: #1f4a8a;
+  --haldi: #e8ad2f;
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+  }
+
   html {
-    background: var(--void);
-    color: var(--cream);
-    font-family: var(--font-sans);
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-x: hidden;
   }
 
   body {
-    background: var(--void);
-    color: var(--cream);
-    min-height: 100vh;
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Mukta", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--gold);
-    color: #000000;
+    background: var(--haldi);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--haldi);
     outline-offset: 2px;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 }
 
 .font-display {
-  font-family: var(--font-display);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.015em;
+  line-height: 0.92;
 }
+
+.font-body {
+  font-family: "Mukta", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-jp {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.band-ink {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.band-paper {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.band-paper a:focus-visible,
+.band-paper button:focus-visible {
+  outline-color: var(--sindoor);
+}
+
+.container-ikio {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .container-ikio {
+    padding-inline: 40px;
+  }
+}
+
+/* 4-sided perforated postage stamp frame — zero shadows, square corners */
+.stamp-frame {
+  position: relative;
+  background-color: var(--paper);
+  padding: 8px;
+  background-image:
+    radial-gradient(circle at 7px 0px, var(--ink) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 7px 100%, var(--ink) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 0px 7px, var(--ink) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 100% 7px, var(--ink) 3.2px, transparent 3.6px);
+  background-size: 14px 100%, 14px 100%, 100% 14px, 100% 14px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+.stamp-frame-on-paper {
+  position: relative;
+  background-color: var(--ink);
+  padding: 8px;
+  background-image:
+    radial-gradient(circle at 7px 0px, var(--paper) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 7px 100%, var(--paper) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 0px 7px, var(--paper) 3.2px, transparent 3.6px),
+    radial-gradient(circle at 100% 7px, var(--paper) 3.2px, transparent 3.6px);
+  background-size: 14px 100%, 14px 100%, 100% 14px, 100% 14px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+
+/* Legacy utility aliases kept for /admin and ProjectDetailPage */
+.glass-panel {
+  background: rgba(14, 12, 11, 0.92);
+  border: 1px solid rgba(239, 230, 210, 0.22);
+}
+
 .font-mono-label {
-  font-family: var(--font-mono);
-  letter-spacing: 0.12em;
+  font-family: "Mukta", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Theme overrides for ALL 21 Annnimate starter-pack components */
+.dual-scramble-color-1 {
+  color: var(--haldi) !important;
+}
+
+.dual-scramble-color-2 {
+  color: inherit !important;
+}
+
+.band-ink .dual-scramble-color-2 {
+  color: var(--paper) !important;
+}
+
+.band-paper .dual-scramble-color-2 {
+  color: var(--ink) !important;
+}
+
+.dual_scramble_headline {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 0.92;
+  margin: 0;
+  text-align: left !important;
+}
+
+.dual_scramble_wrap {
+  min-height: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: block !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+
+/* 1. Multi-level drawer menu MUST NOT take up document flow above Hero */
+.mldm_wrap {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 90 !important;
+}
+
+.mldm_wrap .mldm_toggle,
+.mldm_wrap .mldm_overlay[aria-hidden="false"] {
+  pointer-events: auto !important;
+}
+
+.mldm_wrap .mldm_overlay[aria-hidden="true"] {
+  pointer-events: none !important;
+}
+
+.mldm_wrap .mldm_toggle {
+  color: var(--paper) !important;
+  font-family: "Mukta", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.mldm_wrap .mldm_toggle_label {
+  color: var(--paper) !important;
+}
+
+.mldm_wrap .mldm_toggle_line {
+  background: var(--paper) !important;
+}
+
+.mldm_panel {
+  --mldm-bg: var(--paper);
+  --mldm-fg: var(--ink);
+  --mldm-accent: var(--sindoor);
+  --mldm-on-accent: var(--paper);
+  --mldm-sans: "Mukta", sans-serif;
+  --mldm-serif: "Bebas Neue", sans-serif;
+  font-family: "Mukta", sans-serif !important;
+}
+
+.mldm_primary_label,
+.mldm_sublink_label {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
   text-transform: uppercase;
 }
-.font-deva {
-  font-family: var(--font-deva);
-}
-.font-jp {
-  font-family: var(--font-jp);
+
+/* 2. Floating Navbar — solid ink top bar, clean docked pill */
+.fnb_wrap {
+  --fnb-bg: var(--ink);
+  --fnb-fg: var(--paper);
+  --fnb-ink: var(--paper);
+  --fnb-accent: var(--sindoor);
+  --fnb-on-accent: var(--paper);
+  --fnb-bar-h: 72px;
+  --fnb-sans: "Mukta", sans-serif;
+  --fnb-serif: "Bebas Neue", sans-serif;
+  font-family: "Mukta", sans-serif;
 }
 
-/* Smoked-glass Ethiack panel */
-.glass-panel {
-  background: var(--panel);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--rule);
+.fnb_bg {
+  background: var(--ink) !important;
+  border-bottom: 1px solid rgba(239, 230, 210, 0.2);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-.glass-deep {
-  background: var(--panel-deep);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--rule-gold);
+.fnb_wrap.is-docked .fnb_nav {
+  padding-inline: 18px !important;
+  gap: 18px !important;
 }
 
-/* Animated pure-black + white/gold site background */
-@keyframes wavesDrift {
-  0% {
-    transform: translate3d(-1.5%, -1%, 0) scale(1.06);
-  }
-  50% {
-    transform: translate3d(1.5%, 1.2%, 0) scale(1.11);
-  }
-  100% {
-    transform: translate3d(-1.5%, -1%, 0) scale(1.06);
-  }
+.fnb_wrap.is-docked .fnb_bg {
+  background: var(--ink) !important;
+  border: 1px solid rgba(239, 230, 210, 0.4) !important;
 }
 
-@keyframes mandalaBreath {
-  0% {
-    transform: scale(1.03) rotate(0deg);
-    opacity: 0.72;
-  }
-  50% {
-    transform: scale(1.08) rotate(3deg);
-    opacity: 0.96;
-  }
-  100% {
-    transform: scale(1.03) rotate(0deg);
-    opacity: 0.72;
-  }
+.fnb_logo,
+.fnb_logo_text,
+.fnb_logo_mark,
+.fnb_logo_tail_inner {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  letter-spacing: 0.05em !important;
+  color: var(--paper) !important;
 }
 
-.bg-waves-animated {
-  animation: wavesDrift 38s ease-in-out infinite;
-  will-change: transform;
+.fnb_link {
+  font-family: "Mukta", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--paper) !important;
 }
 
-.bg-mandala-animated {
-  animation: mandalaBreath 28s ease-in-out infinite;
-  will-change: transform, opacity;
+.fnb_link:hover {
+  color: var(--haldi) !important;
 }
 
-.bg-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(245, 245, 240, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 245, 240, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+.fnb_cta {
+  background: var(--sindoor) !important;
+  color: var(--paper) !important;
+  font-family: "Mukta", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-inline: 16px !important;
+  border: 1px solid var(--sindoor) !important;
 }
 
-/* Cohesive editorial B&W/gold treatment for reference/supplied art plates */
-.art-plate-filter {
-  filter: grayscale(0.55) sepia(0.22) contrast(1.08) brightness(0.94);
-  transition: filter 320ms ease, transform 360ms ease;
+.fnb_cta:hover {
+  background: var(--haldi) !important;
+  border-color: var(--haldi) !important;
+  color: var(--ink) !important;
 }
 
-.group:hover .art-plate-filter {
-  filter: grayscale(0) sepia(0) contrast(1.04) brightness(1);
-  transform: scale(1.02);
+/* 3. Gooey Preloader */
+.gp_wrap.ikio-preloader-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  pointer-events: auto;
 }
 
-/* Subtle halftone grain over art plates to give unified zine-print craft */
-.art-halftone {
-  background-image: radial-gradient(rgba(212, 175, 55, 0.09) 1px, transparent 1px);
-  background-size: 8px 8px;
+.gp_loader {
+  background: var(--ink) !important;
 }
 
-/* Blinking cursor for aka IKIO_ */
-@keyframes blinkCursor {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.gp_count {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
 }
 
-.cursor-blink {
-  animation: blinkCursor 1s steps(1) infinite;
+.gp_blobs circle {
+  fill: var(--sindoor) !important;
 }
 
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+.gp_mark path {
+  fill: var(--haldi) !important;
 }
 
-.marquee-track {
-  animation: marqueeScroll 32s linear infinite;
-  will-change: transform;
+/* 4. Echo Headline */
+.eh_page,
+.eh_root,
+.eh_wrap {
+  background: transparent !important;
+  color: var(--ink) !important;
 }
 
-/* Respect reduced motion cleanly — content always visible */
+.eh_stage {
+  height: 220px !important;
+  min-height: 220px !important;
+  padding: 0 !important;
+}
+
+.eh_word,
+.eh_echo {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  text-transform: uppercase;
+  line-height: 0.9 !important;
+}
+
+/* Text Reveal — remove standalone 100vh demo background wrapper */
+.text_reveal_wrap {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit !important;
+}
+
+.text_reveal_text {
+  grid-column: auto !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+}
+
+/* Rotating Words — transparent compact hero wheel */
+.rw_page,
+.rw_wrap,
+.rw_track,
+.rw_stage {
+  background: transparent !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+.rw_stage {
+  position: relative !important;
+  height: 200px !important;
+  justify-content: flex-end !important;
+}
+
+.rw_wheel,
+.rw_item {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
+}
+
+/* 5. Stacking Cards (real class: .stk_section) */
+.stk_section {
+  --stk-bg: var(--paper);
+  --stk-tile: var(--ink);
+  --stk-fg: var(--ink);
+  --stk-label: var(--paper);
+  --stk-label-ink: var(--paper);
+  --stk-accent: var(--sindoor);
+  --stk-on-accent: var(--paper);
+  --stk-pill-bg: var(--ink);
+  --stk-sans: "Mukta", sans-serif;
+  --stk-serif: "Bebas Neue", sans-serif;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+/* 6. Curtain Slider */
+.cs_wrap {
+  background: var(--ink) !important;
+  min-height: 400px !important;
+  height: min(62vh, 540px) !important;
+  width: 100% !important;
+  border: 2px solid var(--paper);
+}
+
+.cs_title {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
+  text-transform: uppercase;
+}
+
+.cs_label {
+  font-family: "Mukta", sans-serif !important;
+  color: var(--haldi) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cs_index {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
+}
+
+.cs_progress_fill {
+  background: var(--haldi) !important;
+}
+
+.cs_arrow {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--paper) !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.cs_arrow:hover {
+  background: var(--sindoor) !important;
+  border-color: var(--sindoor) !important;
+}
+
+/* 7. Scale Slider (real class: .scs_wrap) */
+.scs_wrap {
+  --scs-bg: var(--ink);
+  --scs-tile: #1a1614;
+  --scs-fg: var(--paper);
+  --scs-accent: var(--sindoor);
+  --scs-on-accent: var(--paper);
+  background: var(--ink) !important;
+  height: min(52vh, 420px) !important;
+}
+
+/* 8. Hover Index */
+.hi_wrap,
+.hi_container {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  font-family: "Mukta", sans-serif;
+  padding-inline: 0 !important;
+  min-height: 460px !important;
+}
+
+.hi_name {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  text-transform: uppercase;
+}
+
+.hi_label {
+  color: var(--haldi) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* 9. Split-Flap Board */
+.sfb_wrap {
+  background: transparent !important;
+  color: var(--ink) !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.sfb_pill {
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin-top: 8px !important;
+}
+
+.sfb_board {
+  background: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+}
+
+.sfb_tile,
+.sfb_top,
+.sfb_bottom,
+.sfb_flap_front,
+.sfb_flap_back {
+  background-color: #161311 !important;
+  color: var(--paper) !important;
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+}
+
+.sfb_btn,
+.sfb_arrow {
+  background: var(--indigo) !important;
+  color: var(--paper) !important;
+  border: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* 10. Process Rail (real class: .prl_wrap) */
+.prl_wrap {
+  --prl-bg: var(--paper);
+  --prl-tile: #e5dac2;
+  --prl-tile-2: #d9ccb0;
+  --prl-fg: var(--ink);
+  --prl-grey: #574e44;
+  --prl-line: rgba(14, 12, 11, 0.25);
+  --prl-accent: var(--sindoor);
+  --prl-on-accent: var(--paper);
+  --prl-sans: "Mukta", sans-serif;
+  --prl-serif: "Bebas Neue", sans-serif;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.prl_stage {
+  background: var(--paper) !important;
+}
+
+.prl_title {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--ink) !important;
+}
+
+/* 11. Diagonal Gallery (real class: .dia_wrap) */
+.dia_wrap {
+  --dia-bg: var(--ink);
+  --dia-ink: var(--paper);
+  --dia-grey: var(--haldi);
+  --dia-length: 220vh;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  font-family: "Mukta", sans-serif !important;
+}
+
+.dia_stage {
+  background: var(--ink) !important;
+}
+
+.dia_title,
+.dia_num,
+.dia_number,
+.dia_headline {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
+}
+
+.dia_text {
+  color: rgba(239, 230, 210, 0.85) !important;
+}
+
+.dia_text b {
+  color: var(--haldi) !important;
+}
+
+.dia_dim {
+  color: var(--haldi) !important;
+}
+
+/* 12. Image Fly-In */
+.ifi_root,
+.ifi_wrap {
+  background: var(--ink) !important;
+  height: min(72vh, 620px) !important;
+  min-height: 480px !important;
+}
+
+/* 13. Pricing / Collab Scopes */
+.prc_wrap {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  font-family: "Mukta", sans-serif !important;
+}
+
+.prc_title {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+  color: var(--paper) !important;
+  text-transform: uppercase;
+}
+
+.prc_card {
+  background: #141110 !important;
+  border: 1px solid rgba(239, 230, 210, 0.28) !important;
+}
+
+.prc_card_popular {
+  border-color: var(--haldi) !important;
+}
+
+.prc_card_badge {
+  background: var(--sindoor) !important;
+  color: var(--paper) !important;
+}
+
+.prc_cta {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  min-height: 44px;
+}
+
+.prc_cta_popular {
+  background: var(--sindoor) !important;
+  color: var(--paper) !important;
+}
+
+.prc_chip {
+  background: var(--haldi) !important;
+  color: var(--ink) !important;
+}
+
+/* 14. Magnetic Tag Cloud */
+.mtc_wrap {
+  background: transparent !important;
+  min-height: 240px !important;
+  height: auto !important;
+}
+
+/* 15. Accordion */
+.accordion_section {
+  background: transparent !important;
+}
+
+.accordion_item {
+  border-bottom: 1px solid rgba(239, 230, 210, 0.22);
+}
+
+.band-paper .accordion_item {
+  border-bottom: 1px solid rgba(14, 12, 11, 0.22);
+}
+
+/* 16. Feature Dialog */
+.fd_stage,
+.fd_wrap {
+  background: transparent !important;
+  min-height: auto !important;
+  padding: 0 !important;
+}
+
+.fd_overlay {
+  z-index: 110 !important;
+}
+
+.rw_wrap {
+  font-family: "Bebas Neue", Impact, sans-serif !important;
+}
+
+.rw_item {
+  color: var(--paper) !important;
+}
+
+.mldm_overlay {
+  z-index: 95 !important;
+}
+
+.ed_wrap {
+  background: transparent !important;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  height: 24px !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .bg-waves-animated,
-  .bg-mandala-animated,
-  .marquee-track,
-  .cursor-blink {
-    animation: none !important;
-  }
-}
-
-/* Custom dark scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.35);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.65);
 }
