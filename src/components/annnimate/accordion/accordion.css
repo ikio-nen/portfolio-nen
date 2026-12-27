@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 /* Demo page wrapper */
 .accordion_demo_wrap {
   --acc-bg: #f2f2ef;
@@ -28,8 +14,8 @@
   --acc-col: calc((100% - 2 * var(--acc-margin, 40px) - 11 * var(--acc-gutter, 20px)) / 12);
   --acc-display: clamp(40px, 4.2vw, 80px);
   --acc-label: clamp(18px, 1.4vw, 28px);
-  --acc-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --acc-serif: 'Geist Serif', Georgia, serif;
+  --acc-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --acc-serif: 'Bebas Neue', Georgia, serif;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--acc-gutter, 20px);
@@ -40,7 +26,7 @@
   padding: clamp(48px, 8vw, 120px) var(--acc-margin, 40px);
   background: var(--acc-bg, #f2f2ef);
   color: var(--acc-fg, #141314);
-  font-family: var(--acc-sans, 'Switzer', sans-serif);
+  font-family: var(--acc-sans, 'Mukta', sans-serif);
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }

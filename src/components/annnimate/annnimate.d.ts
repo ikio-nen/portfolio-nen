@@ -174,6 +174,7 @@ declare module "@/components/annnimate/floating-navbar/floating-navbar" {
       links?: Array<{ label: string; href: string }>;
       ctaLabel?: string;
       ctaHref?: string;
+      logoHref?: string;
     } & RefAttributes<unknown>
   >;
   export default FloatingNavbar;
@@ -261,9 +262,9 @@ declare module "@/components/annnimate/multi-level-drawer-menu/multi-level-drawe
     panelBg?: string;
     logo?: string;
     primaries?: Array<{ id: string; label: string }>;
-    sublists?: Record<string, string[]>;
+    sublists?: Record<string, Array<string | { label: string; href: string }>>;
     secondaryLinks?: Array<{ label: string; href: string }>;
-    cards?: Array<{ src: string; alt: string; label: string }>;
+    cards?: Array<{ src: string; alt: string; label: string; href?: string }>;
     heroEyebrow?: string;
     heroHeading?: string;
     heroSub?: string;
@@ -282,6 +283,7 @@ declare module "@/components/annnimate/pricing/pricing" {
     popular?: boolean;
     features: string[];
     ctaLabel: string;
+    ctaHref?: string;
   }
   const Pricing: ForwardRefExoticComponent<
     {
@@ -401,6 +403,7 @@ declare module "@/components/annnimate/stacking-cards/stacking-cards" {
 declare module "@/components/annnimate/text-reveal/text-reveal" {
   import type { ComponentType, ReactNode } from "react";
   const TextReveal: ComponentType<{
+    as?: "div" | "span" | "h1" | "h2" | "h3" | "p";
     className?: string;
     children?: ReactNode;
     type?: "lines" | "words" | "chars";

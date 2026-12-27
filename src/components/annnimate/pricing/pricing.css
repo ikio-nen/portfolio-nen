@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .prc_wrap {
   --prc-bg: #121212;
   --prc-tile: #1c1c1b;
@@ -25,8 +11,8 @@
   --prc-gutter: clamp(12px, 1.4vw, 24px);
   --prc-display: clamp(40px, 4.2vw, 80px);
   --prc-label: clamp(18px, 1.4vw, 28px);
-  --prc-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --prc-serif: 'Geist Serif', Georgia, serif;
+  --prc-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --prc-serif: 'Bebas Neue', Georgia, serif;
 }
 
 .prc_wrap {
@@ -43,7 +29,7 @@
   padding: var(--prc-margin, 40px);
   background: var(--prc-bg, #121212);
   color: var(--prc-fg, #f2f2ef);
-  font-family: var(--prc-sans, 'Switzer', sans-serif);
+  font-family: var(--prc-sans, 'Mukta', sans-serif);
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }

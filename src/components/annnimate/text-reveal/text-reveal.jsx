@@ -30,6 +30,7 @@ if (typeof window !== 'undefined') {
  * @param {function} [onComplete] - Callback when animation completes
  */
 export default function TextReveal({
+  as: Tag = 'div',
   className = '',
   children,
   type = 'words',
@@ -135,13 +136,13 @@ export default function TextReveal({
   );
 
   return (
-    <div ref={containerRef} className={`text_reveal_wrap ${className}`.trim()}>
-      <div
+    <Tag ref={containerRef} className={`text_reveal_wrap ${className}`.trim()}>
+      <span
         ref={textRef} data-anm-scroll-text-reveal className="text_reveal_text"
-        style={{ visibility: 'hidden' }}
+        style={{ visibility: 'hidden', display: 'block' }}
       >
         {children}
-      </div>
-    </div>
+      </span>
+    </Tag>
   );
 }

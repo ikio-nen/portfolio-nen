@@ -1,14 +1,7 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .asov_container {
   --asov-bg: #121212;
   --asov-fg: #f2f2ef;
-  --asov-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --asov-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .asov_container {

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="HUNCHFALL project cover: paper-trading prediction chart">
+  <rect width="800" height="500" fill="#0E0C0B"/>
+  <rect x="18" y="18" width="764" height="464" fill="none" stroke="#EFE6D2" stroke-opacity="0.28" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#EFE6D2">
+    <text x="46" y="62" font-size="15" font-weight="700" letter-spacing="3" fill="#E8AD2F">TEAM DEAD WALLETS · PAPER PREDICTION</text>
+    <rect x="614" y="42" width="140" height="28" fill="#8E121D"/>
+    <text x="684" y="61" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">IN PROGRESS</text>
+    <text x="46" y="158" font-family="'Arial Narrow', Impact, Arial, sans-serif" font-size="102" font-weight="700" letter-spacing="2">HUNCHFALL</text>
+    <text x="48" y="196" font-size="19" fill="#EFE6D2" fill-opacity="0.82">A typed hunch goes on the ledger. No trade is placed.</text>
+  </g>
+  <!-- chart grid -->
+  <g stroke="#EFE6D2" stroke-opacity="0.14" stroke-width="1">
+    <line x1="46" y1="250" x2="754" y2="250"/>
+    <line x1="46" y1="300" x2="754" y2="300"/>
+    <line x1="46" y1="350" x2="754" y2="350"/>
+    <line x1="46" y1="400" x2="754" y2="400"/>
+  </g>
+  <!-- candlesticks -->
+  <g stroke-width="2">
+    <line x1="110" y1="330" x2="110" y2="392" stroke="#EFE6D2" stroke-opacity="0.5"/><rect x="100" y="342" width="20" height="34" fill="#EFE6D2" fill-opacity="0.35"/>
+    <line x1="190" y1="312" x2="190" y2="374" stroke="#E8AD2F"/><rect x="180" y="326" width="20" height="32" fill="#E8AD2F"/>
+    <line x1="270" y1="286" x2="270" y2="352" stroke="#EFE6D2" stroke-opacity="0.5"/><rect x="260" y="300" width="20" height="38" fill="#EFE6D2" fill-opacity="0.35"/>
+    <line x1="350" y1="268" x2="350" y2="330" stroke="#E8AD2F"/><rect x="340" y="282" width="20" height="30" fill="#E8AD2F"/>
+    <line x1="430" y1="250" x2="430" y2="316" stroke="#FF3B5C"/><rect x="420" y="262" width="20" height="34" fill="#FF3B5C"/>
+    <line x1="510" y1="228" x2="510" y2="298" stroke="#E8AD2F"/><rect x="500" y="242" width="20" height="36" fill="#E8AD2F"/>
+    <line x1="590" y1="210" x2="590" y2="276" stroke="#EFE6D2" stroke-opacity="0.5"/><rect x="580" y="222" width="20" height="32" fill="#EFE6D2" fill-opacity="0.35"/>
+    <line x1="670" y1="236" x2="670" y2="302" stroke="#FF3B5C"/><rect x="660" y="252" width="20" height="34" fill="#FF3B5C"/>
+  </g>
+  <!-- threshold -->
+  <line x1="46" y1="268" x2="754" y2="268" stroke="#FF3B5C" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="48" y="252" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#FF3B5C">POLICY GATE · PAPER ONLY</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#EFE6D2" fill-opacity="0.62" letter-spacing="1.6">
+    <text x="46" y="432">CLOB FEED → TYPED MODEL → POLICY GATE → PAPER LEDGER → AUDIT TRAIL</text>
+    <text x="754" y="458" text-anchor="end" font-size="11" letter-spacing="2">CONCEPT COVER · NOT A SCREENSHOT</text>
+  </g>
+</svg>

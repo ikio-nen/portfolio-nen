@@ -17,6 +17,7 @@ export function Header(_props: HeaderProps) {
         offset={12}
         mark="I"
         wordmark="IKIO"
+        logoHref="/"
         links={[
           { label: "Work", href: "/#work" },
           { label: "Videos", href: "/#videos" },
@@ -38,7 +39,14 @@ export function Header(_props: HeaderProps) {
           { id: "contact", label: "Contact" },
         ]}
         sublists={{
-          work: ["MERLIN", "lumos.", "Jodiac Studio", "Arambh Health", "Solhustle", "KAVACH"],
+          work: [
+            { label: "MERLIN", href: "/projects/merlin" },
+            { label: "lumos.", href: "/projects/lumos" },
+            { label: "Jodiac Studio", href: "/projects/jodiac" },
+            { label: "Arambh Health", href: "/projects/arambh-health" },
+            { label: "Solhustle", href: "/projects/solhustle" },
+            { label: "KAVACH", href: "/projects/kavach" },
+          ],
           videos: ["Featured Slider", "Reels Strip", "Kaizo 16:9", "Hardware 9:16"],
           hackathons: ["Devfolio Board", "Journey Rail", "Teams"],
           art: ["Indian Stamps", "Seedhe Maut", "Nanku Posters"],
@@ -54,11 +62,13 @@ export function Header(_props: HeaderProps) {
             src: "/assets/sites/merlin.png",
             alt: "MERLIN live screenshot",
             label: "MERLIN — Falacy Labs",
+            href: "/projects/merlin",
           },
           {
             src: "/assets/art/devfolio-recapped.jpg",
             alt: "Devfolio Recapped 2026",
             label: "Devfolio · Top 9%",
+            href: "/#hackathons",
           },
         ]}
       />

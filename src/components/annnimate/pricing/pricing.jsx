@@ -246,7 +246,8 @@ const Pricing = forwardRef(function Pricing(
       function updateSrPrice(card, toYearly) {
         if (!card.srEl) return;
         const value = toYearly ? card.yearly : card.monthly;
-        card.srEl.textContent = currency + ' ' + value + ' est. days (' + (toYearly ? 'full scope' : 'sprint') + ')';
+        const unit = value === 1 ? 'day' : 'days';
+        card.srEl.textContent = currency.trim() + ' ' + value + ' ' + unit + ' (' + (toYearly ? 'full scope' : 'sprint') + ')';
       }
 
       // The highlight band of each name gradient sweeps across the text on a
@@ -278,10 +279,14 @@ const Pricing = forwardRef(function Pricing(
 
         priceEl.setAttribute('aria-hidden', 'true');
         periodEl.setAttribute('aria-hidden', 'true');
-        if (currencyEl) currencyEl.textContent = currency;
+        if (currencyEl) {
+          currencyEl.textContent = currency;
+          currencyEl.setAttribute('aria-hidden', 'true');
+        }
 
         const startOnYearly = period === 'yearly';
-        const periodSwap = buildSwap(periodEl, ' days', ' days', startOnYearly);
+        const unitFor = (n) => (n === 1 ? ' day' : ' days');
+        const periodSwap = buildSwap(periodEl, unitFor(plan.monthly), unitFor(plan.yearly), startOnYearly);
         setPriceValue(priceEl, startOnYearly ? plan.yearly : plan.monthly);
 
         const card = {
@@ -549,9 +554,19 @@ const Pricing = forwardRef(function Pricing(
                 </li>
               ))}
             </ul>
-            <button type="button" className={`prc_cta${plan.popular ? ' prc_cta_popular' : ''}`}>
-              {plan.ctaLabel}
-            </button>
+            {plan.ctaHref ? (
+              <a
+                className={`prc_cta${plan.popular ? ' prc_cta_popular' : ''}`}
+                href={plan.ctaHref}
+                data-anm-prc-cta
+              >
+                {plan.ctaLabel}
+              </a>
+            ) : (
+              <button type="button" className={`prc_cta${plan.popular ? ' prc_cta_popular' : ''}`} data-anm-prc-cta>
+                {plan.ctaLabel}
+              </button>
+            )}
           </div>
         ))}
       </div>

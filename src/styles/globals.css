@@ -207,6 +207,7 @@
 .mldm_panel {
   --mldm-bg: var(--paper);
   --mldm-fg: var(--ink);
+  --mldm-grey: #514b42;
   --mldm-accent: var(--sindoor);
   --mldm-on-accent: var(--paper);
   --mldm-sans: "Mukta", sans-serif;
@@ -684,6 +685,48 @@
   margin-block: 0 !important;
   padding-block: 0 !important;
   height: 24px !important;
+}
+
+/* ---- Drawer: mobile-only trigger (desktop uses the floating navbar), 44px tap targets ---- */
+.mldm_sublink {
+  text-decoration: none !important;
+}
+
+@media (min-width: 768px) {
+  .mldm_wrap .mldm_toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .mldm_wrap .mldm_primary,
+  .mldm_wrap .mldm_sublink {
+    min-height: 44px;
+  }
+
+  .mldm_wrap .mldm_explore,
+  .mldm_wrap .mldm_sub_explore,
+  .mldm_wrap .mldm_footer_link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .mldm_wrap .mldm_footer_nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* Pricing CTA anchors keep the button look */
+a.prc_cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  text-decoration: none;
+  line-height: 1.1;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

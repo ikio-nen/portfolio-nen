@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .rw_page {
   --rw-bg: #f2f2ef;
   --rw-tile: #fafaf8;
@@ -27,14 +13,14 @@
   --rw-col: calc((100% - 2 * var(--rw-margin, 40px) - 11 * var(--rw-gutter, 20px)) / 12);
   --rw-display: clamp(40px, 4.2vw, 80px);
   --rw-label: clamp(18px, 1.4vw, 28px);
-  --rw-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --rw-serif: 'Geist Serif', Georgia, serif;
+  --rw-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --rw-serif: 'Bebas Neue', Georgia, serif;
 
   width: 100%;
   box-sizing: border-box;
   background: var(--rw-bg, #f2f2ef);
   color: var(--rw-fg, #141314);
-  font-family: var(--rw-sans, 'Switzer', sans-serif);
+  font-family: var(--rw-sans, 'Mukta', sans-serif);
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,7 +45,7 @@
 .rw_wheel {
   position: relative;
   width: 100%;
-  font-family: var(--rw-serif, 'Geist Serif', Georgia, serif);
+  font-family: var(--rw-serif, 'Bebas Neue', Georgia, serif);
   font-size: var(--rw-display, 60px);
   line-height: 1.1;
   color: var(--rw-fg, #141314);

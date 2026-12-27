@@ -915,13 +915,28 @@ const MagneticTagCloud = forwardRef(function MagneticTagCloud({
       <div className="mtc_cloud" ref={cloudRef} data-anm-mtc-cloud>
         <ul className="mtc_list" role="list">
           {tags.map(function (tag, i) {
+            const cls = 'mtc_tag' + (tag.color ? ' mtc_tag--' + tag.color : '');
+            // Tags without a real destination render as plain text, not dead links.
+            if (!tag.href) {
+              return (
+                <li key={i + '-' + tag.label}>
+                  <span
+                    className={cls}
+                    ref={function (el) { tagRefs.current[i] = el; }}
+                    data-anm-mtc-tag
+                  >
+                    {tag.label}
+                  </span>
+                </li>
+              );
+            }
             return (
               <li key={i + '-' + tag.label}>
                 <a
-                  className={'mtc_tag' + (tag.color ? ' mtc_tag--' + tag.color : '')}
+                  className={cls}
                   ref={function (el) { tagRefs.current[i] = el; }}
                   data-anm-mtc-tag
-                  href={tag.href || '#'}
+                  href={tag.href}
                 >
                   {tag.label}
                 </a>

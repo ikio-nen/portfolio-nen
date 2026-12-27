@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ExternalLink, Github, Mail } from "lucide-react";
 import type { BootstrapData } from "@/lib/types";
+import { projectCover } from "@/lib/covers";
 
 import TextReveal from "@/components/annnimate/text-reveal/text-reveal";
 import RotatingWords from "@/components/annnimate/rotating-words/rotating-words";
@@ -231,7 +232,7 @@ export function HomePage({
   const githubRows = useMemo(() => {
     const list = featuredProjects.slice(0, 6).map((p) => ({
       name: p.title,
-      image: p.imagePath || "/assets/art/devfolio-recapped.jpg",
+      image: projectCover(p)?.src || "/assets/art/devfolio-recapped.jpg",
       alt: `${p.title} preview`,
       href: `/projects/${p.slug}`,
     }));
@@ -361,14 +362,14 @@ export function HomePage({
                 Bandel · HETC CSE <span className="font-jp normal-case ml-2">龍と印</span>
               </p>
 
-              <div className="font-display text-[64px] sm:text-[96px] lg:text-[144px] leading-[0.9] tracking-[0.015em]">
-                <TextReveal type="chars" start="top 99%" duration={0.75} stagger={0.025}>
+              <h1 className="m-0 p-0 font-display text-[64px] sm:text-[96px] lg:text-[144px] leading-[0.9] tracking-[0.015em] font-normal">
+                <TextReveal as="span" type="chars" start="top 99%" duration={0.75} stagger={0.025}>
                   <span className="block text-[#EFE6D2]">SASWATA</span>
                 </TextReveal>
-                <TextReveal type="chars" start="top 99%" duration={0.8} stagger={0.025}>
+                <TextReveal as="span" type="chars" start="top 99%" duration={0.8} stagger={0.025}>
                   <span className="block text-[#FF3B5C]">HOWLADAR</span>
                 </TextReveal>
-              </div>
+              </h1>
 
               <div className="text-[16px] md:text-[18px] text-[#EFE6D2] max-w-xl leading-relaxed pt-2">
                 <TextReveal type="words" start="top 99%" duration={0.65} stagger={0.03}>
@@ -449,6 +450,7 @@ export function HomePage({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featuredProjects.map((project, idx) => {
               const isFirst = idx === 0;
+              const cover = projectCover(project);
               return (
                 <article
                   key={project.slug}
@@ -460,12 +462,12 @@ export function HomePage({
                     to={`/projects/${project.slug}`}
                     className="block relative aspect-[16/10] bg-[#0E0C0B] overflow-hidden border-b-2 border-[#0E0C0B]"
                   >
-                    {project.imagePath ? (
+                    {cover ? (
                       <img
-                        src={project.imagePath}
-                        alt={`${project.title} screenshot`}
+                        src={cover.src}
+                        alt={cover.alt}
                         decoding="async"
-                        className="w-full h-full object-cover object-top"
+                        className={`w-full h-full ${cover.concept ? "object-cover object-center" : "object-cover object-top"}`}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center p-6 text-center bg-[#0E0C0B] text-[#EFE6D2]">
@@ -806,6 +808,8 @@ export function HomePage({
                     "Custom scope via Email / DM",
                   ],
                   ctaLabel: "Request Reel",
+                  ctaHref:
+                    "mailto:saswatahowladar@gmail.com?subject=Kaizo%20Cut%20%E2%80%94%20reel%20request",
                 },
                 {
                   name: "Web Build",
@@ -820,6 +824,7 @@ export function HomePage({
                     "Custom scope via Email / DM",
                   ],
                   ctaLabel: "Start a Build",
+                  ctaHref: "mailto:saswatahowladar@gmail.com?subject=Start%20a%20Build",
                 },
                 {
                   name: "Hackathon",
@@ -834,6 +839,7 @@ export function HomePage({
                     "Open to strong student teams",
                   ],
                   ctaLabel: "Team Up",
+                  ctaHref: "mailto:saswatahowladar@gmail.com?subject=Hackathon%20team-up",
                 },
               ]}
             />

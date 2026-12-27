@@ -19,6 +19,11 @@ export function ContactConsole() {
       setStatus({ text: "Fill in name, email, and message.", tone: "err" });
       return;
     }
+    // Same rule as the Worker (/api/contact) so a bad address fails before the request.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus({ text: "Enter a valid email address, for example you@domain.com.", tone: "err" });
+      return;
+    }
     setBusy(true);
     setStatus({ text: "Saving to D1...", tone: "idle" });
     try {

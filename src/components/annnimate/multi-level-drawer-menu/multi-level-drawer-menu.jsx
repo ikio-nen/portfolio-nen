@@ -650,7 +650,7 @@ export default function MultiLevelDrawerMenu({
                 ))}
               </ul>
 
-              <a ref={exploreRef} className="mldm_explore" data-anm-mldm-secondary href="#">
+              <a ref={exploreRef} className="mldm_explore" data-anm-mldm-secondary href="/#work" onClick={closeMenu}>
                 Explore all
               </a>
             </nav>
@@ -662,7 +662,8 @@ export default function MultiLevelDrawerMenu({
                   ref={(el) => { cardRefs.current[i] = el; }}
                   className="mldm_card"
                   data-anm-mldm-secondary
-                  href="#"
+                  href={card.href || '/#work'}
+                  onClick={closeMenu}
                 >
                   <span className="mldm_card_media">
                     <img className="mldm_card_img" src={card.src} alt={card.alt || ''} />
@@ -726,29 +727,11 @@ export default function MultiLevelDrawerMenu({
                     aria-hidden={primary.id !== primaries[0]?.id}
                   >
                     <ul className="mldm_list">
-                      {items.map((item, j) => (
-                        <li key={item} className="mldm_item">
-                          <button
-                            className="mldm_sublink"
-                            data-anm-mldm-secondary-link
-                            onMouseEnter={() => handleSubLinkEnter(primary.id, j)}
-                            onMouseLeave={() => handleSubLinkLeave(primary.id, j)}
-                            onClick={() => {
-                              const map = {
-                                work: '#work',
-                                videos: '#videos',
-                                hackathons: '#hackathons',
-                                art: '#art',
-                                contact: '#contact',
-                              };
-                              const target = map[primary.id];
-                              if (target) {
-                                const el = document.querySelector(target);
-                                if (el) el.scrollIntoView({ behavior: 'smooth' });
-                              }
-                              closeMenu();
-                            }}
-                          >
+                      {items.map((rawItem, j) => {
+                        // Sublist items may be plain strings (scroll to section) or { label, href } links.
+                        const item = typeof rawItem === 'string' ? { label: rawItem, href: null } : rawItem;
+                        const inner = (
+                          <>
                             <span
                               ref={(el) => { sublinkDotRefs.current[primary.id][j] = el; }}
                               className="mldm_sublink_dot"
@@ -758,18 +741,61 @@ export default function MultiLevelDrawerMenu({
                               ref={(el) => { sublistLabelRefs.current[primary.id][j] = el; }}
                               className="mldm_sublink_label"
                             >
-                              {item}
+                              {item.label}
                             </span>
-                          </button>
-                        </li>
-                      ))}
+                          </>
+                        );
+                        const hoverProps = {
+                          onMouseEnter: () => handleSubLinkEnter(primary.id, j),
+                          onMouseLeave: () => handleSubLinkLeave(primary.id, j),
+                        };
+                        return (
+                          <li key={item.label} className="mldm_item">
+                            {item.href ? (
+                              <a
+                                className="mldm_sublink"
+                                data-anm-mldm-secondary-link
+                                href={item.href}
+                                {...hoverProps}
+                                onClick={closeMenu}
+                              >
+                                {inner}
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                className="mldm_sublink"
+                                data-anm-mldm-secondary-link
+                                {...hoverProps}
+                                onClick={() => {
+                                  const map = {
+                                    work: '#work',
+                                    videos: '#videos',
+                                    hackathons: '#hackathons',
+                                    art: '#art',
+                                    contact: '#contact',
+                                  };
+                                  const target = map[primary.id];
+                                  if (target) {
+                                    const el = document.querySelector(target);
+                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                  }
+                                  closeMenu();
+                                }}
+                              >
+                                {inner}
+                              </button>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 );
               })}
             </div>
 
-            <a className="mldm_sub_explore" data-anm-mldm-secondary href="#">Explore all</a>
+            <a className="mldm_sub_explore" data-anm-mldm-secondary href="/#work" onClick={closeMenu}>Explore all</a>
           </div>
         </aside>
       </div>

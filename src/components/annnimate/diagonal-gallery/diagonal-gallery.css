@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .dia_wrap {
   --dia-bg: #f2f2ef;
   --dia-ink: #141314;
@@ -30,7 +16,7 @@
   height: calc(100vh + var(--dia-length, 350vh));
   background: var(--dia-bg, #f2f2ef);
   color: var(--dia-ink, #141314);
-  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
@@ -51,7 +37,7 @@
   left: calc(50% - var(--dia-w, 450px) / 2);
   bottom: calc(100% - var(--dia-top, 240px) + var(--dia-gutter, 20px) * 2);
   margin: 0;
-  font-family: 'Geist Serif', Georgia, serif;
+  font-family: 'Bebas Neue', Georgia, serif;
   font-size: var(--dia-display, 60px);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -135,7 +121,7 @@
 
 .dia_number {
   display: inline-flex;
-  font-family: 'Geist Serif', Georgia, serif;
+  font-family: 'Bebas Neue', Georgia, serif;
   font-size: clamp(64px, 7vw, 128px);
   font-weight: 400;
   letter-spacing: -0.04em;

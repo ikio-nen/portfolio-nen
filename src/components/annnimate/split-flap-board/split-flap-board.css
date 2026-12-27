@@ -1,10 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .sfb_wrap {
   --sfb-bg: #121212;
   --sfb-tile: #1c1c1b;
@@ -24,7 +17,7 @@
   --sfb-row-gap: 14px;
   --sfb-font: 46px;
   --sfb-radius: 5px;
-  --sfb-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sfb-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .sfb_wrap {
@@ -36,7 +29,7 @@
   align-items: center;
   justify-content: center;
   background: var(--sfb-bg, #121212);
-  font-family: var(--sfb-sans, 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--sfb-sans, 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif);
   letter-spacing: -0.02em;
   color: var(--sfb-fg, #f2f2ef);
   -webkit-font-smoothing: antialiased;

@@ -1,17 +1,3 @@
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .mldm_wrap {
   --mldm-bg: #f2f2ef;
   --mldm-tile: #fafaf8;
@@ -27,8 +13,8 @@
   --mldm-col: calc((100% - 2 * var(--mldm-margin, 40px) - 11 * var(--mldm-gutter, 20px)) / 12);
   --mldm-display: clamp(40px, 4.2vw, 80px);
   --mldm-label: clamp(18px, 1.4vw, 28px);
-  --mldm-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --mldm-serif: 'Geist Serif', Georgia, serif;
+  --mldm-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mldm-serif: 'Bebas Neue', Georgia, serif;
   --mldm-ease: cubic-bezier(0.3, 0.9, 0.1, 1);
 
   position: relative;
@@ -36,7 +22,7 @@
   height: 100vh;
   overflow: hidden;
   background-color: var(--mldm-bg, #f2f2ef);
-  font-family: var(--mldm-sans, 'Switzer', sans-serif);
+  font-family: var(--mldm-sans, 'Mukta', sans-serif);
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
   color: var(--mldm-fg, #141314);

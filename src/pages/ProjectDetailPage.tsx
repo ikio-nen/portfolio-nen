@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import type { BootstrapData } from "@/lib/types";
+import { projectCover } from "@/lib/covers";
 import { Badge } from "@/components/ui/primitives";
 import { PipelineExplorer } from "@/components/site/PipelineExplorer";
 import { MediaTile } from "@/components/site/MediaTile";
@@ -25,6 +26,7 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
   const prev = data.projects[(idx - 1 + data.projects.length) % data.projects.length];
   const next = data.projects[(idx + 1) % data.projects.length];
   const pipeline = data.pipelines[project.slug];
+  const cover = projectCover(project);
 
   return (
     <article className="max-w-5xl mx-auto px-4 lg:px-7 py-10 space-y-8">
@@ -55,12 +57,17 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
         )}
       </header>
 
-      {project.imagePath && (
+      {cover && (
         <div className="glass-panel p-3">
           <img
-            src={project.imagePath}
-            alt={project.title}
-            className="w-full max-h-[520px] object-contain bg-black mx-auto block"
+            src={cover.src}
+            alt={cover.alt}
+            decoding="async"
+            className={
+              cover.concept
+                ? "w-full h-auto block mx-auto"
+                : "w-full max-h-[520px] object-contain bg-black mx-auto block"
+            }
           />
         </div>
       )}

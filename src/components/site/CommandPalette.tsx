@@ -9,14 +9,16 @@ interface Props {
   projects: ProjectItem[];
 }
 
+// Targets must match the real section ids on HomePage.tsx
+// (#hero, #work, #videos, #hackathons, #github, #art, #collab, #contact).
 const SECTIONS = [
-  { label: "01 / Origin of Ikio", href: "/#origin" },
+  { label: "01 / Origin of Ikio", href: "/#hero" },
   { label: "02 / Verified Work Index", href: "/#work" },
-  { label: "03 / System Pipeline", href: "/#pipeline" },
-  { label: "04 / Devfolio & Hackathons", href: "/#devfolio" },
-  { label: "05 / Kaizo Studio Reels", href: "/#kaizo" },
-  { label: "06 / Wall of Art", href: "/#wall" },
-  { label: "07 / Sound & Hobbies", href: "/#sound" },
+  { label: "03 / Kaizo Reels & Hardware Lab", href: "/#videos" },
+  { label: "04 / Devfolio & Hackathons", href: "/#hackathons" },
+  { label: "05 / GitHub Index", href: "/#github" },
+  { label: "06 / Wall of Art", href: "/#art" },
+  { label: "07 / Collab Scopes & FAQ", href: "/#collab" },
   { label: "08 / Contact Console", href: "/#contact" },
 ];
 
@@ -58,10 +60,10 @@ export function CommandPalette({ open, onClose, projects }: Props) {
     onClose();
     if (path.startsWith("/#")) {
       const id = path.slice(2);
-      navigate("/");
+      navigate(path);
       window.setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 60);
+      }, 120);
     } else {
       navigate(path);
     }

@@ -3,20 +3,6 @@
    slide-in, while the outgoing layer counter-drifts and darkens. No Webflow -
    CSS variables + @font-face allowed. */
 
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .cs_wrap {
   --cs-bg: #121212;
   --cs-tile: #1c1c1b;
@@ -32,8 +18,8 @@
   --cs-col: calc((100% - 2 * var(--cs-margin, 40px) - 11 * var(--cs-gutter, 20px)) / 12);
   --cs-display: clamp(40px, 4.2vw, 80px);
   --cs-label: clamp(18px, 1.4vw, 28px);
-  --cs-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --cs-serif: 'Geist Serif', Georgia, serif;
+  --cs-sans: 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cs-serif: 'Bebas Neue', Georgia, serif;
 }
 
 .cs_wrap {
@@ -43,7 +29,7 @@
   overflow: hidden;
   background: var(--cs-bg, #121212);
   color: var(--cs-fg, #f2f2ef);
-  font-family: var(--cs-sans, 'Switzer', sans-serif);
+  font-family: var(--cs-sans, 'Mukta', sans-serif);
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
   touch-action: pan-y;

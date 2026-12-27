@@ -4,20 +4,6 @@
    parallax on the whole 3D stage. No Webflow - CSS variables and @font-face
    allowed. */
 
-@font-face {
-  font-family: 'Switzer';
-  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist Serif';
-  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 /* ---- Tokens ---- */
 .ifi_section {
   --ifi-bg:      #121212;
@@ -31,8 +17,8 @@
   --ifi-gutter:  clamp(12px, 1.4vw, 24px);
   --ifi-display: clamp(40px, 4.2vw, 80px);
   --ifi-radius:  20px;
-  --ifi-sans:    'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ifi-serif:   'Geist Serif', Georgia, serif;
+  --ifi-sans:    'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifi-serif:   'Bebas Neue', Georgia, serif;
   --ifi-perspective: 1200px;
 }
 
@@ -101,7 +87,7 @@
 }
 
 .ifi_support {
-  font-family: var(--ifi-sans, 'Switzer', sans-serif);
+  font-family: var(--ifi-sans, 'Mukta', sans-serif);
   font-weight: 400;
   font-size: 18px;
   line-height: 1.35;

@@ -276,8 +276,8 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
 
           {!auth.configured && (
             <div className="border border-[#C41E3A] bg-[#C41E3A]/15 p-3 font-mono text-[11px] text-[#F26378]">
-              ADMIN_TOKEN is not set. Run{" "}
-              <code>npx wrangler secret put ADMIN_TOKEN</code> (or add to <code>.dev.vars</code> locally).
+              CMS sign-in is not configured yet. The site owner must set the{" "}
+              <code>ADMIN_TOKEN</code> secret and redeploy. (Local dev: add it to <code>.dev.vars</code>.)
             </div>
           )}
 

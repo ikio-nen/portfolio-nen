@@ -56,6 +56,7 @@ const FloatingNavbar = forwardRef(function FloatingNavbar({
   links = DEFAULT_LINKS,
   ctaLabel = 'Contact',
   ctaHref = '#',
+  logoHref = '/',
   hideStartRef = null,
   hideStart = null,
 }, ref) {
@@ -470,7 +471,7 @@ const FloatingNavbar = forwardRef(function FloatingNavbar({
       <div ref={bgRef} className="fnb_bg" data-anm-fnb-bg aria-hidden="true" />
 
       <nav ref={navRef} className="fnb_nav" data-anm-fnb-nav aria-label="Main">
-        <a ref={logoRef} className="fnb_logo" data-anm-fnb-logo href="#" aria-label={wordmark}>
+        <a ref={logoRef} className="fnb_logo" data-anm-fnb-logo href={logoHref} aria-label={wordmark}>
           <span className="fnb_logo_text" data-anm-fnb-logo-text aria-hidden="true">
             <span className="fnb_logo_mark">{keep}</span>
             {rest ? (
