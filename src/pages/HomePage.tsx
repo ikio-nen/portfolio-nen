@@ -673,7 +673,7 @@ export function HomePage({
                   <img
                     src={art.imagePath}
                     alt={art.title}
-                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center art-plate-filter"
                   />
                   <div className="art-halftone absolute inset-0 pointer-events-none opacity-30" />
