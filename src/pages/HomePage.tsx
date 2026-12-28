@@ -9,6 +9,7 @@ import { ZentryContact } from "@/components/zentry/ZentryContact";
 
 export function HomePage({
   data,
+  loaderDone,
   totalViews,
 }: {
   data: BootstrapData;
@@ -17,7 +18,7 @@ export function HomePage({
 }) {
   return (
     <div className="w-full overflow-x-clip">
-      <ZentryHero totalViews={totalViews} />
+      <ZentryHero totalViews={totalViews} ready={loaderDone} />
       <ZentryAbout />
       <ZentryReels kaizo={data.media.kaizo} hardware={data.media.hardware} />
       <ZentryBento projects={data.projects} />

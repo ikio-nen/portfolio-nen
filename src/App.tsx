@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import type { BootstrapData } from "@/lib/types";
 import { ZentryNavbar } from "@/components/zentry/ZentryNavbar";
+import { ZentryPreloader } from "@/components/zentry/ZentryPreloader";
+import { HERO_REELS } from "@/components/zentry/ZentryHero";
 import { CommandPalette } from "@/components/site/CommandPalette";
 import { HomePage } from "@/pages/HomePage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
@@ -40,6 +42,7 @@ function ScrollManager() {
 function Shell() {
   const [data, setData] = useState<BootstrapData>(EMPTY_BOOTSTRAP);
   const [loaded, setLoaded] = useState(false);
+  const [preloaderDone, setPreloaderDone] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [totalViews, setTotalViews] = useState(0);
   const location = useLocation();
@@ -88,10 +91,18 @@ function Shell() {
   }, []);
 
   const isHome = location.pathname === "/";
+  const handlePreloaderDone = useCallback(() => setPreloaderDone(true), []);
 
   return (
     <div className={`min-h-screen flex flex-col relative ${isHome ? "bg-paper" : "bg-ink text-ice"}`}>
       <ScrollManager />
+      {isHome && !isAdmin && (
+        <ZentryPreloader
+          heroPoster={HERO_REELS[0].poster}
+          heroVideo={HERO_REELS[0].src}
+          onDone={handlePreloaderDone}
+        />
+      )}
       {!isAdmin && <ZentryNavbar onOpenCmd={() => setCmdOpen(true)} />}
 
       <main className={`flex-1 ${!isHome && !isAdmin ? "pt-24" : ""}`}>
@@ -103,7 +114,7 @@ function Shell() {
           <Routes>
             <Route
               path="/"
-              element={<HomePage data={data} loaderDone={true} totalViews={totalViews} />}
+              element={<HomePage data={data} loaderDone={preloaderDone} totalViews={totalViews} />}
             />
             <Route path="/projects/:slug" element={<ProjectDetailPage data={data} />} />
             <Route path="/admin/*" element={<AdminPage onDataChanged={refreshBootstrap} />} />
