@@ -14,6 +14,11 @@ export const HERO_REELS = [
     poster: "/assets/showreel-5.jpg",
   },
   {
+    title: "Mumbai Vlog 2026 · 38s Edit",
+    src: "/assets/ikio-work-reel-38s.mp4",
+    poster: "/assets/ikio-work-reel-38s.jpg",
+  },
+  {
     title: "Showreel 01 · Jodias Presents",
     src: "/assets/showreel-1.mp4",
     poster: "/assets/showreel-1.jpg",
