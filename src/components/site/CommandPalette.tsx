@@ -14,8 +14,8 @@ interface Props {
 const SECTIONS = [
   { label: "01 / Hero Reels", href: "/#hero" },
   { label: "02 / Origin & Portrait", href: "/#origin" },
-  { label: "03 / Builds Bento Grid", href: "/#work" },
-  { label: "04 / Kaizo Reels & Hardware", href: "/#videos" },
+  { label: "03 / Reels & Films", href: "/#videos" },
+  { label: "04 / Into the Builds", href: "/#work" },
   { label: "05 / Devfolio & 7 Hackathons", href: "/#hackathons" },
   { label: "06 / India × Japan Art Wall", href: "/#art" },
   { label: "07 / Contact Console", href: "/#contact" },

@@ -82,7 +82,7 @@ export function ZentryContact() {
           </div>
 
           {formOpen && (
-            <div className="mt-10 w-full max-w-xl text-left rounded-xl border border-white/15 bg-[#0C0C0F]/95 p-5 sm:p-6">
+            <div className="mt-10 w-full max-w-xl text-left">
               <ContactConsole />
             </div>
           )}

@@ -250,6 +250,22 @@
   border-radius: 0.75rem;
 }
 
+.glass-deep {
+  background: rgba(10, 10, 13, 0.96);
+  border: 1px solid rgba(239, 230, 210, 0.22);
+  border-radius: 0.75rem;
+}
+
+/* Horizontal snap rows (reels, art wall) without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .font-display {
   font-family: "Anton", Impact, sans-serif;
   letter-spacing: 0.015em;

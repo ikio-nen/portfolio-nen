@@ -1,9 +1,10 @@
 import type { BootstrapData } from "@/lib/types";
 import { ZentryHero } from "@/components/zentry/ZentryHero";
 import { ZentryAbout } from "@/components/zentry/ZentryAbout";
-import { ZentryBento } from "@/components/zentry/ZentryBento";
 import { ZentryReels } from "@/components/zentry/ZentryReels";
-import { ZentryStory } from "@/components/zentry/ZentryStory";
+import { ZentryBento } from "@/components/zentry/ZentryBento";
+import { ZentryHackathons } from "@/components/zentry/ZentryHackathons";
+import { ZentryArtWall } from "@/components/zentry/ZentryArtWall";
 import { ZentryContact } from "@/components/zentry/ZentryContact";
 
 export function HomePage({
@@ -18,9 +19,10 @@ export function HomePage({
     <div className="w-full overflow-x-clip">
       <ZentryHero totalViews={totalViews} />
       <ZentryAbout />
-      <ZentryBento projects={data.projects} />
       <ZentryReels kaizo={data.media.kaizo} hardware={data.media.hardware} />
-      <ZentryStory />
+      <ZentryBento projects={data.projects} />
+      <ZentryHackathons />
+      <ZentryArtWall items={data.media.wall} />
       <ZentryContact />
     </div>
   );

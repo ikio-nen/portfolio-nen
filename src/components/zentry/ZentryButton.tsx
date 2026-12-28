@@ -31,7 +31,10 @@ export function ZentryButton({
         <span className="translate-y-0 skew-y-0 transition duration-400 group-hover:translate-y-[-160%] group-hover:skew-y-12">
           {title}
         </span>
-        <span className="absolute translate-y-[164%] skew-y-12 transition duration-400 group-hover:translate-y-0 group-hover:skew-y-0">
+        <span
+          aria-hidden="true"
+          className="absolute translate-y-[164%] skew-y-12 transition duration-400 group-hover:translate-y-0 group-hover:skew-y-0"
+        >
           {title}
         </span>
       </span>

@@ -6,8 +6,8 @@ import { ZentryButton } from "@/components/zentry/ZentryButton";
 
 const NAV_ITEMS = [
   { label: "Origin", href: "/#origin" },
-  { label: "Builds", href: "/#work" },
   { label: "Reels", href: "/#videos" },
+  { label: "Builds", href: "/#work" },
   { label: "Devfolio", href: "/#hackathons" },
   { label: "Art", href: "/#art" },
   { label: "Contact", href: "/#contact" },
@@ -93,7 +93,7 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
                 id="nav-work-btn"
                 title="Builds"
                 href="/#work"
-                className="hidden sm:inline-flex bg-[#F0F2FA] text-[#010101] py-2 px-5 min-h-[38px]"
+                className="hidden sm:inline-flex lg:hidden bg-[#F0F2FA] text-[#010101] py-2 px-5 min-h-[38px]"
               />
             </div>
 
