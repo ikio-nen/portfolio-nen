@@ -12,13 +12,19 @@ export function BentoTilt({ children, className }: BentoTiltProps) {
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!itemRef.current) return;
+    if (
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const { left, top, width, height } = itemRef.current.getBoundingClientRect();
     const relativeX = (event.clientX - left) / width;
     const relativeY = (event.clientY - top) / height;
-    const tiltX = (relativeY - 0.5) * 6;
-    const tiltY = (relativeX - 0.5) * -6;
+    const tiltX = (relativeY - 0.5) * 5;
+    const tiltY = (relativeX - 0.5) * -5;
     setTransformStyle(
-      `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale3d(0.985, 0.985, 0.985)`
+      `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) scale3d(0.99, 0.99, 0.99)`
     );
   };
 
@@ -27,7 +33,10 @@ export function BentoTilt({ children, className }: BentoTiltProps) {
   return (
     <div
       ref={itemRef}
-      className={cn("relative transition-transform duration-200 ease-out", className)}
+      className={cn(
+        "relative transition-transform duration-[220ms] ease-[cubic-bezier(0.25,1,0.5,1)]",
+        className
+      )}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ transform: transformStyle }}
@@ -48,7 +57,7 @@ export function SpotlightGlow({ active, pos }: SpotlightOverlayProps) {
       className="pointer-events-none absolute -inset-px transition-opacity duration-300"
       style={{
         opacity: active ? 1 : 0,
-        background: `radial-gradient(280px circle at ${pos.x}px ${pos.y}px, rgba(87,36,255,0.34), transparent 75%)`,
+        background: `radial-gradient(280px circle at ${pos.x}px ${pos.y}px, rgba(87,36,255,0.28), transparent 75%)`,
       }}
       aria-hidden="true"
     />

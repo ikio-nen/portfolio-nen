@@ -25,49 +25,52 @@ function FeaturedProjectTile({
   };
 
   return (
-    <BentoTilt className={cn("bento-tilt_1 min-h-[380px] bg-surface sm:min-h-[420px]", className)}>
+    <BentoTilt className={cn("bento-tilt_1 flex flex-col bg-surface", className)}>
       <div
-        className="relative flex size-full flex-col justify-between"
+        className="relative flex size-full flex-col"
         onMouseMove={onMove}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
       >
-        {cover && (
-          <img
-            src={cover.src}
-            alt={cover.alt}
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 size-full ${
-              cover.concept ? "object-cover object-center opacity-90" : "object-cover object-top opacity-75"
-            }`}
-          />
-        )}
-
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/25"
-          aria-hidden="true"
-        />
-
-        <SpotlightGlow active={hovering} pos={cursor} />
-
-        <div className="relative z-10 flex items-start justify-between gap-3 p-5">
+        {/* Pure 16:10 media slot — ONLY status badge at top-left, zero text collision */}
+        <Link
+          to={`/projects/${project.slug}`}
+          className="relative block aspect-[16/10] w-full overflow-hidden bg-ink border-b border-white/12"
+        >
+          {cover && (
+            <img
+              src={cover.src}
+              alt={cover.alt}
+              loading="lazy"
+              decoding="async"
+              className={`size-full object-cover ${
+                cover.concept ? "object-center" : "object-top"
+              }`}
+            />
+          )}
           <span
-            className={`${STATUS_PILL} ${
+            className={`${STATUS_PILL} absolute top-3 left-3 ${
               project.isLive ? "bg-lime text-ink" : "bg-crimson text-ink"
             }`}
           >
             {project.isLive ? "Live" : "In Progress"}
           </span>
-          <span className="type-label rounded-full border border-white/20 bg-ink/60 px-3 py-1 text-mist">
-            {project.credit}
-          </span>
-        </div>
+        </Link>
 
-        <div className="relative z-10 space-y-3 p-5 sm:p-6">
-          <div>
-            <h3 className="bento-title text-ice">{project.title}</h3>
-            <p className="mt-2 line-clamp-2 max-w-md text-base leading-relaxed text-mist/85">
+        <SpotlightGlow active={hovering} pos={cursor} />
+
+        {/* Solid bottom metadata bar */}
+        <div className="relative z-10 flex flex-1 flex-col justify-between gap-4 bg-surface p-5">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-zdisplay text-[28px] md:text-[36px] leading-none text-ice">
+                {project.title}
+              </h3>
+              <span className="text-[12px] font-medium text-mist/75">
+                {project.credit}
+              </span>
+            </div>
+            <p className="max-w-[60ch] text-[16px] leading-relaxed text-mist/85">
               {project.summary}
             </p>
           </div>
@@ -75,7 +78,7 @@ function FeaturedProjectTile({
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <Link
               to={`/projects/${project.slug}`}
-              className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-ink/75 px-4 text-ice transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+              className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/25 bg-ink px-4 text-ice transition-colors hover:border-lime hover:bg-lime hover:text-ink"
             >
               Case Study <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -84,7 +87,7 @@ function FeaturedProjectTile({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-lime/45 bg-ink/70 px-4 text-lime transition-colors hover:bg-lime hover:text-ink"
+                className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-lime/45 bg-ink px-4 text-lime transition-colors hover:bg-lime hover:text-ink"
               >
                 Live <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -94,7 +97,7 @@ function FeaturedProjectTile({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-ink/60 px-3.5 text-mist hover:border-white/50"
+                className="type-label inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/20 bg-ink px-3.5 text-mist hover:border-white/50"
               >
                 <Github className="h-3.5 w-3.5" /> Repo
               </a>

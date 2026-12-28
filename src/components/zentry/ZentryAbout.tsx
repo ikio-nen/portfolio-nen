@@ -11,24 +11,28 @@ export function ZentryAbout() {
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: "#clip",
-          start: "center center",
-          end: "+=750 center",
-          scrub: 0.5,
-          pin: true,
-          pinSpacing: true,
-        },
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#clip",
+            start: "center center",
+            end: "+=750 center",
+            scrub: 0.5,
+            pin: true,
+            pinSpacing: true,
+          },
+        });
+
+        tl.to(".mask-clip-path", {
+          width: "100vw",
+          height: "100vh",
+          borderRadius: 0,
+          ease: "power2.inOut",
+        });
       });
 
-      tl.to(".mask-clip-path", {
-        width: "100vw",
-        height: "100vh",
-        borderRadius: 0,
-        ease: "power2.inOut",
-      });
+      return () => mm.revert();
     },
     { scope: sectionRef }
   );
