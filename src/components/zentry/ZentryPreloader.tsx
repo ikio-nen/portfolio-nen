@@ -15,6 +15,7 @@ export function ZentryPreloader({ heroPoster, heroVideo, onDone }: ZentryPreload
   const barRef = useRef<HTMLDivElement>(null);
   const exitedRef = useRef(false);
 
+  const [dismissed, setDismissed] = useState(false);
   const [shouldShow] = useState(() => {
     if (typeof window === "undefined") return false;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -60,6 +61,7 @@ export function ZentryPreloader({ heroPoster, heroVideo, onDone }: ZentryPreload
           const tl = gsap.timeline({
             onComplete: () => {
               document.body.style.overflow = prevOverflow;
+              setDismissed(true);
               onDone();
             },
           });
@@ -154,7 +156,7 @@ export function ZentryPreloader({ heroPoster, heroVideo, onDone }: ZentryPreload
     };
   }, [shouldShow, heroPoster, heroVideo, onDone]);
 
-  if (!shouldShow) return null;
+  if (!shouldShow || dismissed) return null;
 
   return (
     <div
