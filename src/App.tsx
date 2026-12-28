@@ -90,13 +90,13 @@ function Shell() {
   const isHome = location.pathname === "/";
 
   return (
-    <div className={`min-h-screen flex flex-col relative ${isHome ? "bg-[#DFDFF0]" : "bg-[#010101] text-[#F0F2FA]"}`}>
+    <div className={`min-h-screen flex flex-col relative ${isHome ? "bg-paper" : "bg-ink text-ice"}`}>
       <ScrollManager />
       {!isAdmin && <ZentryNavbar onOpenCmd={() => setCmdOpen(true)} />}
 
       <main className={`flex-1 ${!isHome && !isAdmin ? "pt-24" : ""}`}>
         {!loaded && !isAdmin ? (
-          <div className="min-h-screen flex items-center justify-center bg-[#010101] text-[#EDFF66] font-zdisplay text-4xl tracking-wider">
+          <div className="min-h-screen flex items-center justify-center bg-ink text-lime font-zdisplay text-4xl tracking-wider">
             IKIO…
           </div>
         ) : (
@@ -113,7 +113,7 @@ function Shell() {
       </main>
 
       {!isAdmin && (
-        <footer className="w-full bg-[#5724FF] text-[#010101]">
+        <footer className="w-full bg-violet text-paper">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 py-6 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-4 text-[13px] font-medium">
               <span>
@@ -142,7 +142,7 @@ function Shell() {
                 >
                   Email
                 </a>
-                <span className="rounded-full bg-[#010101] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#EDFF66] tabular-nums">
+                <span className="type-label rounded-full bg-ink px-3 py-1 text-lime tabular-nums">
                   ● {totalViews} views
                 </span>
                 <button
@@ -154,7 +154,7 @@ function Shell() {
                 </button>
               </div>
             </div>
-            <p className="text-[12px] text-[#010101]/75 border-t border-[#010101]/15 pt-3">
+            <p className="type-caption text-paper border-t border-paper/25 pt-3">
               Art credits: Seedhe Maut, Nanku and Indian stamp prints.
             </p>
           </div>

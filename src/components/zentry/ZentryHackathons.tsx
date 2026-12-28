@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { AnimatedTitle } from "@/components/zentry/AnimatedTitle";
-import { BentoTilt } from "@/components/zentry/BentoCard";
 
 const STATS = [
   { value: "7", label: "Hackathons" },
@@ -45,17 +44,17 @@ export function ZentryHackathons() {
   return (
     <section
       id="hackathons"
-      className="w-full border-t border-white/10 bg-[#010101] py-20 text-[#F0F2FA] sm:py-28"
+      className="w-full border-t border-white/10 bg-ink py-20 text-ice sm:py-28"
     >
       <div className="container mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="flex flex-col items-center gap-6 text-center">
-          <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#EDFF66]">
+          <p className="type-eyebrow text-lime">
             Devfolio Recapped 2026 · Vanguard (@Ikio)
           </p>
 
           <AnimatedTitle
             lines={["THE CRAFT BEHIND", "7 HACKATHONS"]}
-            className="text-[44px] text-[#F0F2FA] sm:text-[72px] lg:text-[96px]"
+            className="type-h2 text-ice"
           />
 
           <div className="w-full max-w-4xl pt-2">
@@ -75,24 +74,24 @@ export function ZentryHackathons() {
             </div>
           </div>
 
-          <dl className="grid w-full max-w-4xl grid-cols-2 divide-x divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 bg-[#0C0C0F] sm:grid-cols-4 sm:divide-y-0">
+          <dl className="grid w-full max-w-4xl grid-cols-2 divide-x divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 bg-surface sm:grid-cols-4 sm:divide-y-0">
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col-reverse items-center px-3 py-4">
-                <dt className="mt-1.5 font-zsans text-[11px] uppercase tracking-widest text-[#DFDFF2]/75">
+                <dt className="type-label mt-1.5 text-mist/75">
                   {s.label}
                 </dt>
-                <dd className="font-zdisplay text-[26px] leading-none text-[#EDFF66] sm:text-[32px]">
+                <dd className="font-zdisplay text-[28px] leading-none text-lime sm:text-[32px]">
                   {s.value}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <p className="max-w-xl font-zsans text-[13px] text-[#DFDFF2]/60">
+          <p className="measure text-base text-mist/70">
             HackNex Season 2 (26 Sep 2026) · 1 project logged (
             <Link
               to="/projects/solhustle"
-              className="text-[#EDFF66] underline underline-offset-2 hover:text-[#F0F2FA]"
+              className="text-lime underline underline-offset-2 hover:text-ice"
             >
               Solhustle
             </Link>{" "}

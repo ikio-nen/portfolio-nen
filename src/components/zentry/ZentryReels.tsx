@@ -22,12 +22,12 @@ function ReelCard({
 }) {
   return (
     <BentoTilt
-      className={`bento-tilt_1 flex shrink-0 snap-start flex-col bg-[#0C0C0F] ${
+      className={`bento-tilt_1 flex shrink-0 snap-start flex-col bg-surface ${
         ratio === "9:16" ? "w-[220px] sm:w-[248px]" : "w-[290px] sm:w-[380px] lg:w-[440px]"
       }`}
     >
       <div
-        className={`relative w-full overflow-hidden bg-black ${
+        className={`relative w-full overflow-hidden bg-ink ${
           ratio === "9:16" ? "aspect-[9/16]" : "aspect-video"
         }`}
       >
@@ -45,7 +45,7 @@ function ReelCard({
             className="size-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/35 transition-colors group-hover:bg-black/15">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EDFF66] text-[#010101] transition-transform group-hover:scale-110">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-lime text-ink transition-transform group-hover:scale-110">
               <Play className="ml-0.5 h-5 w-5" fill="currentColor" />
             </span>
           </span>
@@ -54,17 +54,17 @@ function ReelCard({
 
       <div className="flex items-start justify-between gap-3 p-4">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 min-h-[42px] font-zsans text-[15px] font-semibold leading-snug text-[#F0F2FA]">
+          <h3 className="line-clamp-2 min-h-[44px] text-base font-semibold leading-snug text-ice">
             {item.title}
           </h3>
-          <p className="mt-1 font-zsans text-[12px] uppercase tracking-widest text-[#EDFF66]">
+          <p className="type-label mt-1 text-lime">
             {item.section === "hardware" ? "Hardware" : "Kaizo"} · {ratio}
           </p>
         </div>
         <button
           type="button"
           onClick={() => onOpen(item)}
-          className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 text-[#DFDFF2] hover:border-[#EDFF66] hover:text-[#EDFF66]"
+          className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 text-mist hover:border-lime hover:text-lime"
           aria-label={`Open ${item.title} in the video lightbox`}
         >
           <Maximize2 className="h-3.5 w-3.5" />
@@ -128,15 +128,15 @@ export function ZentryReels({
   return (
     <section
       id="videos"
-      className="w-full border-t border-white/10 bg-[#010101] py-20 text-[#F0F2FA] sm:py-28"
+      className="w-full border-t border-white/10 bg-ink py-20 text-ice sm:py-28"
     >
       <div className="container mx-auto max-w-[1320px] space-y-10 px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#EDFF66]">
+            <p className="type-eyebrow text-lime">
               Kaizo Studio &amp; Hardware Lab · 動画
             </p>
-            <h2 className="mt-2 font-zdisplay text-[48px] text-[#F0F2FA] sm:text-[72px]">
+            <h2 className="type-h2 mt-2 text-ice">
               REELS &amp; FILMS
             </h2>
           </div>
@@ -144,7 +144,7 @@ export function ZentryReels({
             href="https://github.com/ikio-nen/kaizo"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-[11px] font-semibold uppercase tracking-widest text-[#DFDFF2] hover:border-[#EDFF66] hover:text-[#EDFF66]"
+            className="type-label inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-mist hover:border-lime hover:text-lime"
           >
             github.com/ikio-nen/kaizo
           </a>
@@ -154,7 +154,7 @@ export function ZentryReels({
           <div
             role="tablist"
             aria-label="Reel format"
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0C0C0F] p-1"
+            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-surface p-1"
             onKeyDown={onTabKeyDown}
           >
             {tabs.map((t) => {
@@ -173,14 +173,14 @@ export function ZentryReels({
                   aria-controls="reel-panel"
                   tabIndex={selected ? 0 : -1}
                   onClick={() => selectTab(t.id)}
-                  className={`min-h-[44px] cursor-pointer rounded-full px-5 font-zsans text-[12px] font-semibold uppercase tracking-widest transition-colors ${
+                  className={`type-label min-h-[44px] cursor-pointer rounded-full px-5 transition-colors ${
                     selected
-                      ? "bg-[#EDFF66] text-[#010101]"
-                      : "text-[#DFDFF2] hover:text-[#EDFF66]"
+                      ? "bg-lime text-ink"
+                      : "text-mist hover:text-lime"
                   }`}
                 >
                   {t.id}
-                  <span className={selected ? "ml-1 text-[#010101]/70" : "ml-1 text-[#DFDFF2]/60"}>
+                  <span className={selected ? "ml-1 text-ink/70" : "ml-1 text-mist/60"}>
                     {t.items.length}
                   </span>
                 </button>
@@ -193,7 +193,7 @@ export function ZentryReels({
               type="button"
               onClick={() => scrollRow(-1)}
               aria-label="Scroll reels left"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-white hover:border-[#EDFF66]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-ink/70 text-ice hover:border-lime"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -201,7 +201,7 @@ export function ZentryReels({
               type="button"
               onClick={() => scrollRow(1)}
               aria-label="Scroll reels right"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-white hover:border-[#EDFF66]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-ink/70 text-ice hover:border-lime"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

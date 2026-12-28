@@ -255,7 +255,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
 
   if (auth.checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-mono text-xs text-[#A3A098]">
+      <div className="min-h-screen flex items-center justify-center font-mono text-xs text-mist/60">
         Checking CMS session...
       </div>
     );
@@ -266,16 +266,16 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="w-full max-w-md glass-deep p-7 space-y-5">
           <div className="space-y-1">
-            <span className="font-mono-label text-[10px] text-[#C41E3A]">IKIO // D1 CMS</span>
-            <h1 className="font-display text-4xl text-[#F5F5F0]">Admin Sign In</h1>
-            <p className="text-xs text-[#A3A098]">
-              Enter your Worker <code className="text-[#D4AF37]">ADMIN_TOKEN</code> secret. Issues a
+            <span className="font-mono-label text-[10px] text-crimson">IKIO // D1 CMS</span>
+            <h1 className="font-display text-4xl text-paper">Admin Sign In</h1>
+            <p className="type-body text-mist/65">
+              Enter your Worker <code className="text-lime">ADMIN_TOKEN</code> secret. Issues a
               24h HttpOnly session cookie.
             </p>
           </div>
 
           {!auth.configured && (
-            <div className="border border-[#C41E3A] bg-[#C41E3A]/15 p-3 font-mono text-[11px] text-[#F26378]">
+            <div className="border border-crimson bg-crimson/15 p-3 type-caption text-crimson">
               CMS sign-in is not configured yet. The site owner must set the{" "}
               <code>ADMIN_TOKEN</code> secret and redeploy. (Local dev: add it to <code>.dev.vars</code>.)
             </div>
@@ -290,12 +290,12 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
               autoFocus
               required
             />
-            {loginErr && <p className="font-mono text-[11px] text-[#F26378]">{loginErr}</p>}
+            {loginErr && <p className="font-mono text-[11px] text-crimson">{loginErr}</p>}
             <div className="flex items-center justify-between gap-3">
-              <Button type="submit" variant="gold">
+              <Button type="submit" variant="lime">
                 Sign in →
               </Button>
-              <Link to="/" className="font-mono text-[10.5px] text-[#A3A098] hover:text-[#F5F5F0]">
+              <Link to="/" className="font-mono text-[10.5px] text-mist/60 hover:text-paper">
                 ← Back to site
               </Link>
             </div>
@@ -314,15 +314,15 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
   ];
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[240px_1fr] bg-black/75 backdrop-blur-md">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[240px_1fr] bg-ink">
       {/* Sidebar */}
-      <aside className="border-b lg:border-b-0 lg:border-r border-white/15 bg-[#050507] p-4 flex flex-col justify-between gap-6">
+      <aside className="border-b lg:border-b-0 lg:border-r border-white/15 bg-ink p-4 flex flex-col justify-between gap-6">
         <div className="space-y-6">
           <div>
-            <div className="font-display text-3xl text-[#F5F5F0] leading-none">
-              IKIO <span className="text-[#D4AF37]">CMS</span>
+            <div className="font-display text-3xl text-paper leading-none">
+              IKIO <span className="text-lime">CMS</span>
             </div>
-            <div className="font-mono-label text-[9px] text-[#A3A098] mt-1">D1 · NO R2</div>
+            <div className="font-mono-label text-[9px] text-mist/60 mt-1">D1 · NO R2</div>
           </div>
 
           <nav className="space-y-1">
@@ -335,15 +335,15 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                   className={cn(
                     "w-full flex items-center justify-between px-3 py-2.5 text-left font-mono text-[11px] border-l-2 transition-colors cursor-pointer",
                     tab === item.id
-                      ? "border-l-[#D4AF37] bg-[#D4AF37]/10 text-[#F5F5F0]"
-                      : "border-l-transparent text-[#A3A098] hover:text-[#F5F5F0] hover:bg-white/5"
+                      ? "border-l-lime bg-lime/10 text-paper"
+                      : "border-l-transparent text-mist/60 hover:text-paper hover:bg-white/5"
                   )}
                 >
                   <span className="flex items-center gap-2.5">
                     <Icon className="w-3.5 h-3.5" /> {item.label}
                   </span>
                   {item.count !== undefined && (
-                    <span className="text-[10px] text-[#D4AF37]">{item.count}</span>
+                    <span className="text-[10px] text-lime">{item.count}</span>
                   )}
                 </button>
               );
@@ -354,13 +354,13 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
         <div className="space-y-2 border-t border-white/15 pt-4">
           <Link
             to="/"
-            className="flex items-center gap-2 px-3 py-2 font-mono text-[10.5px] text-[#A3A098] hover:text-[#F5F5F0]"
+            className="flex items-center gap-2 px-3 py-2 font-mono text-[10.5px] text-mist/60 hover:text-paper"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> View live site
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 font-mono text-[10.5px] text-[#F26378] hover:bg-[#C41E3A]/15 cursor-pointer"
+            className="w-full flex items-center gap-2 px-3 py-2 font-mono text-[10.5px] text-crimson hover:bg-crimson/15 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Sign out
           </button>
@@ -370,24 +370,24 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
       {/* Main Content */}
       <main className="p-5 md:p-8 space-y-6 overflow-x-auto">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-          <div className="font-mono-label text-[11px] text-[#A3A098]">
-            CMS / <span className="text-[#D4AF37]">{tab}</span>
+          <div className="font-mono-label text-[11px] text-mist/60">
+            CMS / <span className="text-lime">{tab}</span>
           </div>
           {toast && (
-            <div className="border border-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 font-mono text-[11px] text-[#D4AF37]">
+            <div className="border border-lime bg-lime/15 px-3 py-1 font-mono text-[11px] text-lime">
               {toast}
             </div>
           )}
         </div>
 
         {/* No-R2 honest notice */}
-        <div className="border border-[#D4AF37]/40 bg-[#D4AF37]/5 px-4 py-3 flex items-start gap-3 text-xs text-[#CFCBC2]">
-          <AlertTriangle className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+        <div className="border border-lime/40 bg-lime/5 px-4 py-3 flex items-start gap-3 text-xs text-mist/80">
+          <AlertTriangle className="w-4 h-4 text-lime shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#D4AF37]">No R2 bucket configured:</strong> This CMS stores text,
+            <strong className="text-lime">No R2 bucket configured:</strong> This CMS stores text,
             links, and repo asset paths in Cloudflare D1 only. Add new images/videos under{" "}
-            <code className="text-[#F5F5F0]">public/assets/</code> and paste their{" "}
-            <code className="text-[#F5F5F0]">/assets/...</code> path below.
+            <code className="text-paper">public/assets/</code> and paste their{" "}
+            <code className="text-paper">/assets/...</code> path below.
           </div>
         </div>
 
@@ -401,30 +401,30 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                 { label: "Total views", val: overview.counts.views },
               ].map((c) => (
                 <div key={c.label} className="glass-panel p-5">
-                  <div className="font-display text-4xl text-[#D4AF37]">{c.val}</div>
-                  <div className="font-mono-label text-[9.5px] text-[#A3A098] mt-1">{c.label}</div>
+                  <div className="font-display text-4xl text-lime">{c.val}</div>
+                  <div className="font-mono-label text-[9.5px] text-mist/60 mt-1">{c.label}</div>
                 </div>
               ))}
             </div>
 
-            <div className="glass-panel p-5 space-y-2 text-xs text-[#CFCBC2] font-mono">
-              <div className="text-[#D4AF37]">STORAGE LIMITS &amp; BACKUP</div>
+            <div className="glass-panel p-5 space-y-2 text-base text-mist/80 font-mono">
+              <div className="text-lime">STORAGE LIMITS &amp; BACKUP</div>
               <div>D1 Free: {overview.limits.d1Free}</div>
               <div>Static Assets Free: {overview.limits.assetsFree}</div>
-              <div className="pt-2 text-[#A3A098]">
-                Backup: <code className="text-[#F5F5F0]">npm run db:export</code>
+              <div className="pt-2 text-mist/60">
+                Backup: <code className="text-paper">npm run db:export</code>
               </div>
             </div>
 
             <div className="glass-panel divide-y divide-white/10">
-              <div className="px-4 py-2.5 font-mono-label text-[10px] text-[#D4AF37]">Recent Audit Log</div>
+              <div className="px-4 py-2.5 font-mono-label text-[10px] text-lime">Recent Audit Log</div>
               {overview.audit.map((a) => (
                 <div key={a.id} className="px-4 py-2.5 flex flex-wrap justify-between gap-2 text-xs">
-                  <span className="text-[#F5F5F0]">
-                    <span className="text-[#C41E3A] font-mono mr-2">[{a.action}]</span>
+                  <span className="text-paper">
+                    <span className="text-crimson font-mono mr-2">[{a.action}]</span>
                     {a.summary}
                   </span>
-                  <span className="font-mono text-[10px] text-[#A3A098]">{a.created_at}</span>
+                  <span className="font-mono text-[10px] text-mist/60">{a.created_at}</span>
                 </div>
               ))}
             </div>
@@ -435,9 +435,9 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
           <div className="grid grid-cols-1 xl:grid-cols-[1fr_420px] gap-6 items-start">
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <h2 className="font-display text-3xl text-[#F5F5F0]">Projects</h2>
+                <h2 className="font-display text-3xl text-paper">Projects</h2>
                 <Button
-                  variant="gold"
+                  variant="lime"
                   size="sm"
                   onClick={() => {
                     setEditingSlug("__new__");
@@ -455,14 +455,14 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-[10px] text-[#A3A098]">{p.number}</span>
-                        <span className="font-display text-2xl text-[#F5F5F0] leading-none">{p.title}</span>
+                        <span className="font-mono text-[10px] text-mist/60">{p.number}</span>
+                        <span className="font-display text-2xl text-paper leading-none">{p.title}</span>
                         <Badge tone={p.isLive ? "live" : p.status === "In Progress" ? "wip" : "neutral"}>
                           {p.status}
                         </Badge>
                         {!p.isPublished && <Badge tone="muted">Hidden</Badge>}
                       </div>
-                      <div className="font-mono text-[10px] text-[#A3A098] mt-1 truncate">
+                      <div className="font-mono text-[10px] text-mist/60 mt-1 truncate">
                         {p.credit} · {p.liveUrl ?? "no live URL"}
                       </div>
                     </div>
@@ -477,7 +477,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
             {editingSlug && (
               <form onSubmit={saveProject} className="glass-deep p-5 space-y-3">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                  <h3 className="font-display text-2xl text-[#D4AF37]">
+                  <h3 className="font-display text-2xl text-lime">
                     {editingSlug === "__new__" ? "New Project" : `Edit: ${pForm.title}`}
                   </h3>
                   <Button type="button" variant="ghost" size="sm" onClick={() => setEditingSlug(null)}>
@@ -595,7 +595,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                   ) : (
                     <span />
                   )}
-                  <Button type="submit" variant="gold" size="sm">
+                  <Button type="submit" variant="lime" size="sm">
                     <Save className="w-3.5 h-3.5" /> Save
                   </Button>
                 </div>
@@ -616,8 +616,8 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                       className="w-14 h-14 object-contain bg-black border border-white/15 shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="font-display text-xl text-[#F5F5F0] leading-none">{m.title}</div>
-                      <div className="font-mono text-[9.5px] text-[#A3A098] truncate">
+                      <div className="font-display text-xl text-paper leading-none">{m.title}</div>
+                      <div className="font-mono text-[9.5px] text-mist/60 truncate">
                         [{m.section}] {m.imagePath}
                       </div>
                     </div>
@@ -630,7 +630,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
             </div>
 
             <form onSubmit={addMedia} className="glass-deep p-5 space-y-3">
-              <h3 className="font-display text-2xl text-[#D4AF37]">Add Repo Media Item</h3>
+              <h3 className="font-display text-2xl text-lime">Add Repo Media Item</h3>
               <Select value={mForm.section} onChange={(e) => setMForm({ ...mForm, section: e.target.value })}>
                 <option value="wall">wall (Wall of Art)</option>
                 <option value="sound">sound (Sound &amp; Hobbies)</option>
@@ -664,7 +664,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                 onChange={(e) => setMForm({ ...mForm, credit: e.target.value })}
                 placeholder="Credit"
               />
-              <Button type="submit" variant="gold" size="sm" className="w-full">
+              <Button type="submit" variant="lime" size="sm" className="w-full">
                 <Plus className="w-3.5 h-3.5" /> Add item
               </Button>
             </form>
@@ -673,10 +673,10 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
 
         {tab === "copy" && (
           <form onSubmit={saveCopy} className="glass-deep p-6 space-y-4 max-w-3xl">
-            <h2 className="font-display text-3xl text-[#F5F5F0]">Editable Site Copy</h2>
+            <h2 className="font-display text-3xl text-paper">Editable Site Copy</h2>
             {copyRows.map((row, idx) => (
               <label key={row.key} className="block space-y-1">
-                <span className="font-mono-label text-[9.5px] text-[#D4AF37]">{row.key}</span>
+                <span className="font-mono-label text-[9.5px] text-lime">{row.key}</span>
                 <Textarea
                   rows={row.value.length > 90 ? 3 : 1}
                   value={row.value}
@@ -688,7 +688,7 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
                 />
               </label>
             ))}
-            <Button type="submit" variant="gold">
+            <Button type="submit" variant="lime">
               <Save className="w-3.5 h-3.5" /> Save site copy
             </Button>
           </form>
@@ -697,20 +697,20 @@ export function AdminPage({ onDataChanged }: { onDataChanged: () => void }) {
         {tab === "messages" && (
           <div className="glass-panel divide-y divide-white/10">
             {messages.length === 0 ? (
-              <div className="p-8 text-center font-mono text-xs text-[#A3A098]">No messages yet.</div>
+              <div className="p-8 text-center font-mono text-xs text-mist/60">No messages yet.</div>
             ) : (
               messages.map((m) => (
                 <div key={m.id} className="p-5 flex flex-col sm:flex-row justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-[#F5F5F0]">{m.name}</span>
-                      <a href={`mailto:${m.email}`} className="font-mono text-xs text-[#D4AF37]">
+                      <span className="font-semibold text-paper">{m.name}</span>
+                      <a href={`mailto:${m.email}`} className="font-mono text-xs text-lime">
                         {m.email}
                       </a>
                       <Badge tone="neutral">{m.topic}</Badge>
                     </div>
-                    <p className="text-sm text-[#CFCBC2] whitespace-pre-wrap">{m.message}</p>
-                    <div className="font-mono text-[10px] text-[#A3A098]">{m.created_at}</div>
+                    <p className="type-body text-mist/85 whitespace-pre-wrap">{m.message}</p>
+                    <div className="font-mono text-[10px] text-mist/60">{m.created_at}</div>
                   </div>
                   <Button
                     variant="crimson"

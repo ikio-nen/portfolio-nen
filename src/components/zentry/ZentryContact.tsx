@@ -8,8 +8,8 @@ export function ZentryContact() {
   const [formOpen, setFormOpen] = useState(false);
 
   return (
-    <section id="contact" className="w-full bg-[#DFDFF0] px-4 sm:px-8 py-20 sm:py-28">
-      <div className="relative mx-auto max-w-[1320px] rounded-2xl bg-[#010101] py-20 sm:py-28 px-6 sm:px-10 text-[#F0F2FA] overflow-hidden">
+    <section id="contact" className="w-full bg-paper px-4 sm:px-8 py-20 sm:py-28">
+      <div className="relative mx-auto max-w-[1320px] rounded-2xl bg-ink py-20 sm:py-28 px-6 sm:px-10 text-ice overflow-hidden">
         {/* Left Angled Art Cutouts (desktop) */}
         <div className="hidden lg:block absolute -left-16 top-0 h-full w-64 overflow-hidden pointer-events-none">
           <div className="contact-clip-1 absolute top-6 left-4 w-56 h-56 overflow-hidden">
@@ -47,13 +47,13 @@ export function ZentryContact() {
 
         {/* Center Headline & Actions */}
         <div className="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
-          <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#EDFF66] mb-5">
+          <p className="type-eyebrow text-lime mb-5">
             Open to Hackathons · Collabs · Kaizo Edits
           </p>
 
           <AnimatedTitle
             lines={["LET'S BUILD", "SOMETHING", "UNFORGETTABLE"]}
-            className="text-[48px] sm:text-[72px] lg:text-[90px] text-[#F0F2FA]"
+            className="type-h2 text-ice"
           />
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -66,7 +66,7 @@ export function ZentryContact() {
             <button
               type="button"
               onClick={() => setFormOpen((v) => !v)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F0F2FA] hover:border-[#EDFF66] hover:text-[#EDFF66] cursor-pointer"
+              className="type-label inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-ice hover:border-lime hover:text-lime cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
               {formOpen ? "Hide message form" : "Send a message"}
@@ -75,7 +75,7 @@ export function ZentryContact() {
               href="https://github.com/ikio-nen"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/50 px-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#DFDFF2] hover:border-[#5724FF] hover:text-[#EDFF66]"
+              className="type-label inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-ink/50 px-5 text-mist hover:border-lime hover:text-lime"
             >
               <Github className="w-4 h-4" /> GitHub
             </a>

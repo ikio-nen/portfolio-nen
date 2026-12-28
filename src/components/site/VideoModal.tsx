@@ -38,7 +38,7 @@ export function VideoModal({ item, onClose }: VideoModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-[#0E0C0B]/92 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[120] bg-ink/95 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={item.title}
@@ -46,29 +46,29 @@ export function VideoModal({ item, onClose }: VideoModalProps) {
     >
       <div
         ref={panelRef}
-        className="w-full max-w-4xl bg-[#0E0C0B] border-2 border-[#EFE6D2] p-4 sm:p-6 space-y-4"
+        className="w-full max-w-4xl bg-surface-deep border border-white/20 rounded-xl p-4 sm:p-6 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#EFE6D2]/20 pb-3">
+        <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-3">
           <div>
-            <p className="font-body text-[14px] uppercase tracking-[0.08em] text-[#E8AD2F]">
+            <p className="type-label text-lime">
               {item.subtitle || item.section}
             </p>
-            <h3 className="font-display text-3xl sm:text-4xl text-[#EFE6D2] leading-none mt-1">
+            <h3 className="type-h3 text-paper mt-1">
               {item.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] bg-[#8E121D] text-[#EFE6D2] flex items-center justify-center hover:bg-[#E8AD2F] hover:text-[#0E0C0B] cursor-pointer"
+            className="min-w-[44px] min-h-[44px] bg-crimson text-paper rounded-full flex items-center justify-center hover:bg-lime hover:text-ink cursor-pointer"
             aria-label="Close video dialog"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="relative bg-black border border-[#EFE6D2]/25 overflow-hidden aspect-video">
+        <div className="relative bg-ink border border-white/15 overflow-hidden aspect-video">
           {item.videoPath ? (
             <video
               src={item.videoPath}
@@ -76,20 +76,20 @@ export function VideoModal({ item, onClose }: VideoModalProps) {
               controls
               playsInline
               preload="none"
-              className="w-full h-full object-contain bg-black"
+              className="w-full h-full object-contain bg-ink"
               aria-label={`${item.title} video`}
             />
           ) : (
             <img
               src={item.imagePath}
               alt={item.title}
-              className="w-full h-full object-contain bg-black"
+              className="w-full h-full object-contain bg-ink"
             />
           )}
         </div>
 
         {item.description && (
-          <p className="font-body text-[16px] text-[#EFE6D2]/85 leading-relaxed">
+          <p className="type-body measure text-mist/85">
             {item.description}
           </p>
         )}

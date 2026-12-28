@@ -1,5 +1,5 @@
 -- Clean developer-facing copy stored in D1 (public project copy and pipeline meta).
--- Not applied yet. Review first.
+-- Applied to local and remote D1 on 2026-12-28.
 -- Safe to re-run: each statement only changes the exact old phrasing and leaves
 -- copy that was edited in /admin alone.
 
@@ -23,7 +23,9 @@ WHERE overview LIKE '%Verified live HTTP 200 on 2026-12-27.%';
 
 UPDATE projects
 SET overview = REPLACE(overview, ', verified live HTTP 200 at arambh-health-application.vercel.app on 2026-12-27.', '.')
-WHERE slug = 'arambh-health' AND overview LIKE '%verified live HTTP 200 at arambh-health-application.vercel.app on 2026-12-27.%';
+-- instr() instead of LIKE: SQLite rejects this long LIKE pattern as too complex.
+WHERE slug = 'arambh-health'
+  AND instr(overview, 'verified live HTTP 200 at arambh-health-application.vercel.app on 2026-12-27.') > 0;
 
 UPDATE projects
 SET overview = REPLACE(overview, ' Note: solhustle.xyz returned 404 and the Vercel preview is auth-gated on 2026-12-27, so it is honestly labelled In Progress.', ' Still in progress — no public demo yet.')

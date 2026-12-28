@@ -107,12 +107,12 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
     <section
       id="hero"
       ref={wrapperRef}
-      className="relative h-[100dvh] w-full overflow-x-hidden bg-[#DFDFF0]"
+      className="relative h-[100dvh] w-full overflow-x-hidden bg-paper"
     >
       {/* Clipped Hero Video Frame */}
       <div
         id="video-frame"
-        className="relative z-10 h-[100dvh] w-full overflow-hidden bg-[#010101]"
+        className="relative z-10 h-[100dvh] w-full overflow-hidden bg-ink"
       >
         {/* Active Background Video */}
         <video
@@ -130,7 +130,7 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
 
         {/* Crisp cinematic scrim for text contrast */}
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#010101]/70 via-[#010101]/35 to-[#010101]/80"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/35 to-ink/80"
           aria-hidden="true"
         />
 
@@ -139,7 +139,7 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
           <button
             type="button"
             onClick={handleMiniClick}
-            className="group relative size-56 lg:size-64 cursor-pointer overflow-hidden rounded-2xl border border-white/25 bg-black/50 opacity-75 transition-all duration-500 hover:scale-105 hover:opacity-100 hover:border-[#EDFF66]"
+            className="group relative size-56 lg:size-64 cursor-pointer overflow-hidden rounded-2xl border border-white/25 bg-ink/50 opacity-75 transition-all duration-500 hover:scale-105 hover:opacity-100 hover:border-lime"
             aria-label={`Switch hero reel to ${nextReel.title}`}
           >
             <img
@@ -148,14 +148,12 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
               alt={nextReel.title}
               className="size-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
             />
-            <span className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 text-center p-3 transition-colors group-hover:bg-black/25">
-              <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#EDFF66] text-[#010101]">
+            <span className="absolute inset-0 flex flex-col items-center justify-center bg-ink/40 text-center p-3 transition-colors group-hover:bg-ink/25">
+              <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-lime text-ink">
                 <Play className="w-4 h-4 ml-0.5" fill="currentColor" />
               </span>
-              <span className="font-zsans text-[10px] font-semibold uppercase tracking-widest text-[#F0F2FA]">
-                Next Reel
-              </span>
-              <span className="font-zsans text-[11px] text-[#EDFF66] mt-0.5 line-clamp-1">
+              <span className="type-label text-ice">Next Reel</span>
+              <span className="type-caption text-lime mt-0.5 line-clamp-1">
                 {nextReel.title}
               </span>
             </span>
@@ -165,21 +163,21 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
         {/* Hero Typography — Top-left */}
         <div className="pointer-events-none relative z-40 size-full flex flex-col justify-between pt-24 pb-10 sm:pt-28 px-5 sm:px-10">
           <div className="max-w-2xl">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EDFF66]">
+            <p className="type-eyebrow mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-ink/45 px-3.5 py-1 text-lime">
               <span>Bandel · HETC CSE</span>
-              <span className="font-jp normal-case text-[#F0F2FA]" aria-hidden="true">
+              <span className="font-jp normal-case tracking-normal text-ice" aria-hidden="true">
                 龍と印
               </span>
             </p>
 
-            <h1 className="hero-heading text-[54px] sm:text-[84px] lg:text-[118px] text-[#F0F2FA]">
+            <h1 className="type-hero text-ice">
               SASWATA
               <br />
               HOWLADAR
             </h1>
 
-            <p className="mt-4 max-w-md font-zsans text-[15px] sm:text-[17px] leading-relaxed text-[#DFDFF2]/90">
-              aka <strong className="text-[#EDFF66]">Ikio</strong> — building full-stack systems
+            <p className="type-lead mt-4 max-w-[44ch] text-mist/90">
+              aka <strong className="text-lime">Ikio</strong> — building full-stack systems
               with Falacy Labs, Team Nivox &amp; Team Mentalist, plus Kaizo video edits.
             </p>
 
@@ -193,7 +191,7 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
               <button
                 type="button"
                 onClick={handleMiniClick}
-                className="min-h-[44px] rounded-full border border-white/30 bg-black/50 px-5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F0F2FA] hover:border-[#EDFF66] hover:text-[#EDFF66] cursor-pointer md:hidden"
+                className="type-label min-h-[44px] rounded-full border border-white/30 bg-ink/50 px-5 text-ice hover:border-lime hover:text-lime cursor-pointer md:hidden"
               >
                 Next Reel ({currentIndex + 1}/{HERO_REELS.length})
               </button>
@@ -201,16 +199,13 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
           </div>
 
           <div className="flex items-end justify-between gap-4">
-            <p className="font-zsans text-[12px] uppercase tracking-[0.12em] text-[#DFDFF2]/75">
-              Playing: <span className="text-[#EDFF66]">{activeReel.title}</span> · ● {totalViews}{" "}
+            <p className="type-label text-mist/75">
+              Playing: <span className="text-lime">{activeReel.title}</span> · ● {totalViews}{" "}
               views
             </p>
 
             {/* Monumental wordmark inside clipped video frame */}
-            <p
-              className="hero-heading text-[56px] sm:text-[104px] lg:text-[156px] text-[#DFDFF2] leading-[0.82] select-none"
-              aria-hidden="true"
-            >
+            <p className="type-wordmark text-mist select-none" aria-hidden="true">
               IKIO
             </p>
           </div>
@@ -219,7 +214,7 @@ export function ZentryHero({ totalViews }: { totalViews: number }) {
 
       {/* Twin wordmark sitting BEHIND the clipped video frame (revealed as frame morphs on scroll!) */}
       <p
-        className="hero-heading pointer-events-none absolute bottom-10 right-5 sm:right-10 text-[56px] sm:text-[104px] lg:text-[156px] text-[#010101] leading-[0.82] select-none"
+        className="type-wordmark pointer-events-none absolute bottom-10 right-5 sm:right-10 text-ink select-none"
         aria-hidden="true"
       >
         IKIO

@@ -17,18 +17,18 @@ export function ZentryArtWall({ items }: { items: MediaItem[] }) {
   return (
     <section
       id="art"
-      className="w-full border-t border-white/10 bg-[#010101] py-20 text-[#F0F2FA] sm:py-28"
+      className="w-full border-t border-white/10 bg-ink py-20 text-ice sm:py-28"
     >
       <div className="container mx-auto max-w-[1320px] space-y-8 px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#EDFF66]">
+            <p className="type-eyebrow text-lime">
               Reference Prints · 印と音
             </p>
-            <h2 className="mt-2 font-zdisplay text-[44px] text-[#F0F2FA] sm:text-[64px]">
+            <h2 className="type-h2 mt-2 text-ice">
               INDIA × JAPAN ART WALL
             </h2>
-            <p className="mt-3 max-w-md font-zsans text-[14px] leading-relaxed text-[#DFDFF2]/70">
+            <p className="measure mt-3 text-base leading-relaxed text-mist/70">
               A wall of stamp prints and poster art in ink, paper and gold.
             </p>
           </div>
@@ -38,7 +38,7 @@ export function ZentryArtWall({ items }: { items: MediaItem[] }) {
               type="button"
               onClick={() => scrollRow(-1)}
               aria-label="Scroll art wall left"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-white hover:border-[#EDFF66]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-ink/70 text-ice hover:border-lime"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -46,7 +46,7 @@ export function ZentryArtWall({ items }: { items: MediaItem[] }) {
               type="button"
               onClick={() => scrollRow(1)}
               aria-label="Scroll art wall right"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-white hover:border-[#EDFF66]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-ink/70 text-ice hover:border-lime"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -63,9 +63,9 @@ export function ZentryArtWall({ items }: { items: MediaItem[] }) {
           {items.map((art) => (
             <BentoTilt
               key={art.id}
-              className="bento-tilt_1 w-[220px] shrink-0 snap-start bg-[#0C0C0F] sm:w-[260px]"
+              className="bento-tilt_1 w-[220px] shrink-0 snap-start bg-surface sm:w-[260px]"
             >
-              <div className="aspect-[3/4] overflow-hidden bg-black">
+              <div className="aspect-[3/4] overflow-hidden bg-ink">
                 <img
                   src={art.imagePath}
                   alt={art.title}
@@ -75,8 +75,8 @@ export function ZentryArtWall({ items }: { items: MediaItem[] }) {
                 />
               </div>
               <div className="p-4">
-                <p className="font-zsans text-[14px] font-semibold text-[#F0F2FA]">{art.title}</p>
-                <p className="mt-0.5 font-zsans text-[12px] text-[#EDFF66]">
+                <p className="text-base font-semibold text-ice">{art.title}</p>
+                <p className="type-caption mt-0.5 text-lime">
                   {art.subtitle || art.credit}
                 </p>
               </div>

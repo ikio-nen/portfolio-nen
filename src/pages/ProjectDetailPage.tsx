@@ -14,9 +14,12 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
   if (!project) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-5">
-        <span className="font-mono-label text-[11px] text-[#C41E3A]">404 / Project not found</span>
-        <h1 className="font-display text-6xl text-[#F5F5F0]">Missing project.</h1>
-        <Link to="/" className="inline-block border border-[#D4AF37] text-[#D4AF37] px-5 py-2.5 font-mono-label text-[11px]">
+        <span className="type-label text-crimson">404 / Project not found</span>
+        <h1 className="type-h1 text-ice">Missing project.</h1>
+        <Link
+          to="/"
+          className="type-label inline-flex min-h-[44px] items-center border border-lime text-lime px-5 hover:bg-lime hover:text-ink transition-colors"
+        >
           ← Back to portfolio
         </Link>
       </div>
@@ -30,8 +33,8 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
 
   return (
     <article className="max-w-5xl mx-auto px-4 lg:px-7 py-10 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 font-mono-label text-[10px] text-[#A3A098]">
-        <Link to="/#work" className="inline-flex items-center gap-1.5 hover:text-[#D4AF37]">
+      <div className="type-label flex flex-wrap items-center justify-between gap-3 text-mist/60">
+        <Link to="/#work" className="inline-flex min-h-[44px] items-center gap-1.5 hover:text-lime">
           <ArrowLeft className="w-3.5 h-3.5" /> Back to work index
         </Link>
         <span>
@@ -44,14 +47,14 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
           <Badge tone={project.isLive ? "live" : project.status === "In Progress" ? "wip" : "neutral"}>
             {project.status}
           </Badge>
-          <span className="font-mono-label text-[10px] text-[#D4AF37]">{project.credit}</span>
+          <span className="type-label text-lime">{project.credit}</span>
         </div>
-        <h1 className="font-display text-5xl md:text-7xl leading-[0.88] text-[#F5F5F0]">
+        <h1 className="type-h1 text-ice">
           {project.title}
         </h1>
-        <p className="text-base text-[#CFCBC2] max-w-2xl">{project.summary}</p>
+        <p className="type-lead measure text-mist/85">{project.summary}</p>
         {project.slug === "hunchfall" && (
-          <div className="inline-block border border-[#C41E3A] bg-[#C41E3A]/15 px-3 py-1 font-mono-label text-[10px] text-[#F26378]">
+          <div className="type-label inline-block border border-crimson bg-crimson/15 px-3 py-1 text-crimson">
             paper prediction · no trade placed
           </div>
         )}
@@ -66,7 +69,7 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
             className={
               cover.concept
                 ? "w-full h-auto block mx-auto"
-                : "w-full max-h-[520px] object-contain bg-black mx-auto block"
+                : "w-full max-h-[520px] object-contain bg-ink mx-auto block"
             }
           />
         </div>
@@ -74,31 +77,31 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 border border-white/15 glass-panel divide-y sm:divide-y-0 sm:divide-x divide-white/15">
         <div className="p-4">
-          <div className="font-mono-label text-[9px] text-[#A3A098]">Credit</div>
-          <div className="text-sm text-[#D4AF37] mt-1">{project.credit}</div>
+          <div className="type-label text-mist/60">Credit</div>
+          <div className="type-body text-lime mt-1">{project.credit}</div>
         </div>
         <div className="p-4">
-          <div className="font-mono-label text-[9px] text-[#A3A098]">Role</div>
-          <div className="text-sm text-[#F5F5F0] mt-1">{project.role}</div>
+          <div className="type-label text-mist/60">Role</div>
+          <div className="type-body text-paper mt-1">{project.role}</div>
         </div>
         <div className="p-4">
-          <div className="font-mono-label text-[9px] text-[#A3A098]">Category</div>
-          <div className="text-sm text-[#F5F5F0] mt-1">{project.category}</div>
+          <div className="type-label text-mist/60">Category</div>
+          <div className="type-body text-paper mt-1">{project.category}</div>
         </div>
         <div className="p-4">
-          <div className="font-mono-label text-[9px] text-[#A3A098]">Year</div>
-          <div className="text-sm text-[#F5F5F0] mt-1">{project.year}</div>
+          <div className="type-label text-mist/60">Year</div>
+          <div className="type-body text-paper mt-1">{project.year}</div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <section className="glass-panel p-6 space-y-2">
-          <h2 className="font-mono-label text-[10.5px] text-[#D4AF37]">/ Overview</h2>
-          <p className="text-sm text-[#CFCBC2] leading-relaxed">{project.overview}</p>
+          <h2 className="type-label text-lime">/ Overview</h2>
+          <p className="type-body measure text-mist/85">{project.overview}</p>
         </section>
         <section className="glass-panel p-6 space-y-2">
-          <h2 className="font-mono-label text-[10.5px] text-[#D4AF37]">/ Challenge</h2>
-          <p className="text-sm text-[#CFCBC2] leading-relaxed">{project.challenge}</p>
+          <h2 className="type-label text-lime">/ Challenge</h2>
+          <p className="type-body measure text-mist/85">{project.challenge}</p>
         </section>
       </div>
 
@@ -115,12 +118,12 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
       )}
 
       <section className="glass-panel p-6 space-y-3">
-        <h2 className="font-mono-label text-[10.5px] text-[#D4AF37]">/ Tech Stack</h2>
+        <h2 className="type-label text-lime">/ Tech Stack</h2>
         <div className="flex flex-wrap gap-2">
           {project.stack.map((tag) => (
             <span
               key={tag}
-              className="border border-white/20 bg-black/70 px-3 py-1 font-mono text-[11px] text-[#F5F5F0]"
+              className="type-label border border-white/20 bg-ink/70 px-3 py-1 text-paper"
             >
               {tag}
             </span>
@@ -134,7 +137,7 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#D4AF37] text-black px-5 py-2.5 font-mono-label text-[11px] font-semibold"
+            className="type-label inline-flex min-h-[44px] items-center gap-2 bg-lime text-ink px-5 hover:bg-paper transition-colors"
           >
             Open live site <ExternalLink className="w-3.5 h-3.5" />
           </a>
@@ -144,7 +147,7 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-white/25 bg-black/70 text-[#F5F5F0] px-5 py-2.5 font-mono-label text-[11px] hover:border-[#D4AF37] hover:text-[#D4AF37]"
+            className="type-label inline-flex min-h-[44px] items-center gap-2 border border-white/25 bg-ink/70 text-paper px-5 hover:border-lime hover:text-lime transition-colors"
           >
             <Github className="w-3.5 h-3.5" /> Source repo
           </a>
@@ -154,25 +157,25 @@ export function ProjectDetailPage({ data }: { data: BootstrapData }) {
             href={project.secondaryRepoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-white/15 bg-black/50 text-[#A3A098] px-5 py-2.5 font-mono-label text-[11px] hover:text-[#F5F5F0]"
+            className="type-label inline-flex min-h-[44px] items-center gap-2 border border-white/15 bg-ink/50 text-mist/65 px-5 hover:text-paper transition-colors"
           >
             Companion repo <ExternalLink className="w-3.5 h-3.5" />
           </a>
         )}
       </div>
 
-      <nav className="grid grid-cols-2 border border-white/15 glass-panel divide-x divide-white/15">
+      <nav aria-label="Project pagination" className="grid grid-cols-2 border border-white/15 glass-panel divide-x divide-white/15">
         <Link to={`/projects/${prev.slug}`} className="p-5 hover:bg-white/5 transition-colors">
-          <div className="font-mono-label text-[9.5px] text-[#A3A098] flex items-center gap-1">
+          <div className="type-label text-mist/60 flex items-center gap-1">
             <ArrowLeft className="w-3 h-3" /> Previous
           </div>
-          <div className="font-display text-3xl text-[#F5F5F0] mt-1">{prev.title}</div>
+          <div className="type-title text-ice mt-1">{prev.title}</div>
         </Link>
         <Link to={`/projects/${next.slug}`} className="p-5 text-right hover:bg-white/5 transition-colors">
-          <div className="font-mono-label text-[9.5px] text-[#A3A098] flex items-center justify-end gap-1">
+          <div className="type-label text-mist/60 flex items-center justify-end gap-1">
             Next <ArrowRight className="w-3 h-3" />
           </div>
-          <div className="font-display text-3xl text-[#F5F5F0] mt-1">{next.title}</div>
+          <div className="type-title text-ice mt-1">{next.title}</div>
         </Link>
       </nav>
     </article>

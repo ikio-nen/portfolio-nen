@@ -7,16 +7,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-[#F5F5F0] text-black hover:bg-[#D4AF37] hover:text-black border border-[#F5F5F0]",
-        gold: "border border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37] hover:text-black",
-        crimson: "border border-[#C41E3A] text-[#F5F5F0] bg-[#C41E3A]/20 hover:bg-[#C41E3A] hover:text-white",
-        outline: "border border-white/25 text-[#F5F5F0] bg-black/50 hover:border-[#D4AF37] hover:text-[#D4AF37]",
-        ghost: "text-[#A3A098] hover:text-[#F5F5F0] hover:bg-white/5",
+        primary: "bg-paper text-ink hover:bg-lime border border-paper",
+        lime: "border border-lime text-lime bg-lime/10 hover:bg-lime hover:text-ink",
+        crimson: "border border-crimson text-paper bg-crimson/20 hover:bg-crimson hover:text-ink",
+        outline: "border border-white/25 text-paper bg-ink/50 hover:border-lime hover:text-lime",
+        ghost: "text-mist/65 hover:text-paper hover:bg-white/5",
       },
       size: {
-        sm: "px-3 py-1.5 text-[10px]",
-        md: "px-4 py-2.5",
-        lg: "px-6 py-3",
+        sm: "px-3 py-1.5 text-[10px] min-h-[32px]",
+        md: "px-4 py-2.5 min-h-[40px]",
+        lg: "px-6 py-3 min-h-[44px]",
       },
     },
     defaultVariants: {
@@ -35,14 +35,14 @@ export function Button({ className, variant, size, ...props }: ButtonProps) {
 }
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 font-mono-label text-[9.5px] font-semibold px-2 py-0.5 border whitespace-nowrap",
+  "inline-flex items-center gap-1.5 font-mono-label text-[10px] font-semibold px-2 py-0.5 border whitespace-nowrap",
   {
     variants: {
       tone: {
-        live: "border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/12",
-        wip: "border-[#C41E3A] text-[#F26378] bg-[#C41E3A]/16",
-        neutral: "border-white/25 text-[#F5F5F0] bg-white/5",
-        muted: "border-white/15 text-[#A3A098] bg-black/40",
+        live: "border-lime text-lime bg-lime/12",
+        wip: "border-crimson text-crimson bg-crimson/12",
+        neutral: "border-white/25 text-paper bg-white/5",
+        muted: "border-white/15 text-mist/60 bg-ink/40",
       },
     },
     defaultVariants: {
@@ -63,7 +63,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "w-full bg-black/80 border border-white/20 px-3.5 py-2.5 text-sm text-[#F5F5F0] placeholder:text-[#78756E] focus:border-[#D4AF37] focus:outline-none transition-colors",
+        "w-full bg-ink/80 border border-white/20 px-3.5 py-2.5 text-base text-paper placeholder:text-mist/40 focus:border-lime focus:outline-none transition-colors",
         className
       )}
       {...props}
@@ -75,7 +75,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return (
     <textarea
       className={cn(
-        "w-full bg-black/80 border border-white/20 px-3.5 py-2.5 text-sm text-[#F5F5F0] placeholder:text-[#78756E] focus:border-[#D4AF37] focus:outline-none transition-colors resize-y",
+        "w-full bg-ink/80 border border-white/20 px-3.5 py-2.5 text-base text-paper placeholder:text-mist/40 focus:border-lime focus:outline-none transition-colors resize-y",
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
   return (
     <select
       className={cn(
-        "w-full bg-[#09090B] border border-white/20 px-3.5 py-2.5 text-sm text-[#F5F5F0] focus:border-[#D4AF37] focus:outline-none transition-colors",
+        "w-full bg-surface-deep border border-white/20 px-3.5 py-2.5 text-base text-paper focus:border-lime focus:outline-none transition-colors",
         className
       )}
       {...props}

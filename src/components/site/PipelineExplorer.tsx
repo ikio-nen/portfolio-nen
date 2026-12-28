@@ -22,8 +22,8 @@ export function PipelineExplorer({ pipelines }: { pipelines: Record<string, Pipe
   return (
     <div className="glass-deep p-5 md:p-7 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-        <div className="font-mono-label text-[10.5px] text-[#A3A098] flex items-center gap-2">
-          <span className="text-[#C41E3A]">●</span>
+        <div className="font-mono-label text-[10.5px] text-mist/60 flex items-center gap-2">
+          <span className="text-lime">●</span>
           <span>Interactive System Architecture // Click any step</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -35,10 +35,10 @@ export function PipelineExplorer({ pipelines }: { pipelines: Record<string, Pipe
                 setActiveStep(1);
               }}
               className={cn(
-                "px-3 py-1.5 border font-mono-label text-[9.5px] transition-colors cursor-pointer",
+                "px-3 py-1.5 border font-mono-label text-[10px] transition-colors cursor-pointer",
                 activeKey === k
-                  ? "border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/12"
-                  : "border-white/15 text-[#A3A098] hover:border-white/40 hover:text-[#F5F5F0]"
+                  ? "border-lime text-lime bg-lime/12"
+                  : "border-white/15 text-mist/60 hover:border-white/40 hover:text-paper"
               )}
             >
               {LABELS[k] ?? k}
@@ -56,23 +56,23 @@ export function PipelineExplorer({ pipelines }: { pipelines: Record<string, Pipe
               key={node.id}
               onClick={() => setActiveStep(node.stepOrder)}
               className={cn(
-                "text-left border p-3.5 transition-all cursor-pointer relative",
+                "text-left border rounded-lg p-3.5 transition-all cursor-pointer relative",
                 isActive
                   ? node.accent === "crimson"
-                    ? "border-[#C41E3A] bg-[#C41E3A]/16"
-                    : "border-[#D4AF37] bg-[#D4AF37]/12"
-                  : "border-white/15 bg-black/70 hover:border-white/35"
+                    ? "border-crimson bg-crimson/15"
+                    : "border-lime bg-lime/12"
+                  : "border-white/15 bg-ink/70 hover:border-white/35"
               )}
             >
-              <div className="flex items-center justify-between font-mono-label text-[9px] text-[#A3A098] mb-1">
+              <div className="font-mono-label text-[10px] text-mist/60 mb-1 flex items-center justify-between">
                 <span>{node.label}</span>
-                {node.accent === "gold" && <span className="text-[#D4AF37]">✓</span>}
-                {node.accent === "crimson" && <span className="text-[#C41E3A]">●</span>}
+                {node.accent === "gold" && <span className="text-lime">✓</span>}
+                {node.accent === "crimson" && <span className="text-crimson">●</span>}
               </div>
-              <div className="font-display text-2xl leading-tight tracking-wide text-[#F5F5F0]">
+              <div className="font-display text-2xl leading-tight tracking-wide text-paper">
                 {node.title}
               </div>
-              <div className="font-mono text-[9.5px] text-[#A3A098] mt-1">{node.meta}</div>
+              <div className="font-mono-label text-[10px] text-mist/60 mt-1.5">{node.meta}</div>
             </button>
           );
         })}
@@ -80,13 +80,13 @@ export function PipelineExplorer({ pipelines }: { pipelines: Record<string, Pipe
 
       {/* Active node detail console readout */}
       {selected && (
-        <div className="border border-white/15 border-l-2 border-l-[#D4AF37] bg-black/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="font-mono text-xs text-[#F5F5F0]">
-            <span className="text-[#C41E3A] mr-2">&gt;</span>
-            <span className="text-[#D4AF37] mr-2">[{selected.label}]</span>
+        <div className="border border-white/15 border-l-2 border-l-lime bg-ink/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="type-body text-paper">
+            <span className="font-mono text-crimson mr-2">&gt;</span>
+            <span className="font-mono-label text-lime mr-2">[{selected.label}]</span>
             {selected.detail}
           </div>
-          <span className="font-mono-label text-[9.5px] text-[#A3A098] shrink-0">
+          <span className="font-mono-label text-[10px] text-mist/60 shrink-0">
             {activeKey.toUpperCase()} · {selected.meta}
           </span>
         </div>

@@ -78,13 +78,13 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
             <div className="flex items-center gap-4">
               <Link
                 to="/"
-                className="flex items-center gap-2.5 text-[#DFDFF2] hover:opacity-90 min-h-[44px]"
+                className="flex items-center gap-2.5 text-mist hover:opacity-90 min-h-[44px]"
                 aria-label="IKIO home"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#EDFF66] font-zdisplay text-lg text-[#010101]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-lime font-zdisplay text-lg text-ink">
                   I
                 </span>
-                <span className="font-zdisplay text-2xl tracking-wider text-[#F0F2FA]">
+                <span className="font-zdisplay text-2xl tracking-wider text-ice">
                   IKIO
                 </span>
               </Link>
@@ -93,7 +93,7 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
                 id="nav-work-btn"
                 title="Builds"
                 href="/#work"
-                className="hidden sm:inline-flex lg:hidden bg-[#F0F2FA] text-[#010101] py-2 px-5 min-h-[38px]"
+                className="hidden sm:inline-flex lg:hidden bg-ice text-ink py-2 px-5 min-h-[38px]"
               />
             </div>
 
@@ -109,7 +109,7 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
               <button
                 type="button"
                 onClick={onOpenCmd}
-                className="ms-4 sm:ms-6 inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 text-[11px] font-semibold uppercase tracking-widest text-[#DFDFF2] hover:border-[#EDFF66] hover:text-[#EDFF66] cursor-pointer"
+                className="type-label ms-4 sm:ms-6 inline-flex h-10 min-w-[40px] items-center justify-center gap-1.5 rounded-full border border-white/20 bg-ink/50 px-3 text-mist hover:border-lime hover:text-lime cursor-pointer"
                 aria-label="Open command palette"
               >
                 <Search className="w-3.5 h-3.5" />
@@ -119,7 +119,7 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="ms-2 inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/70 text-[#F0F2FA] hover:border-[#EDFF66] cursor-pointer"
+                className="ms-2 inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-ink/70 text-ice hover:border-lime cursor-pointer"
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
               >
@@ -133,18 +133,18 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
       {/* Mobile full-screen navigation drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-[#010101]/98 backdrop-blur-lg flex flex-col justify-between p-6"
+          className="fixed inset-0 z-[100] bg-ink/98 backdrop-blur-lg flex flex-col justify-between p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
           <div className="flex items-center justify-between">
-            <span className="font-zdisplay text-3xl text-[#EDFF66]">IKIO</span>
+            <span className="font-zdisplay text-3xl text-lime">IKIO</span>
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               autoFocus
-              className="h-11 w-11 rounded-full border border-white/25 text-[#F0F2FA] flex items-center justify-center cursor-pointer"
+              className="h-11 w-11 rounded-full border border-white/25 text-ice flex items-center justify-center cursor-pointer"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -157,25 +157,25 @@ export function ZentryNavbar({ onOpenCmd }: ZentryNavbarProps) {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="font-zdisplay text-5xl text-[#F0F2FA] hover:text-[#EDFF66] min-h-[52px] inline-flex items-center"
+                className="font-zdisplay text-5xl text-ice hover:text-lime min-h-[52px] inline-flex items-center"
               >
                 {item.label}
               </a>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-xs uppercase tracking-widest text-[#DFDFF2]/75">
+          <div className="type-label flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-mist/75">
             <a
               href="https://github.com/ikio-nen"
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center hover:text-[#EDFF66]"
+              className="min-h-[44px] inline-flex items-center hover:text-lime"
             >
               GitHub
             </a>
             <a
               href="mailto:saswatahowladar@gmail.com"
-              className="min-h-[44px] inline-flex items-center text-[#EDFF66]"
+              className="min-h-[44px] inline-flex items-center text-lime"
             >
               Email
             </a>

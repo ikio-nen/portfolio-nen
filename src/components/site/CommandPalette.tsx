@@ -70,28 +70,28 @@ export function CommandPalette({ open, onClose, projects }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[150] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-[150] bg-ink/85 flex items-start justify-center pt-[12vh] px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
     >
       <div
-        className="w-full max-w-xl bg-[#070709] border border-[#D4AF37]/45 shadow-2xl overflow-hidden"
+        className="w-full max-w-xl bg-surface-deep border border-lime/35 rounded-xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3 border-b border-white/15">
-          <Search className="w-4 h-4 text-[#D4AF37]" />
+          <Search className="w-4 h-4 text-lime" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to a project or section..."
-            className="flex-1 bg-transparent text-sm text-[#F5F5F0] placeholder:text-[#78756E] focus:outline-none font-mono"
+            className="flex-1 bg-transparent text-base text-paper placeholder:text-mist/45 focus:outline-none"
           />
           <button
             onClick={onClose}
-            className="text-[#A3A098] hover:text-[#F5F5F0] p-1 cursor-pointer"
+            className="text-mist/60 hover:text-paper p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
             aria-label="Close command palette"
           >
             <X className="w-4 h-4" />
@@ -101,18 +101,18 @@ export function CommandPalette({ open, onClose, projects }: Props) {
         <div className="max-h-[60vh] overflow-y-auto p-2 space-y-3">
           {filteredProjects.length > 0 && (
             <div>
-              <div className="px-2.5 py-1 font-mono-label text-[9.5px] text-[#D4AF37]">Projects</div>
+              <div className="type-label px-2.5 py-1 text-lime">Projects</div>
               {filteredProjects.map((p) => (
                 <button
                   key={p.slug}
                   onClick={() => go(`/projects/${p.slug}`)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left hover:bg-white/10 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between gap-3 px-3 py-2.5 text-left rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                 >
-                  <div>
-                    <span className="font-display text-xl tracking-wide text-[#F5F5F0]">{p.title}</span>
-                    <span className="ml-2 font-mono text-[10px] text-[#A3A098]">{p.credit}</span>
+                  <div className="min-w-0">
+                    <span className="font-display text-xl tracking-wide text-paper">{p.title}</span>
+                    <span className="type-caption ml-2 text-mist/60">{p.credit}</span>
                   </div>
-                  <span className="font-mono-label text-[9px] text-[#D4AF37] flex items-center gap-1">
+                  <span className="type-label text-lime flex shrink-0 items-center gap-1">
                     {p.status} <ArrowUpRight className="w-3 h-3" />
                   </span>
                 </button>
@@ -122,15 +122,15 @@ export function CommandPalette({ open, onClose, projects }: Props) {
 
           {filteredSections.length > 0 && (
             <div>
-              <div className="px-2.5 py-1 font-mono-label text-[9.5px] text-[#A3A098]">Sections</div>
+              <div className="type-label px-2.5 py-1 text-mist/55">Sections</div>
               {filteredSections.map((s) => (
                 <button
                   key={s.href}
                   onClick={() => go(s.href)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left text-xs font-mono text-[#F5F5F0] hover:bg-white/10 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2.5 text-left text-base text-paper rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <span>{s.label}</span>
-                  <span className="text-[#A3A098]">↵</span>
+                  <span className="text-mist/60">↵</span>
                 </button>
               ))}
             </div>

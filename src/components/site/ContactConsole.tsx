@@ -53,7 +53,7 @@ export function ContactConsole() {
     <form onSubmit={onSubmit} className="glass-deep p-5 md:p-7 space-y-4" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="space-y-1.5 block">
-          <span className="font-mono-label text-[9.5px] text-[#D4AF37]">/ Name</span>
+          <span className="type-label text-lime">/ Name</span>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -64,7 +64,7 @@ export function ContactConsole() {
           />
         </label>
         <label className="space-y-1.5 block">
-          <span className="font-mono-label text-[9.5px] text-[#D4AF37]">/ Email</span>
+          <span className="type-label text-lime">/ Email</span>
           <Input
             type="email"
             value={email}
@@ -78,7 +78,7 @@ export function ContactConsole() {
       </div>
 
       <label className="space-y-1.5 block">
-        <span className="font-mono-label text-[9.5px] text-[#D4AF37]">/ Topic</span>
+        <span className="type-label text-lime">/ Topic</span>
         <Select value={topic} onChange={(e) => setTopic(e.target.value)}>
           <option value="general">General / Say hello</option>
           <option value="hackathon">Hackathon / Collab</option>
@@ -88,7 +88,7 @@ export function ContactConsole() {
       </label>
 
       <label className="space-y-1.5 block">
-        <span className="font-mono-label text-[9.5px] text-[#D4AF37]">/ Message</span>
+        <span className="type-label text-lime">/ Message</span>
         <Textarea
           rows={4}
           value={message}
@@ -100,7 +100,7 @@ export function ContactConsole() {
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <Button type="submit" variant="gold" size="lg" disabled={busy}>
+        <Button type="submit" variant="lime" size="lg" disabled={busy}>
           <Send className="w-3.5 h-3.5" />
           {busy ? "Sending..." : "Send message →"}
         </Button>
@@ -109,10 +109,10 @@ export function ContactConsole() {
           aria-live="polite"
           className={
             status.tone === "ok"
-              ? "font-mono text-[11px] text-[#D4AF37]"
+              ? "type-caption text-lime"
               : status.tone === "err"
-              ? "font-mono text-[11px] text-[#F26378]"
-              : "font-mono text-[10.5px] text-[#A3A098]"
+              ? "type-caption text-crimson"
+              : "type-caption text-mist/60"
           }
         >
           {status.text}
