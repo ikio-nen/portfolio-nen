@@ -9,7 +9,7 @@ export function ContactConsole() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ text: string; tone: "idle" | "ok" | "err" }>({
-    text: "Stored in Cloudflare D1 · no third-party forms · no R2",
+    text: "Messages come straight to my inbox.",
     tone: "idle",
   });
 
@@ -25,7 +25,7 @@ export function ContactConsole() {
       return;
     }
     setBusy(true);
-    setStatus({ text: "Saving to D1...", tone: "idle" });
+    setStatus({ text: "Sending...", tone: "idle" });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -38,7 +38,7 @@ export function ContactConsole() {
       setEmail("");
       setTopic("general");
       setMessage("");
-      setStatus({ text: `Saved to D1 (ref #${body.id}). I'll get back to you soon.`, tone: "ok" });
+      setStatus({ text: "Message sent. I'll get back to you soon.", tone: "ok" });
     } catch (err) {
       setStatus({
         text: err instanceof Error ? err.message : "Network error — email directly instead.",
@@ -102,7 +102,7 @@ export function ContactConsole() {
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <Button type="submit" variant="gold" size="lg" disabled={busy}>
           <Send className="w-3.5 h-3.5" />
-          {busy ? "Saving..." : "Send to D1 →"}
+          {busy ? "Sending..." : "Send message →"}
         </Button>
         <span
           role="status"

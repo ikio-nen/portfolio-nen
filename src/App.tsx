@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import type { BootstrapData } from "@/lib/types";
 import { ZentryNavbar } from "@/components/zentry/ZentryNavbar";
 import { CommandPalette } from "@/components/site/CommandPalette";
@@ -145,12 +145,6 @@ function Shell() {
                 <span className="rounded-full bg-[#010101] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#EDFF66] tabular-nums">
                   ● {totalViews} views
                 </span>
-                <Link
-                  to="/admin"
-                  className="min-h-[40px] inline-flex items-center font-semibold hover:underline"
-                >
-                  /admin CMS
-                </Link>
                 <button
                   type="button"
                   onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
@@ -161,9 +155,7 @@ function Shell() {
               </div>
             </div>
             <p className="text-[12px] text-[#010101]/75 border-t border-[#010101]/15 pt-3">
-              Art credits: supplied posters &amp; Indian stamp prints from{" "}
-              <code>assets/art/</code> (Seedhe Maut, Nanku &amp; traditional prints). Devfolio stats
-              from <code>devfolio-recapped.jpg</code>.
+              Art credits: Seedhe Maut, Nanku and Indian stamp prints.
             </p>
           </div>
         </footer>

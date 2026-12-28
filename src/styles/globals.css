@@ -69,13 +69,29 @@
   letter-spacing: 0.01em;
 }
 
-/* Floating top navbar styles */
+/* Floating top navbar styles (glass bar with an opaque fallback) */
 .floating-nav {
   background-color: rgba(1, 1, 1, 0.9);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 0.75rem;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .floating-nav {
+    background-color: #010101;
+  }
+}
+
+/* Keep section headings clear of the fixed navbar when jumping to an anchor */
+#origin,
+#work,
+#videos,
+#hackathons,
+#art,
+#contact {
+  scroll-margin-top: 6rem;
 }
 
 .nav-hover-btn {
@@ -188,8 +204,6 @@
 .animated-word {
   display: inline-block;
   font-weight: 400;
-  opacity: 0;
-  transform: translate3d(10px, 48px, -40px) rotateY(45deg) rotateX(-25deg);
   transform-origin: 50% 50% -120px;
   will-change: opacity, transform;
 }

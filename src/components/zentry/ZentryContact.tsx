@@ -69,7 +69,7 @@ export function ZentryContact() {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#F0F2FA] hover:border-[#EDFF66] hover:text-[#EDFF66] cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
-              {formOpen ? "Hide Message Form" : "Send Message to D1"}
+              {formOpen ? "Hide message form" : "Send a message"}
             </button>
             <a
               href="https://github.com/ikio-nen"

@@ -124,14 +124,14 @@ export function ZentryBento({ projects }: { projects: ProjectItem[] }) {
       <div className="container mx-auto px-4 sm:px-8 max-w-[1320px]">
         <div className="pb-12 sm:pb-16 max-w-2xl">
           <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#EDFF66]">
-            Verified Systems &amp; Collaborations
+            Systems &amp; Collaborations
           </p>
           <h2 className="mt-3 font-zdisplay text-[48px] sm:text-[72px] text-[#F0F2FA]">
             INTO THE BUILDS
           </h2>
           <p className="mt-3 font-zsans text-[15px] sm:text-[17px] text-[#DFDFF2]/70 leading-relaxed">
-            Real screenshots for verified HTTP 200 live deploys. In-progress or auth-gated builds
-            carry honest branded concept covers and an <strong>In Progress</strong> status.
+            Real screenshots for live builds. In-progress builds show a concept cover and are
+            marked <strong>In Progress</strong>.
           </p>
         </div>
 

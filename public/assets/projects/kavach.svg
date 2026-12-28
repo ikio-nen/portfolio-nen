@@ -1,16 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="KAVACH project cover: document verification diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="KAVACH concept cover: document verification diagram">
   <rect width="800" height="500" fill="#0E0C0B"/>
   <rect x="18" y="18" width="764" height="464" fill="none" stroke="#EFE6D2" stroke-opacity="0.28" stroke-width="2"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#EFE6D2">
-    <text x="46" y="62" font-size="15" font-weight="700" letter-spacing="3" fill="#FF3B5C">SIH26188 · TEAM NIVOX · DOCUMENT VERIFICATION</text>
-    <rect x="614" y="42" width="140" height="28" fill="#8E121D"/>
-    <text x="684" y="61" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">IN PROGRESS</text>
-    <text x="46" y="162" font-family="'Arial Narrow', Impact, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="4">KAVACH</text>
-    <text x="48" y="198" font-size="19" fill="#EFE6D2" fill-opacity="0.82">The AI reads the document. The officer makes the call.</text>
-  </g>
 
   <!-- document sheet (right) -->
-  <g transform="translate(556 220)">
+  <g transform="translate(556 130)">
     <rect x="0" y="0" width="192" height="182" fill="#141110" stroke="#EFE6D2" stroke-opacity="0.5" stroke-width="2"/>
     <rect x="18" y="18" width="156" height="24" fill="none" stroke="#FF3B5C" stroke-width="2"/>
     <text x="26" y="34" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#EFE6D2">P&lt;IND&lt;SURNAME&lt;&lt;GIVEN</text>
@@ -23,22 +16,17 @@
 
   <!-- pipeline (left, two rows) -->
   <g font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#EFE6D2">
-    <rect x="46" y="258" width="112" height="40" fill="none" stroke="#EFE6D2" stroke-opacity="0.45" stroke-width="2"/>
-    <text x="102" y="283" text-anchor="middle">INGEST</text>
-    <line x1="158" y1="278" x2="180" y2="278" stroke="#FF3B5C" stroke-width="3"/>
-    <rect x="180" y="258" width="138" height="40" fill="none" stroke="#EFE6D2" stroke-opacity="0.45" stroke-width="2"/>
-    <text x="249" y="283" text-anchor="middle">OCR EXTRACT</text>
-    <line x1="318" y1="278" x2="340" y2="278" stroke="#FF3B5C" stroke-width="3"/>
-    <rect x="340" y="258" width="138" height="40" fill="#FF3B5C" fill-opacity="0.16" stroke="#FF3B5C" stroke-width="2"/>
-    <text x="409" y="283" text-anchor="middle" fill="#FF3B5C">FORENSICS</text>
+    <rect x="46" y="170" width="112" height="40" fill="none" stroke="#EFE6D2" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="102" y="195" text-anchor="middle">INGEST</text>
+    <line x1="158" y1="190" x2="180" y2="190" stroke="#FF3B5C" stroke-width="3"/>
+    <rect x="180" y="170" width="138" height="40" fill="none" stroke="#EFE6D2" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="249" y="195" text-anchor="middle">OCR EXTRACT</text>
+    <line x1="318" y1="190" x2="340" y2="190" stroke="#FF3B5C" stroke-width="3"/>
+    <rect x="340" y="170" width="138" height="40" fill="#FF3B5C" fill-opacity="0.16" stroke="#FF3B5C" stroke-width="2"/>
+    <text x="409" y="195" text-anchor="middle" fill="#FF3B5C">FORENSICS</text>
 
-    <rect x="46" y="330" width="150" height="40" fill="none" stroke="#E8AD2F" stroke-width="2"/>
-    <text x="121" y="355" text-anchor="middle" fill="#E8AD2F">OFFICER GATE</text>
-    <text x="212" y="355" font-size="11" letter-spacing="1.2" fill="#EFE6D2" fill-opacity="0.62">HUMAN DECIDES · AI ASSISTS</text>
-  </g>
-
-  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#EFE6D2" fill-opacity="0.62" letter-spacing="1.6">
-    <text x="46" y="438">HUMAN-IN-THE-LOOP VERIFICATION FOR OFFICERS</text>
-    <text x="754" y="462" text-anchor="end" font-size="11" letter-spacing="2">CONCEPT COVER · NOT A SCREENSHOT</text>
+    <rect x="46" y="242" width="150" height="40" fill="none" stroke="#E8AD2F" stroke-width="2"/>
+    <text x="121" y="267" text-anchor="middle" fill="#E8AD2F">OFFICER GATE</text>
+    <text x="212" y="267" font-size="11" letter-spacing="1.2" fill="#EFE6D2" fill-opacity="0.62">HUMAN DECIDES · AI ASSISTS</text>
   </g>
 </svg>

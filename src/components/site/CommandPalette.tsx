@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, ArrowUpRight, Lock, X } from "lucide-react";
+import { Search, ArrowUpRight, X } from "lucide-react";
 import type { ProjectItem } from "@/lib/types";
 
 interface Props {
@@ -86,7 +86,7 @@ export function CommandPalette({ open, onClose, projects }: Props) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to project, section, or /admin..."
+            placeholder="Jump to a project or section..."
             className="flex-1 bg-transparent text-sm text-[#F5F5F0] placeholder:text-[#78756E] focus:outline-none font-mono"
           />
           <button
@@ -135,18 +135,6 @@ export function CommandPalette({ open, onClose, projects }: Props) {
               ))}
             </div>
           )}
-
-          <div className="border-t border-white/10 pt-2">
-            <button
-              onClick={() => go("/admin")}
-              className="w-full flex items-center justify-between px-3 py-2 text-left text-xs font-mono text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5" /> Open D1 CMS Admin (/admin)
-              </span>
-              <span>→</span>
-            </button>
-          </div>
         </div>
       </div>
     </div>

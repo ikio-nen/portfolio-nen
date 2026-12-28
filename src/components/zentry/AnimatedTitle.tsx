@@ -20,15 +20,19 @@ export function AnimatedTitle({ lines, className, align = "center" }: AnimatedTi
       const el = containerRef.current;
       if (!el) return;
       const words = el.querySelectorAll(".animated-word");
+      if (!words.length) return;
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(words, { opacity: 1, transform: "none" });
-        return;
-      }
+      // Words stay visible by default (no CSS hidden state). Only hide them in JS
+      // when motion is allowed, so a failed script never leaves a blank heading.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+      gsap.set(words, { opacity: 0, y: 48, z: -40, rotationY: 45, rotationX: -25 });
       gsap.to(words, {
         opacity: 1,
-        transform: "translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)",
+        y: 0,
+        z: 0,
+        rotationY: 0,
+        rotationX: 0,
         ease: "power3.out",
         duration: 0.7,
         stagger: 0.035,

@@ -7,22 +7,22 @@ const ART_WALL = [
   {
     src: "/assets/art/seedhe-maut/bd91d6e925b2b679cff3978420377d31df88addd79884a5d1dd1521ea5aa9d1c.jpg",
     title: "Dragon Poster",
-    group: "Seedhe Maut · supplied",
+    group: "Seedhe Maut",
   },
   {
     src: "/assets/art/indian-artworks/1d64e6979af5a158ddd330ae43f626424e7ffef8fcdd5c4256536f049d0b0a2d.jpg",
     title: "Lotus Stamp",
-    group: "Indian Print · supplied",
+    group: "Indian Print",
   },
   {
     src: "/assets/art/nanku/2443330778b8fb5d26211ee784a4e9ee085678ca33983de784a39856b032272d.jpg",
     title: "Nanku Collage",
-    group: "Nanku · supplied",
+    group: "Nanku",
   },
   {
     src: "/assets/art/indian-artworks/2e19d349c03267347809f16df37aed5d7327df39212f0a0f819de4b975b7c565.jpg",
     title: "Heritage Stamp",
-    group: "Indian Print · supplied",
+    group: "Indian Print",
   },
 ];
 
@@ -113,8 +113,8 @@ export function ZentryStory() {
           </div>
 
           <p className="font-zsans text-[13px] text-[#DFDFF2]/60 max-w-xl">
-            Verified verbatim from <code>devfolio-recapped.jpg</code> — HackNex Season 2 (26 Sep
-            2026), 1 project logged (Solhustle · In Progress), Since 2026.
+            HackNex Season 2 (26 Sep 2026) · 1 project logged (Solhustle · In Progress) · since
+            2026.
           </p>
         </div>
 
@@ -123,15 +123,14 @@ export function ZentryStory() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-zsans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5724FF]">
-                Supplied Reference Prints · 印と音
+                Reference Prints · 印と音
               </p>
               <h2 className="mt-2 font-zdisplay text-[44px] sm:text-[64px] text-[#F0F2FA]">
                 INDIA × JAPAN ART WALL
               </h2>
             </div>
             <p className="font-zsans text-[14px] text-[#DFDFF2]/70 max-w-sm">
-              Stamp prints &amp; rap poster energy pulled exclusively from{" "}
-              <code>assets/art/</code>.
+              A wall of stamp prints and poster art in ink, paper and gold.
             </p>
           </div>
 
